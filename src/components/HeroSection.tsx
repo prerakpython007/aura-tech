@@ -4,35 +4,34 @@ import React, { useState, useEffect } from "react";
 
 const slides = [
 	{
-		price: "₹59,999",
-		title: "Smart Laptop for Professionals",
-		desc: "Experience power, portability, and style. Perfect for work and creativity.",
-		img: "/1.jpg",
+		price: "₹99,990",
+		title: "Dell XPS 13",
+		specs: "Intel i7-1165G7 | 16GB | 512GB SSD |Intel Iris Xe",
+		desc: "The Dell XPS 13 (White) offers powerful performance with an i7 processor, 16GB RAM, and 512GB SSD in a sleek, premium design",
+		img: "/dell.png",
 	},
 	{
-		price: "₹2,19,999",
-		title: "Apple MacBook Pro 16”",
-		desc: "Unmatched performance for designers, developers, and creators.",
-		img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=1200&q=80",
+		price: "₹28,000",
+		title: "Refurbished HP EliteBook 840 G8",
+		specs: "Core i5 11th Gen | 8GB | 256GB SSD | Intel Iris Xe",
+		desc: "Fast, reliable, and lightweight — the HP EliteBook 840 G8 handles your daily tasks with ease.",
+		img: "/hp.png",
 	},
 	{
-		price: "₹1,49,999",
-		title: "Lenovo ThinkPad X1 Carbon",
-		desc: "Ultra-light, ultra-durable. The choice of business leaders.",
+		price: "₹89,990",
+		title: "Asus ROG Strix G15",
+		specs: "Intel i7-10750H | 32GB 1TB SSD | NVIDIA RTX 2060",
+		desc: "Unleash powerful gaming performance with the Asus ROG Strix G15 — featuring an Intel i7 processor, 32GB RAM, and RTX 2060 graphics for smooth, high-speed gameplay.",
 		img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=80",
 	},
 	{
-		price: "₹89,999",
-		title: "HP Spectre x360",
-		desc: "Sleek design meets powerful performance for everyday use.",
+		price: "₹21,500",
+		title: "Refurbished Dell Latitude 7310",
+		specs: "Core i5 10th Gen | 8GB | 256GB SSD | Intel UHD",
+		desc: "Refurbished Dell Latitude 7310 with 10th Gen Intel Core i5, 8GB RAM, and 256GB SSD — a compact, reliable laptop built for smooth performance and productivity.",
 		img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
 	},
-	{
-		price: "₹1,09,999",
-		title: "ASUS ZenBook Pro",
-		desc: "Creativity and productivity in a premium package.",
-		img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-	},
+	
 ];
 
 const HeroSection = () => {
@@ -81,20 +80,27 @@ const HeroSection = () => {
 					<span className="text-[#25a9ff] text-2xl font-semibold mb-2">
 						{slides[current].price}
 					</span>
-					<h1 className="text-4xl md:text-6xl font-extrabold text-white mb-4 leading-tight">
+					<h1 className="text-4xl md:text-6xl font-extrabold text-white mb-2 leading-tight">
 						{slides[current].title}
 					</h1>
-					<p className="text-white text-lg font-medium tracking-wide mb-4">
+					<p className="text-[#25a9ff] text-base font-semibold mb-2">
+						{slides[current].specs}
+					</p>
+					<p className="text-white text-lg font-medium tracking-wide mb-6">
 						{slides[current].desc}
 					</p>
-					<button className="bg-[#25a9ff] text-white text-lg font-medium tracking-wide flex items-center gap-2 px-6 py-3 rounded-full shadow hover:bg-[#2196f3] transition">
-						ADD TO CART
-						<span className="text-white text-xl font-bold">+</span>
-					</button>
+					<div className="flex gap-4">
+						<button className="bg-[#25a9ff] text-white text-lg font-semibold px-6 py-3 rounded-full shadow transition cursor-pointer hover:bg-[#2196f3] hover:scale-105">
+							Buy Now
+						</button>
+						<button className="bg-[#25a9ff]/10 text-[#25a9ff] text-lg font-semibold px-6 py-3 rounded-full shadow border border-[#25a9ff] transition cursor-pointer hover:bg-[#25a9ff]/30 hover:scale-105">
+							Rent Now
+						</button>
+					</div>
 				</div>
 				{/* Right: Product Image */}
 				<div className="flex-1 flex justify-end items-start mt-2 md:mt-0">
-					<div className="relative w-[340px] h-[220px] md:w-[520px] md:h-[340px] min-h-[220px] md:min-h-[340px]">
+					<div className="relative w-[400px] h-[260px] md:w-[600px] md:h-[400px] min-h-[260px] md:min-h-[400px]">
 						<Image
 							src={slides[current].img}
 							alt={slides[current].title}

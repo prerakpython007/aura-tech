@@ -14,11 +14,10 @@ const Header = () => {
 
   return (
     <header className="w-full bg-gradient-to-r from-[#181c24] to-[#232a36] sticky top-0 z-50">
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-8 py-6">
-        {/* Logo and Auratech */}
-        <div className="flex items-center gap-3">
-          <Image src="/logo.svg" alt="Auratech Logo" width={32} height={32} />
-          <span className="text-white text-lg font-bold tracking-wide">Auratech</span>
+      <nav className="max-w-7xl mx-auto flex items-center justify-between px-8 py-3">
+        {/* Logo only, centered vertically */}
+        <div className="flex items-center justify-center h-[66px]">
+          <Image src="/Final_logo.svg" alt="Auratech Logo" width={66} height={66} />
         </div>
         {/* Search Box (white inside) */}
         <div className="flex items-center w-full max-w-md mx-8">
