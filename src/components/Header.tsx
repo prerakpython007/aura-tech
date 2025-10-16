@@ -15,9 +15,15 @@ const Header = () => {
   return (
     <header className="w-full bg-gradient-to-r from-[#181c24] to-[#232a36] sticky top-0 z-50">
       <nav className="max-w-7xl mx-auto flex items-center justify-between px-8 py-3">
-        {/* Logo only, centered vertically */}
+        {/* Logo - CURSOR POINTER ADDED */}
         <div className="flex items-center justify-center h-[66px]">
-          <Image src="/Final_logo.svg" alt="Auratech Logo" width={66} height={66} />
+          <Image 
+            src="/Final_logo.svg" 
+            alt="Auratech Logo" 
+            width={66} 
+            height={66} 
+            className="cursor-pointer hover:scale-105 transition-transform duration-200"
+          />
         </div>
         {/* Search Box (white inside) */}
         <div className="flex items-center w-full max-w-md mx-8">
@@ -37,17 +43,17 @@ const Header = () => {
         </div>
         {/* Cart & User */}
         <div className="flex items-center gap-6">
-          {/* Cart */}
-          <button className="p-2 rounded-full hover:bg-[#232a36]/60 transition">
+          {/* Cart - CURSOR POINTER ADDED */}
+          <button className="p-2 rounded-full hover:bg-[#232a36]/60 transition cursor-pointer">
             <svg width="22" height="22" fill="none" stroke="#25a9ff" strokeWidth="2">
               <path d="M6 6h15l-1.5 9h-13z"/>
               <circle cx="9" cy="20" r="1"/>
               <circle cx="18" cy="20" r="1"/>
             </svg>
           </button>
-          {/* Profile Icon triggers modal */}
+          {/* Profile Icon - CURSOR POINTER ALREADY THERE */}
           <button
-            className="p-2 rounded-full hover:bg-[#232a36]/60 transition"
+            className="p-2 rounded-full hover:bg-[#232a36]/60 transition cursor-pointer"
             onClick={() => setShowModal(true)}
             aria-label="Profile"
           >
@@ -88,7 +94,7 @@ const Header = () => {
             {/* Right: Form */}
             <div className="flex-1 bg-white p-8 flex flex-col justify-center relative">
               <button
-                className="absolute top-4 right-4 text-[#25a9ff] hover:text-[#232a36] text-2xl"
+                className="absolute top-4 right-4 text-[#25a9ff] hover:text-[#232a36] text-2xl cursor-pointer"
                 onClick={() => setShowModal(false)}
                 aria-label="Close"
               >
@@ -119,7 +125,7 @@ const Header = () => {
                 />
                 <button
                   type="submit"
-                  className="w-full py-3 bg-[#25a9ff] text-white font-bold rounded-md mt-2 hover:bg-[#2196f3] transition"
+                  className="w-full py-3 bg-[#25a9ff] text-white font-bold rounded-md mt-2 hover:bg-[#2196f3] transition cursor-pointer"
                 >
                   {mode === "login" ? "Login" : "Sign Up"}
                 </button>
@@ -128,7 +134,7 @@ const Header = () => {
                 <span className="text-gray-500 text-sm">or</span>
                 <button
                   onClick={handleGoogleLogin}
-                  className="w-full py-3 bg-[#232a36] text-[#25a9ff] font-semibold rounded-md hover:bg-[#181c24] transition flex items-center justify-center gap-2 border border-[#25a9ff]"
+                  className="w-full py-3 bg-[#232a36] text-[#25a9ff] font-semibold rounded-md hover:bg-[#181c24] transition flex items-center justify-center gap-2 border border-[#25a9ff] cursor-pointer"
                 >
                   <svg width="20" height="20" viewBox="0 0 48 48"><g><path fill="#FFC107" d="M43.6 20.5h-1.9V20H24v8h11.2c-1.6 4.3-5.7 7-11.2 7-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l6-6C35.4 5.5 30.1 3 24 3 12.9 3 4 11.9 4 23s8.9 20 20 20c11 0 19.9-8.9 19.9-20 0-1.3-.1-2.7-.3-4z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.5 16.1 18.9 13 24 13c3.1 0 5.9 1.2 8 3l6-6C35.4 5.5 30.1 3 24 3 15.6 3 8.1 8.6 6.3 14.7z"/><path fill="#4CAF50" d="M24 43c6.1 0 11.4-2.3 15.3-6.1l-7.1-5.8C29.7 32.7 27 34 24 34c-5.5 0-9.6-3.7-11.2-7.1l-6.6 5.1C8.1 39.4 15.6 43 24 43z"/><path fill="#1976D2" d="M43.6 20.5h-1.9V20H24v8h11.2c-0.7 1.8-2 3.4-3.6 4.6l7.1 5.8c2.1-1.9 3.7-4.5 4.6-7.4z"/></g></svg>
                   Continue with Google
@@ -146,7 +152,7 @@ const Header = () => {
                 )}
               </div>
               <div className="mt-4 text-xs text-gray-500">
-                By continuing, you agree to Auratech's <a href="#" className="text-[#25a9ff] underline">Terms of Use</a> and <a href="#" className="text-[#25a9ff] underline">Privacy Policy</a>.
+                By continuing, you agree to Auratech's <a href="#" className="text-[#25a9ff] underline cursor-pointer">Terms of Use</a> and <a href="#" className="text-[#25a9ff] underline cursor-pointer">Privacy Policy</a>.
               </div>
             </div>
           </div>

@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <div className="font-sans bg-gradient-to-br from-gray-50 via-purple-100 to-blue-50 min-h-screen flex flex-col">
       <Header />
-      <main className="flex flex-col gap-16 items-center flex-1 w-full">
+      <main className="flex flex-col items-center flex-1 w-full">
         <section id="hero" className="w-full">
           <HeroSection />
         </section>

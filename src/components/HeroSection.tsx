@@ -22,14 +22,14 @@ const slides = [
 		title: "Asus ROG Strix G15",
 		specs: "Intel i7-10750H | 32GB 1TB SSD | NVIDIA RTX 2060",
 		desc: "Unleash powerful gaming performance with the Asus ROG Strix G15 — featuring an Intel i7 processor, 32GB RAM, and RTX 2060 graphics for smooth, high-speed gameplay.",
-		img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=1200&q=80",
+		img: "/asus.png",
 	},
 	{
 		price: "₹21,500",
 		title: "Refurbished Dell Latitude 7310",
 		specs: "Core i5 10th Gen | 8GB | 256GB SSD | Intel UHD",
 		desc: "Refurbished Dell Latitude 7310 with 10th Gen Intel Core i5, 8GB RAM, and 256GB SSD — a compact, reliable laptop built for smooth performance and productivity.",
-		img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=1200&q=80",
+		img: "/dell1.png",
 	},
 	
 ];
