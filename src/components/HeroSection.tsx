@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
 
 interface Laptop {
   id: string;
@@ -17,6 +18,7 @@ interface Laptop {
 }
 
 const LaptopGrid = () => {
+  const router = useRouter();
   const [laptops, setLaptops] = useState<Laptop[]>([]);
   const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
@@ -48,6 +50,10 @@ const LaptopGrid = () => {
         if (!response.ok) throw new Error(`API error: ${response.status}`);
 
         const laptopsData = await response.json();
+        
+        // Store laptops in localStorage
+        localStorage.setItem('laptops', JSON.stringify(laptopsData));
+        
         setLaptops(laptopsData);
         
         // Set price range based on actual data
@@ -90,6 +96,10 @@ const LaptopGrid = () => {
       }
       return newBrands;
     });
+  };
+
+  const handleLaptopClick = (laptopId: string) => {
+    router.push(`/laptop/${laptopId}`);
   };
 
   // Filter laptops based on selected filters
@@ -189,16 +199,17 @@ const LaptopGrid = () => {
                         selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
                       }`}
                     >
+                      {/* Small Blue Rating Dots */}
                       <div className="flex items-center gap-1">
                         {[1, 2, 3, 4, 5].map(star => (
-                          <svg
+                          <div
                             key={star}
-                            className={`w-5 h-5 ${star <= rating ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
-                            fill="currentColor"
-                            viewBox="0 0 20 20"
-                          >
-                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                          </svg>
+                            className={`w-2 h-2 rounded-full ${
+                              star <= rating 
+                                ? 'bg-[#2053db]' 
+                                : 'bg-gray-300'
+                            }`}
+                          />
                         ))}
                       </div>
                       <span className="text-sm text-gray-500 font-medium">& above</span>
@@ -231,7 +242,11 @@ const LaptopGrid = () => {
           <div className="flex-1">
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
               {filteredLaptops.map(laptop => (
-                <div key={laptop.id} className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300">
+                <div
+                  key={laptop.id}
+                  onClick={() => handleLaptopClick(laptop.id)}
+                  className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
+                >
                   
                   {/* Image with Heart Icon */}
                   <div className="relative h-72 bg-gray-100">
@@ -280,19 +295,19 @@ const LaptopGrid = () => {
                       {laptop.brand}
                     </div>
 
-                    {/* Rating */}
+                    {/* Rating - Small Blue Dots */}
                     {laptop.rating && (
-                      <div className="flex items-center gap-1 mb-3">
-                        <div className="flex items-center">
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map(star => (
-                            <svg
+                            <div
                               key={star}
-                              className={`w-3 h-3 ${star <= (laptop.rating || 0) ? 'text-yellow-400 fill-current' : 'text-gray-300'}`}
-                              fill="currentColor"
-                              viewBox="0 0 20 20"
-                            >
-                              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                            </svg>
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                star <= (laptop.rating || 0) 
+                                  ? 'bg-[#2053db]' 
+                                  : 'bg-gray-300'
+                              }`}
+                            />
                           ))}
                         </div>
                         <span className="text-xs text-gray-500">
@@ -348,7 +363,7 @@ const LaptopGrid = () => {
                     setSelectedRating(0);
                     setSelectedBrands(new Set());
                   }}
-                  className="px-6 py-3 bg-[#2053db] text-white rounded-lg font-semibold hover:bg-[#1a46c7] transition-colors duration-300"
+                  className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
                 >
                   Clear all filters
                 </button>
@@ -361,23 +376,33 @@ const LaptopGrid = () => {
       <style jsx>{`
         .slider::-webkit-slider-thumb {
           appearance: none;
-          height: 24px;
-          width: 24px;
+          height: 16px;
+          width: 16px;
           border-radius: 50%;
           background: #2053db;
           cursor: pointer;
-          border: 3px solid white;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+          border: 2px solid white;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+          transition: all 0.2s ease;
         }
         
         .slider::-moz-range-thumb {
-          height: 24px;
-          width: 24px;
+          height: 16px;
+          width: 16px;
           border-radius: 50%;
           background: #2053db;
           cursor: pointer;
-          border: 3px solid white;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+          border: 2px solid white;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+          transition: all 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+          transform: scale(1.1);
+        }
+        
+        .slider::-moz-range-thumb:hover {
+          transform: scale(1.1);
         }
       `}</style>
     </section>

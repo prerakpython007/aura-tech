@@ -108,7 +108,7 @@ const AboutUs = () => (
               Explore our extensive collection of premium devices. From powerful laptops to essential accessories,
               we have everything you need to stay productive and connected.
             </p>
-            <button className="px-6 py-3 bg-[#2053db] text-white rounded-full text-sm font-medium hover:bg-[#1842b3] transition-colors">
+            <button className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150">
               View All Products
             </button>
           </div>

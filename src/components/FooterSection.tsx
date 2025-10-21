@@ -1,109 +1,104 @@
-import Image from "next/image";
+import { Send, Twitter, Instagram, Linkedin, Facebook } from "lucide-react";
 
 const FooterSection = () => (
-  <footer className="w-full bg-gradient-to-br from-[#232a36] to-[#181c24] text-white pt-12 pb-4">
-    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start px-8">
-      {/* Left: Logo */}
-      <div className="mb-8 md:mb-0 flex flex-col items-start">
-        <span className="font-black text-4xl mb-6 block tracking-tight">
+  <footer className="w-full bg-gradient-to-br from-[#1e3a8a] via-[#1d4ed8] to-[#2563eb] text-white pt-24 pb-12 relative overflow-hidden min-h-[500px]">
+    {/* Grain effects */}
+    <div className="absolute inset-0 pointer-events-none">
+      {/* Primary Noise Layer */}
+      <div 
+        className="absolute inset-0 opacity-[0.25]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='5' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' fill='white'/%3E%3C/svg%3E")`,
+          backgroundSize: '120px 120px'
+        }}
+      ></div>
+      
+      {/* Secondary Noise Layer */}
+      <div 
+        className="absolute inset-0 opacity-[0.15]"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)' fill='white'/%3E%3C/svg%3E")`,
+          backgroundSize: '200px 200px'
+        }}
+      ></div>
+    </div>
+
+    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start px-8 relative z-10">
+      {/* Left Side: Logo and Description */}
+      <div className="mb-12 md:mb-0 flex flex-col items-start max-w-sm">
+        <span className="font-black text-4xl mb-4 block tracking-tight bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
           Auratech
         </span>
-        {/* Footer Links Row */}
-        <div className="flex flex-col md:flex-row gap-20 flex-1 mb-10">
-          {/* Services */}
-          <div>
-            <h4 className="font-bold text-lg mb-3 text-white">Services</h4>
-            <ul className="space-y-2 text-gray-300 text-base">
-              <li>Laptop Rentals</li>
-              <li>Buy Laptops</li>
-              <li>Corporate Plans</li>
-              <li>Tech Support</li>
-            </ul>
-          </div>
-          {/* Popular */}
-          <div className="md:ml-16 mt-12 md:mt-0">
-            <h4 className="font-bold text-lg mb-3 text-white">Popular</h4>
-            <ul className="space-y-2 text-gray-300 text-base">
-              <li>Gaming Laptops</li>
-              <li>MacBooks</li>
-              <li>Business Series</li>
-              <li>Student Deals</li>
-            </ul>
-          </div>
-          {/* Company */}
-          <div className="md:ml-16 mt-12 md:mt-0">
-            <h4 className="font-bold text-lg mb-3 text-white">Company</h4>
-            <ul className="space-y-2 text-gray-300 text-base">
-              <li>Careers</li>
-              <li>Contact</li>
-            </ul>
-          </div>
-        </div>
-        {/* Social Media Icons Row */}
-        <div className="flex gap-6 mt-8">
-          <a href="#" aria-label="Twitter" className="hover:text-[#25a9ff]">
-            <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M22 6c-.77.35-1.6.59-2.47.7a4.13 4.13 0 0 0-7.03 3.76A11.7 11.7 0 0 1 4 5.8a4.13 4.13 0 0 0 1.28 5.51c-.7-.02-1.36-.21-1.93-.53v.05a4.13 4.13 0 0 0 3.31 4.05c-.33.09-.68.14-1.04.14-.25 0-.49-.02-.73-.07a4.13 4.13 0 0 0 3.85 2.87A8.3 8.3 0 0 1 2 19.54a11.73 11.73 0 0 0 6.29 1.84c7.55 0 11.69-6.26 11.69-11.69 0-.18-.01-.36-.02-.54A8.36 8.36 0 0 0 24 4.59a8.19 8.19 0 0 1-2.36.65z"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="Instagram" className="hover:text-[#25a9ff]">
-            <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="4" y="4" width="20" height="20" rx="6"/>
-              <circle cx="14" cy="14" r="5"/>
-              <circle cx="19" cy="9" r="1"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="LinkedIn" className="hover:text-[#25a9ff]">
-            <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="2" y="2" width="24" height="24" rx="6"/>
-              <path d="M8 10v8M8 8v.01M12 10v8m0-8c0-1.1.9-2 2-2s2 .9 2 2v8"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="Facebook" className="hover:text-[#25a9ff]">
-            <svg width="28" height="28" fill="none" stroke="currentColor" strokeWidth="2">
-              <rect x="2" y="2" width="24" height="24" rx="6"/>
-              <path d="M16 10h-2v-2c0-.55.45-1 1-1h1V5h-2c-1.1 0-2 .9-2 2v3H9v2h2v8h3v-8h2l1-2z"/>
-            </svg>
-          </a>
-        </div>
+        <p className="text-blue-100 mb-8 leading-10">
+          Empowering your digital journey with premium laptop solutions. 
+          Find, rent, or buy the perfect device for your needs.
+        </p>
       </div>
-      {/* Right: Orange Container for Newsletter */}
-      <div className="mt-10 md:mt-0 md:ml-12 w-full max-w-xs">
-        <div className="bg-gradient-to-br from-[#ffb366] to-[#ff914d] rounded-2xl p-8 shadow-lg">
-          <h4 className="font-bold text-lg mb-3 text-[#232a36]">
-            Stay in the loop
-          </h4>
-          <p className="text-[#232a36] mb-4 text-base font-medium">
-            Get weekly tech deals & updates
-          </p>
-          <form className="flex flex-col gap-3">
-            <input
-              type="email"
-              placeholder="Enter your email"
-              className="px-4 py-2 rounded-lg bg-white text-[#232a36] border border-[#ff914d]/30 focus:border-[#25a9ff] outline-none"
-            />
-            <button
-              type="submit"
-              className="bg-[#232a36] text-white font-semibold px-6 py-2 rounded-lg shadow hover:bg-[#181c24] transition-all duration-200"
-            >
-              Subscribe
-            </button>
-          </form>
+
+      {/* Center: Quick Links */}
+      <div className="md:mx-auto ">
+        <h4 className="font-bold text-lg mb-8 text-white">Quick Links</h4>
+        <ul className="space-y-10 text-blue-100 text-base">
+          <li className="hover:text-white transition-colors duration-200 cursor-pointer">Home</li>
+          <li className="hover:text-white transition-colors duration-200 cursor-pointer">About Us</li>
+          <li className="hover:text-white transition-colors duration-200 cursor-pointer">Products</li>
+          <li className="hover:text-white transition-colors duration-200 cursor-pointer">Contact</li>
+          <li className="hover:text-white transition-colors duration-200 cursor-pointer">Blog</li>
+        </ul>
+      </div>
+
+      {/* Right: Stay in Touch Section */}
+      <div className="md:max-w-xs w-full">
+        <h4 className="font-bold text-xl mb-2 text-white">Stay in Touch</h4>
+        <p className="text-blue-100 mb-28">
+          Subscribe to our newsletter for the latest updates and exclusive offers.
+        </p>
+
+        {/* Email Input with Bottom Border */}
+        <div className="flex items-center gap-2 border-b border-blue-300/50 pb-2 mb-8 group focus-within:border-white transition-all duration-300">
+          <input
+            type="email"
+            placeholder="Enter your email"
+            className="bg-transparent w-full text-white placeholder:text-blue-200/70 focus:outline-none"
+          />
+          <button className="p-2 bg-white rounded-full text-[#1e3a8a] hover:bg-blue-100 transition-colors duration-300">
+            <Send size={16} />
+          </button>
+        </div>
+
+        {/* Social Icons Row */}
+        <div className="flex gap-2">
+          <a href="#" className="p-2.5 bg-white rounded-full text-[#1e3a8a] hover:bg-blue-100 transition-colors duration-300">
+            <Facebook size={18} />
+          </a>
+          <a href="#" className="p-2.5 bg-white rounded-full text-[#1e3a8a] hover:bg-blue-100 transition-colors duration-300">
+            <Twitter size={18} />
+          </a>
+          <a href="#" className="p-2.5 bg-white rounded-full text-[#1e3a8a] hover:bg-blue-100 transition-colors duration-300">
+            <Instagram size={18} />
+          </a>
+          <a href="#" className="p-2.5 bg-white rounded-full text-[#1e3a8a] hover:bg-blue-100 transition-colors duration-300">
+            <Linkedin size={18} />
+          </a>
         </div>
       </div>
     </div>
-    {/* Footer bottom */}
-    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-8 pt-8 mt-8 border-t border-[#232a36]/30 text-gray-400 text-sm">
-      <div className="flex-1 text-center md:text-left">
+
+    {/* Footer Bottom */}
+    <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center px-8 pt-12 mt-12 border-t border-blue-400/30 text-blue-100 text-sm relative z-10">
+      <div className="flex-1 text-center md:text-left mb-4 md:mb-0">
         Auratech helps you find, rent, and buy the best laptops for every need.
       </div>
-      <div className="flex gap-6 mt-4 md:mt-0">
+      <div className="flex flex-wrap gap-6 justify-center">
         <span>© {new Date().getFullYear()} Auratech. All rights reserved.</span>
-        <a href="#" className="hover:text-white">
+        <a href="#" className="hover:text-white transition-colors duration-200">
           Impressum
         </a>
-        <a href="#" className="hover:text-white">
+        <a href="#" className="hover:text-white transition-colors duration-200">
           Privacy policy
+        </a>
+        <a href="#" className="hover:text-white transition-colors duration-200">
+          Terms of service
         </a>
       </div>
     </div>
