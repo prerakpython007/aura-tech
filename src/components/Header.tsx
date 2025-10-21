@@ -135,21 +135,21 @@ const Header = () => {
   };
 
   return (
-    <header className="w-full bg-transparent backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/20">
-      <nav className="max-w-7xl mx-auto flex items-center justify-between px-8 py-3">
+    <header className="w-full bg-white backdrop-blur-md sticky top-0 z-50 border-b border-gray-200/20">
+      <nav className="max-w-7xl mx-auto flex items-center justify-between px-6 py-2">
         {/* Logo */}
-        <div className="flex items-center justify-center h-[66px]">
+        <div className="flex items-center justify-center h-[50px]">
           <Image 
             src="/Final_logo.svg" 
             alt="Auratech Logo" 
-            width={66} 
-            height={66} 
+            width={50} 
+            height={50} 
             className="cursor-pointer hover:scale-105 transition-transform duration-200"
           />
         </div>
         
-        {/* Search Box - Updated with improved styling */}
-        <div className="flex items-center w-full max-w-md mx-8">
+        {/* Search Box */}
+        <div className="flex items-center w-full max-w-md mx-6">
           <div className="relative w-full">
             <input
               type="text"
@@ -169,10 +169,10 @@ const Header = () => {
         </div>
         
         {/* Cart & User */}
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-4">
           {/* Cart */}
-          <button className="p-2 rounded-full hover:bg-white/10 transition cursor-pointer">
-            <svg width="22" height="22" fill="none" stroke="#25a9ff" strokeWidth="2">
+          <button className="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer">
+            <svg width="20" height="20" fill="none" stroke="#25a9ff" strokeWidth="2">
               <path d="M6 6h15l-1.5 9h-13z"/>
               <circle cx="9" cy="20" r="1"/>
               <circle cx="18" cy="20" r="1"/>
@@ -181,12 +181,12 @@ const Header = () => {
           
           {/* Profile Icon */}
           <button
-            className="p-2 rounded-full hover:bg-white/10 transition cursor-pointer"
+            className="p-1.5 rounded-full hover:bg-white/10 transition cursor-pointer"
             onClick={() => setShowModal(true)}
             aria-label="Profile"
           >
-            <svg width="22" height="22" fill="none" stroke="#25a9ff" strokeWidth="2">
-              <circle cx="11" cy="8" r="4"/>
+            <svg width="20" height="20" fill="none" stroke="#25a9ff" strokeWidth="2">
+              <circle cx="11" cy="8" r="3"/>
               <path d="M4 20v-2a7 7 0 0 1 14 0v2"/>
             </svg>
           </button>
