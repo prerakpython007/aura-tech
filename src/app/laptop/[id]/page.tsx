@@ -222,7 +222,11 @@ export default function LaptopDetailsPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-2xl font-bold text-[#2053db]">
-                      ₹{(priceMode === "buy" ? laptop.price : laptop.rentPrice).toLocaleString()}
+                    ₹{(
+  priceMode === "buy" 
+    ? laptop.price 
+    : (laptop.rentPrice || laptop.price)
+).toLocaleString()}
                     </div>
                     {priceMode === "rent" && (
                       <div className="text-sm text-gray-500">per month</div>
