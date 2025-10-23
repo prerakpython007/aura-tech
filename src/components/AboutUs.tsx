@@ -134,7 +134,7 @@ const AboutUs = () => (
     },
   ].map((item, index) => (
     <div key={index} className="items-center">
-      <div className={`relative w-full h-44 overflow-hidden hover:shadow-xl transition-shadow ${item.borderRadius}`}>
+      <div className={`relative w-full h-44 overflow-hidden  transition-shadow ${item.borderRadius}`}>
         <Image src={item.image} alt="." fill className="object-cover" />
       </div>
     </div>

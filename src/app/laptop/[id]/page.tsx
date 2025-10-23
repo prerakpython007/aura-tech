@@ -197,22 +197,20 @@ export default function LaptopDetailsPage() {
                 <div className="flex gap-4">
                   <button
                     onClick={() => setPriceMode("buy")}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-                      priceMode === "buy"
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition ${priceMode === "buy"
                         ? "bg-[#2053db] text-white"
                         : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                    }`}
+                      }`}
                   >
                     Buy
                   </button>
                   {laptop.rentPrice && (
                     <button
                       onClick={() => setPriceMode("rent")}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition ${
-                        priceMode === "rent"
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition ${priceMode === "rent"
                           ? "bg-[#2053db] text-white"
                           : "bg-gray-100 text-gray-600 hover:bg-gray-200"
-                      }`}
+                        }`}
                     >
                       Rent
                     </button>
@@ -222,11 +220,11 @@ export default function LaptopDetailsPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-2xl font-bold text-[#2053db]">
-                    ₹{(
-  priceMode === "buy" 
-    ? laptop.price 
-    : (laptop.rentPrice || laptop.price)
-).toLocaleString()}
+                      ₹{(
+                        priceMode === "buy"
+                          ? laptop.price
+                          : (laptop.rentPrice || laptop.price)
+                      ).toLocaleString()}
                     </div>
                     {priceMode === "rent" && (
                       <div className="text-sm text-gray-500">per month</div>
@@ -275,21 +273,19 @@ export default function LaptopDetailsPage() {
               <div className="flex gap-8">
                 <button
                   onClick={() => setSelectedTab("specs")}
-                  className={`pb-3 text-sm font-medium border-b-2 transition ${
-                    selectedTab === "specs"
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "specs"
                       ? "border-neutral-800 text-neutral-800"
                       : "border-transparent text-neutral-500 hover:text-neutral-700"
-                  }`}
+                    }`}
                 >
                   Specifications
                 </button>
                 <button
                   onClick={() => setSelectedTab("description")}
-                  className={`pb-3 text-sm font-medium border-b-2 transition ${
-                    selectedTab === "description"
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "description"
                       ? "border-neutral-800 text-neutral-800"
                       : "border-transparent text-neutral-500 hover:text-neutral-700"
-                  }`}
+                    }`}
                 >
                   Description
                 </button>
@@ -336,11 +332,10 @@ export default function LaptopDetailsPage() {
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-4 h-4 ${
-                        i < Math.floor(laptop.rating || 4)
+                      className={`w-4 h-4 ${i < Math.floor(laptop.rating || 4)
                           ? "fill-[#FFA800] text-[#FFA800]"
                           : "text-neutral-300"
-                      }`}
+                        }`}
                     />
                   ))}
                 </div>
@@ -368,11 +363,10 @@ export default function LaptopDetailsPage() {
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className={`w-3 h-3 ${
-                              i < review.rating
+                            className={`w-3 h-3 ${i < review.rating
                                 ? "fill-[#FFA800] text-[#FFA800]"
                                 : "text-neutral-300"
-                            }`}
+                              }`}
                           />
                         ))}
                       </div>
@@ -419,11 +413,10 @@ export default function LaptopDetailsPage() {
                       {[...Array(5)].map((_, i) => (
                         <Star
                           key={i}
-                          className={`w-3 h-3 ${
-                            i < Math.floor(product.rating)
+                          className={`w-3 h-3 ${i < Math.floor(product.rating)
                               ? "fill-[#FFA800] text-[#FFA800]"
                               : "text-neutral-300"
-                          }`}
+                            }`}
                         />
                       ))}
                     </div>
