@@ -1,8 +1,9 @@
 import Header from "@/components/Header";
-import HeroSection from "@/components/HeroSection";
+import LaptopGrid from "@/components/Products";
 import AboutUs from "@/components/AboutUs";
 import ProductSection from "@/components/ProductSection";
 import FooterSection from "@/components/FooterSection";
+import HeroSection from "@/components/HeroSection";
 
 export default function Home() {
   return (
@@ -10,7 +11,10 @@ export default function Home() {
      
       <main className="flex flex-col items-center flex-1 w-full">
         <section id="hero" className="w-full">
-          <HeroSection />
+          <HeroSection/>
+        </section>
+        <section id="products" className="w-full">
+          <LaptopGrid />
         </section>
         <section id="about" className="w-full">
           <AboutUs />
