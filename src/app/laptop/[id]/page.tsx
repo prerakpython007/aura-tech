@@ -92,6 +92,9 @@ export default function LaptopDetailsPage() {
   const [quantity, setQuantity] = useState(1);
   const [selectedTab, setSelectedTab] = useState("specs");
   const [priceMode, setPriceMode] = useState("buy");
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string>("");
+  const [showToast, setShowToast] = useState(false);
 
   useEffect(() => {
     const getLaptopFromStorage = () => {
@@ -115,6 +118,13 @@ export default function LaptopDetailsPage() {
             setLaptop(formattedLaptop);
           }
         }
+
+        // Check if this laptop is in favorites
+        const favoritesData = localStorage.getItem("favorites");
+        if (favoritesData) {
+          const favoriteIds = JSON.parse(favoritesData);
+          setIsFavorite(favoriteIds.includes(params.id));
+        }
       } catch (error) {
         console.error("Error fetching laptop:", error);
       } finally {
@@ -127,6 +137,37 @@ export default function LaptopDetailsPage() {
 
   const incrementQuantity = () => quantity < 10 && setQuantity(quantity + 1);
   const decrementQuantity = () => quantity > 1 && setQuantity(quantity - 1);
+
+  const toggleFavorite = () => {
+    try {
+      const favoritesData = localStorage.getItem("favorites");
+      let favoriteIds: string[] = favoritesData ? JSON.parse(favoritesData) : [];
+
+      const isAdding = !isFavorite;
+
+      if (isFavorite) {
+        // Remove from favorites
+        favoriteIds = favoriteIds.filter((id: string) => id !== params.id);
+      } else {
+        // Add to favorites
+        favoriteIds.push(params.id as string);
+      }
+
+      localStorage.setItem("favorites", JSON.stringify(favoriteIds));
+      setIsFavorite(!isFavorite);
+
+      // Show toast notification
+      setToastMessage(isAdding ? "Added to favourites" : "Removed from favourites");
+      setShowToast(true);
+
+      // Hide toast after 3 seconds
+      setTimeout(() => {
+        setShowToast(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Error toggling favorite:", error);
+    }
+  };
 
   if (loading) {
     return (
@@ -237,18 +278,105 @@ export default function LaptopDetailsPage() {
               </div>
             </div>
 
+            {/* Quantity Selector */}
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-medium text-gray-700">Quantity:</span>
+              <div className="flex items-center border-[3px] border-black rounded-full overflow-hidden shadow-[4px_4px_0_#000]">
+                <button
+                  onClick={decrementQuantity}
+                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                >
+                  -
+                </button>
+                <div className="px-6 py-2 bg-white border-x-[3px] border-black font-semibold text-gray-900">
+                  {quantity}
+                </div>
+                <button
+                  onClick={incrementQuantity}
+                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
             {/* Action Buttons */}
             <div className="flex gap-4">
               <button
                 onClick={() => {
-                  alert(`${priceMode === "buy" ? "Added to cart" : "Rented"}: ${quantity} ${laptop.name}`);
+                  // Prepare product data for direct checkout
+                  const productData = {
+                    id: laptop.id,
+                    type: 'laptop',
+                    name: laptop.name,
+                    image: laptop.image,
+                    price: priceMode === "buy" ? laptop.price : (laptop.rentPrice || laptop.price),
+                    priceMode: priceMode,
+                    quantity: quantity,
+                    brand: laptop.brand
+                  };
+
+                  // Navigate to checkout with product data
+                  const encodedProduct = encodeURIComponent(JSON.stringify(productData));
+                  router.push(`/checkout?product=${encodedProduct}`);
                 }}
                 className="flex-1 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
               >
                 {priceMode === "buy" ? "Buy Now" : "Rent Now"}
               </button>
-              <button className="p-3 border-[3px] border-black rounded-full hover:bg-gray-100 transition shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000]">
-                <Heart className="w-5 h-5" />
+              <button
+                onClick={() => {
+                  // Add to cart functionality
+                  try {
+                    const cartData = localStorage.getItem("cart");
+                    let cart = cartData ? JSON.parse(cartData) : [];
+
+                    // Check if item already exists in cart
+                    const existingItemIndex = cart.findIndex((item: any) => item.id === laptop.id && item.type === 'laptop');
+
+                    if (existingItemIndex > -1) {
+                      // Update quantity
+                      cart[existingItemIndex].quantity += quantity;
+                    } else {
+                      // Add new item
+                      cart.push({
+                        id: laptop.id,
+                        type: 'laptop',
+                        name: laptop.name,
+                        image: laptop.image,
+                        price: priceMode === "buy" ? laptop.price : (laptop.rentPrice || laptop.price),
+                        priceMode: priceMode,
+                        quantity: quantity,
+                        brand: laptop.brand
+                      });
+                    }
+
+                    localStorage.setItem("cart", JSON.stringify(cart));
+
+                    // Dispatch custom event to update cart count
+                    window.dispatchEvent(new Event("cartUpdated"));
+
+                    setToastMessage(`Added ${quantity} ${laptop.name} to cart`);
+                    setShowToast(true);
+                    setTimeout(() => setShowToast(false), 3000);
+                  } catch (error) {
+                    console.error("Error adding to cart:", error);
+                  }
+                }}
+                className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center gap-2"
+              >
+                <ShoppingCart className="w-5 h-5" />
+                Add to Cart
+              </button>
+              <button
+                onClick={toggleFavorite}
+                className="p-3 border-[3px] border-black rounded-full hover:bg-gray-100 transition shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000]"
+              >
+                <Heart
+                  className={`w-5 h-5 transition-colors ${
+                    isFavorite ? "text-red-500 fill-red-500" : "text-gray-600"
+                  }`}
+                />
               </button>
             </div>
 
@@ -433,6 +561,33 @@ export default function LaptopDetailsPage() {
           </div>
         </div>
       </main>
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div className="fixed bottom-8 left-8 z-50 animate-slideInLeft">
+          <div className="bg-white border-[3px] border-black rounded-2xl px-6 py-4 shadow-[4px_4px_0_#000] flex items-center gap-3">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="font-semibold text-gray-900">{toastMessage}</span>
+          </div>
+        </div>
+      )}
+
+      <style jsx>{`
+        @keyframes slideInLeft {
+          from {
+            transform: translateX(-100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-slideInLeft {
+          animation: slideInLeft 0.3s ease-out;
+        }
+      `}</style>
     </div>
   );
 }

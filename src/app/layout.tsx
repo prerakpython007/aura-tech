@@ -4,6 +4,7 @@ import "./globals.css";
 import FooterSection from "@/components/FooterSection";
 import Header from "@/components/Header";
 import RouteAwareHeader from "@/components/RouteAawareHeader";
+import { AuthProvider } from "@/context/AuthContext";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,9 +31,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} bg-gray-100 antialiased`}
       >
-         <RouteAwareHeader/>
-        {children}
+        <AuthProvider>
+          <RouteAwareHeader/>
+          {children}
           <FooterSection/>
+        </AuthProvider>
       </body>
     </html>
   );

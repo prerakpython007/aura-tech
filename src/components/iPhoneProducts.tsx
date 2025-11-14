@@ -1,0 +1,479 @@
+"use client";
+import Image from "next/image";
+import React, { useState, useEffect } from "react";
+import { useRouter } from 'next/navigation';
+
+interface iPhone {
+  id: string;
+  price: number;
+  rentPrice?: number;
+  name: string;
+  specs: string;
+  description: string;
+  image: string;
+  brand: string;
+  discount?: string;
+  rating?: number;
+  reviews?: number;
+}
+
+// Static iPhone data
+const staticPhones: iPhone[] = [
+  {
+    id: "iphone-15-pro-max",
+    name: "iPhone 15 Pro Max",
+    brand: "Apple",
+    price: 159900,
+    rentPrice: 8000,
+    specs: "A17 Pro chip, 256GB",
+    description: "The ultimate iPhone with titanium design and advanced camera system",
+    image: "/iphone-15-pro-max.webp",
+    discount: "10% OFF",
+    rating: 5,
+    reviews: 342
+  },
+  {
+    id: "iphone-15-pro",
+    name: "iPhone 15 Pro",
+    brand: "Apple",
+    price: 134900,
+    rentPrice: 7000,
+    specs: "A17 Pro chip, 128GB",
+    description: "Pro performance in a more compact size",
+    image: "/iphone-15-pro.webp",
+    rating: 5,
+    reviews: 289
+  },
+  {
+    id: "iphone-15",
+    name: "iPhone 15",
+    brand: "Apple",
+    price: 79900,
+    rentPrice: 4500,
+    specs: "A16 Bionic, 128GB",
+    description: "Dynamic Island and advanced dual-camera system",
+    image: "/iphone-15.webp",
+    rating: 4,
+    reviews: 456
+  },
+  {
+    id: "iphone-15-plus",
+    name: "iPhone 15 Plus",
+    brand: "Apple",
+    price: 89900,
+    rentPrice: 5000,
+    specs: "A16 Bionic, 128GB",
+    description: "Larger display with all-day battery life",
+    image: "/iphone-15plus.webp",
+    rating: 4,
+    reviews: 234
+  },
+  {
+    id: "iphone-14-pro",
+    name: "iPhone 14 Pro",
+    brand: "Apple",
+    price: 109900,
+    rentPrice: 6000,
+    specs: "A16 Bionic, 128GB",
+    description: "Previous generation Pro with exceptional performance",
+    image: "/iphone-14-pro.webp",
+    discount: "15% OFF",
+    rating: 5,
+    reviews: 567
+  },
+  {
+    id: "iphone-14",
+    name: "iPhone 14",
+    brand: "Apple",
+    price: 69900,
+    rentPrice: 4000,
+    specs: "A15 Bionic, 128GB",
+    description: "Powerful performance at a great value",
+    image: "/iphone-14.webp",
+    rating: 4,
+    reviews: 678
+  },
+  {
+    id: "iphone-13",
+    name: "iPhone 13",
+    brand: "Apple",
+    price: 59900,
+    rentPrice: 3500,
+    specs: "A15 Bionic, 128GB",
+    description: "Still powerful, incredible value",
+    image: "/iphone-13.webp",
+    discount: "20% OFF",
+    rating: 4,
+    reviews: 892
+  },
+  {
+    id: "iphone-se-2022",
+    name: "iPhone SE (2022)",
+    brand: "Apple",
+    price: 43900,
+    rentPrice: 2500,
+    specs: "A15 Bionic, 64GB",
+    description: "Classic design with modern power",
+    image: "/iphone-se.webp",
+    rating: 4,
+    reviews: 445
+  }
+];
+
+const IPhoneGrid = () => {
+  const router = useRouter();
+  const [phones, setPhones] = useState<iPhone[]>(staticPhones);
+  const [loading, setLoading] = useState(false);
+  const [favorites, setFavorites] = useState<Set<string>>(new Set());
+  const [priceRange, setPriceRange] = useState<[number, number]>([0, 200000]);
+  const [selectedRating, setSelectedRating] = useState<number>(0);
+  const [toastMessage, setToastMessage] = useState<string>("");
+  const [showToast, setShowToast] = useState(false);
+
+  // Load favorites from localStorage on component mount
+  useEffect(() => {
+    try {
+      const storedFavorites = localStorage.getItem("favorites");
+      if (storedFavorites) {
+        const favoriteIds = JSON.parse(storedFavorites);
+        setFavorites(new Set(favoriteIds));
+      }
+    } catch (error) {
+      console.error("Error loading favorites:", error);
+    }
+  }, []);
+
+  const toggleFavorite = (phoneId: string) => {
+    setFavorites(prev => {
+      const newFavorites = new Set(prev);
+      const isAdding = !newFavorites.has(phoneId);
+
+      if (newFavorites.has(phoneId)) {
+        newFavorites.delete(phoneId);
+      } else {
+        newFavorites.add(phoneId);
+      }
+
+      // Save to localStorage
+      try {
+        localStorage.setItem("favorites", JSON.stringify(Array.from(newFavorites)));
+
+        // Show toast notification
+        setToastMessage(isAdding ? "Added to favourites" : "Removed from favourites");
+        setShowToast(true);
+
+        // Hide toast after 3 seconds
+        setTimeout(() => {
+          setShowToast(false);
+        }, 3000);
+      } catch (error) {
+        console.error("Error saving favorites:", error);
+      }
+
+      return newFavorites;
+    });
+  };
+
+  const handlePhoneClick = (phoneId: string) => {
+    router.push(`/iphone/${phoneId}`);
+  };
+
+  // Filter phones based on selected filters
+  const filteredPhones = phones.filter(phone => {
+    // Price filter
+    if (phone.price < priceRange[0] || phone.price > priceRange[1]) {
+      return false;
+    }
+
+    // Rating filter
+    if (selectedRating > 0 && (!phone.rating || phone.rating < selectedRating)) {
+      return false;
+    }
+
+    return true;
+  });
+
+  if (loading) {
+    return (
+      <section className="w-[100%] min-h-[60vh] relative overflow-hidden flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-12 h-12 border-4 border-[#2053db] border-t-transparent rounded-full animate-spin mb-4 mx-auto"></div>
+          <div className="text-gray-600">Loading iPhones...</div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="w-full bg-gray-100 min-h-screen py-6">
+      <div className="max-w-[92rem] mx-auto px-4">
+
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+              Our <span className="text-[#2053db]">iPhones</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
+          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Discover our premium collection of iPhones</p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-6">
+
+          {/* Floating Dock - Filters Sidebar */}
+          <div className="lg:w-72 flex-shrink-0">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
+
+              {/* Price Range */}
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Price Range</h3>
+                <div className="space-y-4">
+                  <input
+                    type="range"
+                    min="0"
+                    max="200000"
+                    value={priceRange[1]}
+                    onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                    className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                  />
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span>₹{priceRange[0].toLocaleString()}</span>
+                    <span>₹{priceRange[1].toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Star Ratings */}
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Rating</h3>
+                <div className="space-y-2">
+                  {[4, 3, 2, 1].map(rating => (
+                    <button
+                      key={rating}
+                      onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
+                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
+                      }`}
+                    >
+                      {/* Small Blue Rating Dots */}
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <div
+                            key={star}
+                            className={`w-2 h-2 rounded-full ${
+                              star <= rating
+                                ? 'bg-[#2053db]'
+                                : 'bg-gray-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-500 font-medium">& above</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* iPhone Cards Grid */}
+          <div className="flex-1">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+              {filteredPhones.map(phone => (
+                <div
+                  key={phone.id}
+                  onClick={() => handlePhoneClick(phone.id)}
+                  className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
+                >
+
+                  {/* Image with Heart Icon */}
+                  <div className="relative h-72 bg-gray-100">
+                    <Image
+                      src={phone.image}
+                      alt={phone.name}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+
+                    {/* Heart Icon */}
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        toggleFavorite(phone.id);
+                      }}
+                      className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
+                    >
+                      <svg
+                        className={`w-6 h-6 transition-colors duration-200 ${
+                          favorites.has(phone.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
+                        }`}
+                        fill={favorites.has(phone.id) ? "currentColor" : "none"}
+                        stroke="currentColor"
+                        viewBox="0 0 24 24"
+                      >
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                      </svg>
+                    </button>
+
+                    {/* Discount Badge */}
+                    {phone.discount && (
+                      <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                        {phone.discount}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* iPhone Info */}
+                  <div className="p-6">
+                    {/* Model Name */}
+                    <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                      {phone.name}
+                    </h3>
+
+                    {/* Brand Name */}
+                    <div className="text-xs text-gray-500 mb-2">
+                      {phone.brand}
+                    </div>
+
+                    {/* Rating - Small Blue Dots */}
+                    {phone.rating && (
+                      <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center gap-0.5">
+                          {[1, 2, 3, 4, 5].map(star => (
+                            <div
+                              key={star}
+                              className={`w-1.5 h-1.5 rounded-full ${
+                                star <= (phone.rating || 0)
+                                  ? 'bg-[#2053db]'
+                                  : 'bg-gray-300'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span className="text-xs text-gray-500">
+                          ({phone.reviews || 0})
+                        </span>
+                      </div>
+                    )}
+
+                    {/* Divider Line */}
+                    <div className="h-[1px] bg-gray-200 mb-3"></div>
+
+                    {/* Pricing Section */}
+                    <div className="flex justify-between items-start mb-3">
+                      {/* Buy Price */}
+                      <div>
+                        <div className="text-lg font-bold text-gray-800">
+                          ₹{phone.price.toLocaleString()}
+                        </div>
+                        <div className="text-xs text-gray-500">Buy Price</div>
+                      </div>
+
+                      {/* Rent Price */}
+                      {phone.rentPrice && (
+                        <div className="text-right">
+                          <div className="text-base font-semibold text-gray-800">
+                            ₹{phone.rentPrice.toLocaleString()}
+                          </div>
+                          <div className="text-xs text-gray-500">per week</div>
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Stock Status */}
+                    <div>
+                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                        true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                      }`}>
+                        {true ? 'In Stock' : 'Out of Stock'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* No Results */}
+            {filteredPhones.length === 0 && (
+              <div className="text-center py-16">
+                <div className="text-gray-500 text-xl font-medium mb-4">No iPhones found matching your criteria</div>
+                <button
+                  onClick={() => {
+                    setPriceRange([0, 200000]);
+                    setSelectedRating(0);
+                  }}
+                  className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
+                >
+                  Clear all filters
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div className="fixed bottom-8 left-8 z-50 animate-slideInLeft">
+          <div className="bg-white border-[3px] border-black rounded-2xl px-6 py-4 shadow-[4px_4px_0_#000] flex items-center gap-3">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="font-semibold text-gray-900">{toastMessage}</span>
+          </div>
+        </div>
+      )}
+
+      <style jsx>{`
+        .slider::-webkit-slider-thumb {
+          appearance: none;
+          height: 16px;
+          width: 16px;
+          border-radius: 50%;
+          background: #2053db;
+          cursor: pointer;
+          border: 2px solid white;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+          transition: all 0.2s ease;
+        }
+
+        .slider::-moz-range-thumb {
+          height: 16px;
+          width: 16px;
+          border-radius: 50%;
+          background: #2053db;
+          cursor: pointer;
+          border: 2px solid white;
+          box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+          transition: all 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+          transform: scale(1.1);
+        }
+
+        .slider::-moz-range-thumb:hover {
+          transform: scale(1.1);
+        }
+
+        @keyframes slideInLeft {
+          from {
+            transform: translateX(-100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-slideInLeft {
+          animation: slideInLeft 0.3s ease-out;
+        }
+      `}</style>
+    </section>
+  );
+};
+
+export default IPhoneGrid;

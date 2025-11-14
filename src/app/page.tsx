@@ -1,28 +1,35 @@
 import Header from "@/components/Header";
-import LaptopGrid from "@/components/Products";
+import ProductGrid from "@/components/Products";
 import AboutUs from "@/components/AboutUs";
 import ProductSection from "@/components/ProductSection";
-import FooterSection from "@/components/FooterSection";
 import HeroSection from "@/components/HeroSection";
+import Services from "@/components/Services";
+import LatestDeals from "@/components/Latest-deals";
 
 export default function Home() {
   return (
-    <div className="font-sans bg-gradient-to-br from-gray-50 via-purple-100 to-blue-50 min-h-screen flex flex-col">
+    <div className="font-sans min-h-screen flex flex-col">
      
       <main className="flex flex-col items-center flex-1 w-full">
         <section id="hero" className="w-full">
           <HeroSection/>
         </section>
+        <section id="services" className="w-full">
+          <Services/>
+        </section>
+        <section id="laptops" className="w-full">
+          <LatestDeals/>
+        </section>
         <section id="products" className="w-full">
-          <LaptopGrid />
+          <ProductGrid />
         </section>
         <section id="about" className="w-full">
           <AboutUs />
         </section>
-        <section id="products" className="w-full">
+        {/* <section id="product-section" className="w-full">
           <ProductSection />
-        </section>
-      </main>
+        </section>*/}
+      </main> 
     
     </div>
   );

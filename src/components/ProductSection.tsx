@@ -62,6 +62,7 @@ const ProductSection = () => {
                     alt={company.name}
                     fill
                     className="object-contain"
+                    unoptimized
                   />
                 </div>
               ))}

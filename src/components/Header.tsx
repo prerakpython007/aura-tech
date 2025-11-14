@@ -2,12 +2,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
-import { Search, ShoppingCart, User } from "lucide-react";
+import { Search, ShoppingCart, User, Heart, LogIn } from "lucide-react";
+import { useAuth } from "@/context/AuthContext";
 
 const Header = () => {
+  const { user } = useAuth();
   const [showExpanded, setShowExpanded] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [activeLink, setActiveLink] = useState<string | null>(null);
+  const [cartCount, setCartCount] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -27,10 +30,45 @@ const Header = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
 
+  // Load cart count
+  useEffect(() => {
+    const updateCartCount = () => {
+      try {
+        const cartData = localStorage.getItem("cart");
+        if (cartData) {
+          const cart = JSON.parse(cartData);
+          const totalItems = cart.reduce((sum: number, item: any) => sum + item.quantity, 0);
+          setCartCount(totalItems);
+        } else {
+          setCartCount(0);
+        }
+      } catch (error) {
+        console.error("Error loading cart count:", error);
+        setCartCount(0);
+      }
+    };
+
+    // Initial load
+    updateCartCount();
+
+    // Listen for storage changes
+    window.addEventListener("storage", updateCartCount);
+
+    // Custom event for cart updates
+    const handleCartUpdate = () => updateCartCount();
+    window.addEventListener("cartUpdated", handleCartUpdate);
+
+    return () => {
+      window.removeEventListener("storage", updateCartCount);
+      window.removeEventListener("cartUpdated", handleCartUpdate);
+    };
+  }, []);
+
   const navLinks = [
-    { name: "Buy Laptops", href: "/buy" },
-    { name: "Rent Laptops", href: "/rent" },
+    { name: "Laptops", href: "/buy" },
+    { name: "Iphones", href: "/rent" },
     { name: "About Us", href: "/about" },
+    { name: "Contact Us", href: "/contact" },
   ];
 
   return (
@@ -42,13 +80,13 @@ const Header = () => {
         className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
       >
         <nav
-          className={`bg-white/95 backdrop-blur-md shadow-lg rounded-3xl py-3 ${
+          className={`bg-white border-2 border-black backdrop-blur-md rounded-full py-1 ${
             showExpanded ? "px-6" : "px-4"
           }`}
           style={{
             width: showExpanded ? "min(85vw, 1100px)" : "550px",
-            maxWidth: showExpanded ? "850px" : "550px",
-            minWidth: showExpanded ? "800px" : "600px",
+            maxWidth: showExpanded ? "990px" : "550px",
+            minWidth: showExpanded ? "1000px" : "700px",
             transition: "all 900ms cubic-bezier(0.65, 0, 0.35, 1)"
           }}
         >
@@ -88,14 +126,14 @@ const Header = () => {
                   <input
                     type="text"
                     placeholder="Search products..."
-                    className="bg-transparent text-black rounded-none px-3 py-1 pl-8 outline-none border-0 border-b border-gray-300 focus:border-transparent transition-all duration-300 w-full placeholder-gray-500"
+                    className="bg-transparent text-white rounded-none px-3 py-1 pl-8 outline-none border-0 border-b border-gray-300 focus:border-transparent transition-all duration-300 w-full placeholder-gray-500"
                   />
                   <span className="absolute left-2 top-1/2 transform -translate-y-1/2 text-[#25a9ff]">
                     <Search size={16} />
                   </span>
 
                   {/* Animated border effect */}
-                  <div className="absolute bottom-0 left-1/2 w-0 h-0.5 bg-black transition-all duration-500 transform -translate-x-1/2 input-focus-border"></div>
+                 
                 </div>
               </div>
             </div>
@@ -109,7 +147,7 @@ const Header = () => {
                     <Link
                       href={link.href}
                       onClick={() => setActiveLink(link.name)}
-                      className={`px-3 py-1.5 text-gray-700 font-medium text-sm rounded-full ${
+                      className={`px-3 py-1.5 text-black font-medium text-sm rounded-full ${
                         activeLink === link.name ? "border-2 border-black" : "border-2 border-transparent"
                       }`}
                     >
@@ -123,19 +161,44 @@ const Header = () => {
               </div>
 
               {/* Icons */}
-              <div className="flex items-center gap-4">
-                {/* Cart */}
-                <button className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer">
-                  <ShoppingCart size={20} className="text-[#25a9ff]" strokeWidth={2} />
-                </button>
-
-                {/* Profile Icon - Links to Login Page */}
+              <div className="flex items-center rounded-full bg-gray-100 px-2 gap-4">
+                {/* Favorites */}
                 <Link
-                  href="/auth/login"
+                  href="/favorites"
                   className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer"
-                  aria-label="Profile"
+                  aria-label="Favorites"
                 >
-                  <User size={20} className="text-[#25a9ff]" strokeWidth={2} />
+                  <Heart size={20} className="text-red-500" strokeWidth={2} />
+                </Link>
+
+                {/* Cart */}
+                <Link
+                  href="/cart"
+                  className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  aria-label="Cart"
+                >
+                  <ShoppingCart size={20} className="text-black" strokeWidth={2} />
+                  {cartCount > 0 && (
+                    <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">
+                      {cartCount > 99 ? '99+' : cartCount}
+                    </span>
+                  )}
+                </Link>
+
+                {/* Profile/Login Icon - Dynamic based on auth */}
+                <Link
+                  href={user ? "/profile" : "/auth/login"}
+                  className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  aria-label={user ? "Profile" : "Login"}
+                >
+                  {user ? (
+                    <>
+                      <User size={20} className="text-[#2053db]" strokeWidth={2} />
+                      <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full"></div>
+                    </>
+                  ) : (
+                    <LogIn size={20} className="text-[#25a9ff]" strokeWidth={2} />
+                  )}
                 </Link>
               </div>
             </div>

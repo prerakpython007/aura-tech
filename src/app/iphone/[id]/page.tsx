@@ -1,0 +1,660 @@
+"use client";
+import React, { useState, useEffect } from "react";
+import {
+  ShoppingCart,
+  Heart,
+  Star,
+  Shield,
+  Truck,
+  RotateCcw,
+  ArrowLeft,
+} from "lucide-react";
+import { useParams, useRouter } from "next/navigation";
+
+interface iPhoneDetails {
+  id: string;
+  name: string;
+  brand: string;
+  image: string;
+  price: number;
+  rentPrice?: number;
+  description: string;
+  specs: string;
+  rating?: number;
+  reviews?: number;
+}
+
+const reviews = [
+  {
+    id: 1,
+    name: "Rajesh Kumar",
+    rating: 5,
+    date: "November 8, 2024",
+    title: "Best iPhone I've ever owned",
+    comment:
+      "The camera quality is outstanding and the battery life easily lasts all day. Highly recommend for anyone looking to upgrade.",
+  },
+  {
+    id: 2,
+    name: "Priya Sharma",
+    rating: 5,
+    date: "November 5, 2024",
+    title: "Worth every rupee",
+    comment:
+      "The performance is blazing fast and the display is gorgeous. Love the new features and Face ID works flawlessly.",
+  },
+  {
+    id: 3,
+    name: "Amit Patel",
+    rating: 4,
+    date: "November 2, 2024",
+    title: "Great phone, slight learning curve",
+    comment:
+      "Coming from Android, it took a bit to get used to iOS but now I love it. The build quality is premium and feels great in hand.",
+  },
+];
+
+const similarProducts = [
+  {
+    id: "iphone-15-pro",
+    name: "iPhone 15 Pro",
+    image: "/iphone-15-pro.webp",
+    price: 134900,
+    rating: 5,
+    reviews: 289,
+  },
+  {
+    id: "iphone-15",
+    name: "iPhone 15",
+    image: "/iphone-15.webp",
+    price: 79900,
+    rating: 4,
+    reviews: 456,
+  },
+  {
+    id: "iphone-14-pro",
+    name: "iPhone 14 Pro",
+    image: "/iphone-14-pro.webp",
+    price: 109900,
+    rating: 5,
+    reviews: 567,
+  },
+];
+
+export default function iPhoneDetailsPage() {
+  const router = useRouter();
+  const params = useParams();
+  const [iPhone, setIPhone] = useState<iPhoneDetails | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedTab, setSelectedTab] = useState("specs");
+  const [isFavorite, setIsFavorite] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string>("");
+  const [showToast, setShowToast] = useState(false);
+
+  useEffect(() => {
+    const getIPhoneFromStorage = () => {
+      try {
+        // For now, we'll use the static data from the component
+        // In production, you would fetch from API or localStorage
+        const staticPhones = [
+          {
+            id: "iphone-15-pro-max",
+            name: "iPhone 15 Pro Max",
+            brand: "Apple",
+            price: 159900,
+            rentPrice: 8000,
+            specs: "A17 Pro chip, 256GB",
+            description: "The ultimate iPhone with titanium design and advanced camera system. Features the most powerful chip ever in a smartphone, ProMotion display with always-on capability, and the best iPhone camera system yet.",
+            image: "/iphone-15-pro-max.webp",
+            discount: "10% OFF",
+            rating: 5,
+            reviews: 342
+          },
+          {
+            id: "iphone-15-pro",
+            name: "iPhone 15 Pro",
+            brand: "Apple",
+            price: 134900,
+            rentPrice: 7000,
+            specs: "A17 Pro chip, 128GB",
+            description: "Pro performance in a more compact size. Titanium design, A17 Pro chip, and pro camera system in a design that fits perfectly in your hand.",
+            image: "/iphone-15-pro.webp",
+            rating: 5,
+            reviews: 289
+          },
+          {
+            id: "iphone-15",
+            name: "iPhone 15",
+            brand: "Apple",
+            price: 79900,
+            rentPrice: 4500,
+            specs: "A16 Bionic, 128GB",
+            description: "Dynamic Island and advanced dual-camera system. Featuring the Dynamic Island, 48MP main camera, and USB-C connectivity.",
+            image: "/iphone-15.webp",
+            rating: 4,
+            reviews: 456
+          },
+          {
+            id: "iphone-15-plus",
+            name: "iPhone 15 Plus",
+            brand: "Apple",
+            price: 89900,
+            rentPrice: 5000,
+            specs: "A16 Bionic, 128GB",
+            description: "Larger display with all-day battery life. Enjoy the big screen experience with the longest battery life ever in an iPhone.",
+            image: "/iphone-15plus.webp",
+            rating: 4,
+            reviews: 234
+          },
+          {
+            id: "iphone-14-pro",
+            name: "iPhone 14 Pro",
+            brand: "Apple",
+            price: 109900,
+            rentPrice: 6000,
+            specs: "A16 Bionic, 128GB",
+            description: "Previous generation Pro with exceptional performance. Still one of the most powerful smartphones available with pro camera features.",
+            image: "/iphone-14-pro.webp",
+            discount: "15% OFF",
+            rating: 5,
+            reviews: 567
+          },
+          {
+            id: "iphone-14",
+            name: "iPhone 14",
+            brand: "Apple",
+            price: 69900,
+            rentPrice: 4000,
+            specs: "A15 Bionic, 128GB",
+            description: "Powerful performance at a great value. Advanced dual-camera system and all-day battery life at an incredible price.",
+            image: "/iphone-14.webp",
+            rating: 4,
+            reviews: 678
+          },
+          {
+            id: "iphone-13",
+            name: "iPhone 13",
+            brand: "Apple",
+            price: 59900,
+            rentPrice: 3500,
+            specs: "A15 Bionic, 128GB",
+            description: "Still powerful, incredible value. The A15 Bionic chip delivers incredible performance for everyday tasks and gaming.",
+            image: "/iphone-13.webp",
+            discount: "20% OFF",
+            rating: 4,
+            reviews: 892
+          },
+          {
+            id: "iphone-se-2022",
+            name: "iPhone SE (2022)",
+            brand: "Apple",
+            price: 43900,
+            rentPrice: 2500,
+            specs: "A15 Bionic, 64GB",
+            description: "Classic design with modern power. The most affordable way to get the latest iPhone features in a compact design.",
+            image: "/iphone-se.webp",
+            rating: 4,
+            reviews: 445
+          }
+        ];
+
+        const selectediPhone = staticPhones.find((p: any) => p.id === params.id);
+        if (selectediPhone) {
+          setIPhone(selectediPhone);
+        }
+
+        // Check if this iPhone is in favorites
+        const favoritesData = localStorage.getItem("favorites");
+        if (favoritesData) {
+          const favoriteIds = JSON.parse(favoritesData);
+          setIsFavorite(favoriteIds.includes(params.id));
+        }
+      } catch (error) {
+        console.error("Error fetching iPhone:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getIPhoneFromStorage();
+  }, [params.id]);
+
+  const incrementQuantity = () => quantity < 10 && setQuantity(quantity + 1);
+  const decrementQuantity = () => quantity > 1 && setQuantity(quantity - 1);
+
+  const toggleFavorite = () => {
+    try {
+      const favoritesData = localStorage.getItem("favorites");
+      let favoriteIds: string[] = favoritesData ? JSON.parse(favoritesData) : [];
+
+      const isAdding = !isFavorite;
+
+      if (isFavorite) {
+        // Remove from favorites
+        favoriteIds = favoriteIds.filter((id: string) => id !== params.id);
+      } else {
+        // Add to favorites
+        favoriteIds.push(params.id as string);
+      }
+
+      localStorage.setItem("favorites", JSON.stringify(favoriteIds));
+      setIsFavorite(!isFavorite);
+
+      // Show toast notification
+      setToastMessage(isAdding ? "Added to favourites" : "Removed from favourites");
+      setShowToast(true);
+
+      // Hide toast after 3 seconds
+      setTimeout(() => {
+        setShowToast(false);
+      }, 3000);
+    } catch (error) {
+      console.error("Error toggling favorite:", error);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="w-12 h-12 border-4 border-[#2053db] border-t-transparent rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (!iPhone) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-4">
+            Product Not Found
+          </h2>
+          <button
+            onClick={() => router.push("/")}
+            className="px-8 py-3 bg-[#2053db] text-white rounded-full"
+          >
+            Back to Home
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header with Back Button */}
+      <header className="sticky top-0 bg-white border-b border-neutral-200 z-40">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex items-center h-16">
+            <button
+              onClick={() => router.push("/")}
+              className="flex items-center gap-2 text-neutral-600 hover:text-[#2053db]"
+            >
+              <ArrowLeft className="w-5 h-5" />
+              <span>Back to Home</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+          {/* Left Column - Image */}
+          <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
+            <img
+              src={iPhone.image}
+              alt={iPhone.name}
+              className="w-full h-full object-contain p-8"
+            />
+          </div>
+
+          {/* Right Column - Product Info */}
+          <div className="space-y-8">
+            <div>
+              <div className="text-sm text-neutral-500 mb-2">
+                {iPhone.brand}
+              </div>
+              <h1 className="text-3xl font-bold text-gray-900">
+                {iPhone.name}
+              </h1>
+
+              {/* Price Display */}
+              <div className="mt-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <div className="text-2xl font-bold text-[#2053db]">
+                      ₹{iPhone.price.toLocaleString()}
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                    In Stock
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Quantity Selector */}
+            <div className="flex items-center gap-4">
+              <span className="text-sm font-medium text-gray-700">Quantity:</span>
+              <div className="flex items-center border-[3px] border-black rounded-full overflow-hidden shadow-[4px_4px_0_#000]">
+                <button
+                  onClick={decrementQuantity}
+                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                >
+                  -
+                </button>
+                <div className="px-6 py-2 bg-white border-x-[3px] border-black font-semibold text-gray-900">
+                  {quantity}
+                </div>
+                <button
+                  onClick={incrementQuantity}
+                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+
+            {/* Action Buttons */}
+            <div className="flex gap-4">
+              <button
+                onClick={() => {
+                  // Prepare product data for direct checkout
+                  const productData = {
+                    id: iPhone.id,
+                    type: 'iphone',
+                    name: iPhone.name,
+                    image: iPhone.image,
+                    price: iPhone.price,
+                    priceMode: 'buy',
+                    quantity: quantity,
+                    brand: iPhone.brand
+                  };
+
+                  // Navigate to checkout with product data
+                  const encodedProduct = encodeURIComponent(JSON.stringify(productData));
+                  router.push(`/checkout?product=${encodedProduct}`);
+                }}
+                className="flex-1 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-2"
+              >
+                <ShoppingCart className="w-5 h-5" />
+                Buy Now
+              </button>
+              <button
+                onClick={() => {
+                  // Add to cart functionality
+                  try {
+                    const cartData = localStorage.getItem("cart");
+                    let cart = cartData ? JSON.parse(cartData) : [];
+
+                    // Check if item already exists in cart
+                    const existingItemIndex = cart.findIndex((item: any) => item.id === iPhone.id && item.type === 'iphone');
+
+                    if (existingItemIndex > -1) {
+                      // Update quantity
+                      cart[existingItemIndex].quantity += quantity;
+                    } else {
+                      // Add new item
+                      cart.push({
+                        id: iPhone.id,
+                        type: 'iphone',
+                        name: iPhone.name,
+                        image: iPhone.image,
+                        price: iPhone.price,
+                        priceMode: 'buy',
+                        quantity: quantity,
+                        brand: iPhone.brand
+                      });
+                    }
+
+                    localStorage.setItem("cart", JSON.stringify(cart));
+
+                    // Dispatch custom event to update cart count
+                    window.dispatchEvent(new Event("cartUpdated"));
+
+                    setToastMessage(`Added ${quantity} ${iPhone.name} to cart`);
+                    setShowToast(true);
+                    setTimeout(() => setShowToast(false), 3000);
+                  } catch (error) {
+                    console.error("Error adding to cart:", error);
+                  }
+                }}
+                className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center gap-2"
+              >
+                <ShoppingCart className="w-5 h-5" />
+                Add to Cart
+              </button>
+              <button
+                onClick={toggleFavorite}
+                className="p-3 border-[3px] border-black rounded-full hover:bg-gray-100 transition shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000]"
+              >
+                <Heart
+                  className={`w-5 h-5 transition-colors ${
+                    isFavorite ? "text-red-500 fill-red-500" : "text-gray-600"
+                  }`}
+                />
+              </button>
+            </div>
+
+            {/* Trust Badges */}
+            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-neutral-200">
+              <div className="flex items-center gap-2 text-xs text-neutral-600">
+                <Shield className="w-4 h-4" />
+                <span>1 Year Warranty</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-neutral-600">
+                <Truck className="w-4 h-4" />
+                <span>Free Shipping</span>
+              </div>
+              <div className="flex items-center gap-2 text-xs text-neutral-600">
+                <RotateCcw className="w-4 h-4" />
+                <span>14-Day Returns</span>
+              </div>
+            </div>
+
+            {/* Tabs */}
+            <div className="border-b border-neutral-200">
+              <div className="flex gap-8">
+                <button
+                  onClick={() => setSelectedTab("specs")}
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "specs"
+                      ? "border-neutral-800 text-neutral-800"
+                      : "border-transparent text-neutral-500 hover:text-neutral-700"
+                    }`}
+                >
+                  Specifications
+                </button>
+                <button
+                  onClick={() => setSelectedTab("description")}
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "description"
+                      ? "border-neutral-800 text-neutral-800"
+                      : "border-transparent text-neutral-500 hover:text-neutral-700"
+                    }`}
+                >
+                  Description
+                </button>
+              </div>
+            </div>
+
+            {selectedTab === "specs" && (
+              <div className="space-y-4">
+                <div className="p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-sm font-medium text-neutral-800 mb-1">
+                    Chipset
+                  </div>
+                  <div className="text-sm text-neutral-600">
+                    {iPhone.specs}
+                  </div>
+                </div>
+                <div className="p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-sm font-medium text-neutral-800 mb-1">
+                    Display
+                  </div>
+                  <div className="text-sm text-neutral-600">
+                    Super Retina XDR display
+                  </div>
+                </div>
+                <div className="p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-sm font-medium text-neutral-800 mb-1">
+                    Camera
+                  </div>
+                  <div className="text-sm text-neutral-600">
+                    Advanced camera system
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {selectedTab === "description" && (
+              <div className="prose max-w-none">
+                <p className="text-neutral-700 leading-relaxed">
+                  {iPhone.description}
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Customer Reviews Section */}
+        <div className="mb-16">
+          <div className="flex items-center justify-between mb-8">
+            <h2 className="text-2xl font-semibold text-neutral-800">
+              Customer Reviews
+            </h2>
+            <div className="flex items-center gap-4 text-sm">
+              <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-4 h-4 ${i < Math.floor(iPhone.rating || 4)
+                          ? "fill-[#FFA800] text-[#FFA800]"
+                          : "text-neutral-300"
+                        }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-medium">{iPhone.rating || 4} out of 5</span>
+              </div>
+              <span className="text-neutral-500">
+                ({iPhone.reviews || reviews.length} reviews)
+              </span>
+            </div>
+          </div>
+
+          <div className="space-y-6">
+            {reviews.map((review) => (
+              <div
+                key={review.id}
+                className="border-b border-neutral-200 pb-6 last:border-b-0"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <div className="font-medium text-neutral-800">
+                      {review.name}
+                    </div>
+                    <div className="flex items-center gap-2 mt-1">
+                      <div className="flex items-center gap-1">
+                        {[...Array(5)].map((_, i) => (
+                          <Star
+                            key={i}
+                            className={`w-3 h-3 ${i < review.rating
+                                ? "fill-[#FFA800] text-[#FFA800]"
+                                : "text-neutral-300"
+                              }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-xs text-neutral-500">
+                        {review.date}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <h4 className="font-medium text-neutral-800 mb-2">
+                  {review.title}
+                </h4>
+                <p className="text-neutral-600 text-sm">{review.comment}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Similar Products Section */}
+        <div>
+          <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
+            Similar Products
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {similarProducts.map((product) => (
+              <div
+                key={product.id}
+                className="border border-neutral-200 rounded-lg hover:shadow-md transition bg-white cursor-pointer"
+                onClick={() => router.push(`/iphone/${product.id}`)}
+              >
+                <div className="aspect-[4/3] bg-neutral-50 p-6">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <div className="p-4">
+                  <h3 className="font-medium text-neutral-800 mb-2">
+                    {product.name}
+                  </h3>
+                  <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center gap-1">
+                      {[...Array(5)].map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`w-3 h-3 ${i < Math.floor(product.rating)
+                              ? "fill-[#FFA800] text-[#FFA800]"
+                              : "text-neutral-300"
+                            }`}
+                        />
+                      ))}
+                    </div>
+                    <span className="text-xs text-neutral-500">
+                      ({product.reviews})
+                    </span>
+                  </div>
+                  <div className="text-lg font-semibold text-neutral-800">
+                    ₹{product.price.toLocaleString()}
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div className="fixed bottom-8 left-8 z-50 animate-slideInLeft">
+          <div className="bg-white border-[3px] border-black rounded-2xl px-6 py-4 shadow-[4px_4px_0_#000] flex items-center gap-3">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="font-semibold text-gray-900">{toastMessage}</span>
+          </div>
+        </div>
+      )}
+
+      <style jsx>{`
+        @keyframes slideInLeft {
+          from {
+            transform: translateX(-100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-slideInLeft {
+          animation: slideInLeft 0.3s ease-out;
+        }
+      `}</style>
+    </div>
+  );
+}
