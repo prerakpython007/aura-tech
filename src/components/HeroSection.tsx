@@ -7,56 +7,60 @@ const HeroSection = () => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
-  const images = [
-    { 
-      src: "/heroiphone2.png", 
-      alt: "iPhone", 
-      size: "max-w-xs lg:max-w-md", 
-      position: "pt-32 lg:pt-40" 
+  const slides = [
+    {
+      text: "Tech",
+      src: "/heroLaptop.png",
+      alt: "Laptop",
+      duration: 4000 // Tech stays longer
     },
-    { 
-      src: "/heroLaptop.png", 
-      alt: "Laptop", 
-      size: "max-w-lg lg:max-w-2xl", 
-      position: "pt-28 lg:pt-36" 
+    {
+      text: "Performance",
+      src: "/herogaminglaptop.png",
+      alt: "Gaming Laptop",
+      duration: 2500
     },
-    { 
-      src: "/herogaminglaptop.png", 
-      alt: "Gaming Laptop", 
-      size: "max-w-xl lg:max-w-4xl", 
-      position: "pt-24 lg:pt-32" 
+    {
+      text: "Gaming",
+      src: "/herolaptop2.png",
+      alt: "Gaming Laptop 2",
+      duration: 2500
+    },
+    {
+      text: "Reliable",
+      src: "/heroiphone2.png",
+      alt: "iPhone",
+      duration: 2500
+    },
+    {
+      text: "Fast",
+      src: "/heroiphonecenter.png",
+      alt: "iPhone",
+      duration: 2500
+    },
+    {
+      text: "Powerful",
+      src: "/heroiphonesall.png",
+      alt: "iPhones",
+      duration: 2500
     },
   ];
 
-  const words = [
-    { text: "Powerful", duration: 3000 },
-    { text: "Fast", duration: 1800 },
-    { text: "Reliable", duration: 1800 },
-    { text: "Gaming", duration: 1800 },
-    { text: "Performance", duration: 1800 },
-    { text: "Innovation", duration: 1800 },
-  ];
-
+  // Sync text and image changes
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsExiting(true);
 
       setTimeout(() => {
-        setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length);
+        const nextIndex = (currentWordIndex + 1) % slides.length;
+        setCurrentWordIndex(nextIndex);
+        setCurrentImageIndex(nextIndex); // Sync image with text
         setIsExiting(false);
       }, 500);
-    }, words[currentWordIndex].duration);
+    }, slides[currentWordIndex].duration);
 
     return () => clearTimeout(timer);
-  }, [currentWordIndex, words]);
-
-  useEffect(() => {
-    const imageTimer = setInterval(() => {
-      setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
-    }, 8000);
-
-    return () => clearInterval(imageTimer);
-  }, [images.length]);
+  }, [currentWordIndex, slides]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -67,6 +71,23 @@ const HeroSection = () => {
 
   const handleMouseLeave = () => {
     setMousePosition({ x: 0, y: 0 });
+  };
+
+  const handleBuyNow = () => {
+    const productsSection = document.getElementById('products');
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  const handleRentNow = () => {
+    // Dispatch custom event to trigger rent filter
+    window.dispatchEvent(new CustomEvent('activateRentFilter'));
+
+    const productsSection = document.getElementById('products');
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
@@ -116,13 +137,13 @@ const HeroSection = () => {
       </div>
 
       {/* Device image with fade effect and rotation */}
-      <div className={`absolute inset-0 flex items-center justify-center ${images[currentImageIndex].position} z-5`}>
-        <div className={`relative w-full ${images[currentImageIndex].size}`}>
+      <div className="absolute inset-0 flex items-center justify-center pt-28 lg:pt-36 z-5">
+        <div className="relative w-full max-w-lg lg:max-w-2xl h-[300px] lg:h-[500px]">
           <img
             key={currentImageIndex}
-            src={images[currentImageIndex].src || "/placeholder.svg"}
-            alt={images[currentImageIndex].alt}
-            className="w-full h-auto object-contain animate-fadeIn"
+            src={slides[currentImageIndex].src || "/placeholder.svg"}
+            alt={slides[currentImageIndex].alt}
+            className="w-full h-full object-contain animate-fadeIn"
             style={{
               transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`,
               transition: 'transform 0.3s ease-out',
@@ -199,7 +220,7 @@ const HeroSection = () => {
                   transition: 'width 0.3s ease-in-out'
                 }}
               >
-                {words[currentWordIndex].text}
+                {slides[currentWordIndex].text}
               </span>
             </span>
           </h1>
@@ -214,11 +235,17 @@ const HeroSection = () => {
 
         {/* Center blob with buttons - Made smaller */}
         <div className="w-[200px] lg:w-[250px] h-10 lg:h-12 bg-[#5688fb] rounded-full -translate-y-1/2 flex items-center justify-center gap-2 lg:gap-3">
-          <button className="group relative px-3 lg:px-6 py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs lg:text-sm">
+          <button
+            onClick={handleBuyNow}
+            className="group relative px-3 lg:px-6 py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs lg:text-sm"
+          >
             <span className="relative z-10">Buy Now</span>
           </button>
 
-          <button className="group relative px-3 lg:px-6 py-1 lg:py-2 bg-white hover:bg-[#165cff] text-black font-bold rounded-full transition-all duration-300 shadow-lg text-xs lg:text-sm">
+          <button
+            onClick={handleRentNow}
+            className="group relative px-3 lg:px-6 py-1 lg:py-2 bg-white hover:bg-[#165cff] text-black font-bold rounded-full transition-all duration-300 shadow-lg text-xs lg:text-sm"
+          >
             <span className="relative z-10 group-hover:text-white transition-colors duration-500">Rent Now</span>
           </button>
         </div>

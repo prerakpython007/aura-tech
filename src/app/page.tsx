@@ -9,7 +9,6 @@ import LatestDeals from "@/components/Latest-deals";
 export default function Home() {
   return (
     <div className="font-sans min-h-screen flex flex-col">
-     
       <main className="flex flex-col items-center flex-1 w-full">
         <section id="hero" className="w-full">
           <HeroSection/>
@@ -26,11 +25,7 @@ export default function Home() {
         <section id="about" className="w-full">
           <AboutUs />
         </section>
-        {/* <section id="product-section" className="w-full">
-          <ProductSection />
-        </section>*/}
-      </main> 
-    
+      </main>
     </div>
   );
 }

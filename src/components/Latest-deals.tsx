@@ -49,13 +49,17 @@ const LatestDeals = () => {
   };
 
   return (
-    <section className="w-full py-16 px-4 bg-white">
-      <div className="max-w-7xl mx-auto">
+    <section className="w-full py-16 bg-white">
+      <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
         {/* Section Header */}
         <div className="text-center mb-10">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-3">
-            Latest <span className="text-[#2053db]">Deals</span>
-          </h2>
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-4xl md:text-5xl font-bold text-gray-900">
+              Latest <span className="text-[#2053db]">Deals</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-gray-600">
             Grab the hottest deals on laptops and iPhones
           </p>

@@ -2,6 +2,7 @@
 import Image from "next/image";
 import React, { useState, useEffect } from "react";
 import { useRouter } from 'next/navigation';
+import { Star } from 'lucide-react';
 
 interface Product {
   id: string;
@@ -238,6 +239,7 @@ const ProductGrid = () => {
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set());
   const [selectedCategory, setSelectedCategory] = useState<'All' | 'iPhone' | 'Laptop'>('All');
   const [selectedCondition, setSelectedCondition] = useState<'All' | 'New' | 'Refurbished'>('All');
+  const [showOnlyRentable, setShowOnlyRentable] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
 
@@ -252,6 +254,19 @@ const ProductGrid = () => {
     } catch (error) {
       console.error("Error loading favorites:", error);
     }
+  }, []);
+
+  // Listen for rent filter activation event
+  useEffect(() => {
+    const handleActivateRentFilter = () => {
+      setShowOnlyRentable(true);
+    };
+
+    window.addEventListener('activateRentFilter', handleActivateRentFilter);
+
+    return () => {
+      window.removeEventListener('activateRentFilter', handleActivateRentFilter);
+    };
   }, []);
 
   // Available brands for filter
@@ -537,6 +552,11 @@ const ProductGrid = () => {
       return false;
     }
 
+    // Rentable filter
+    if (showOnlyRentable && !product.rentPrice) {
+      return false;
+    }
+
     // Price filter
     if (product.price < priceRange[0] || product.price > priceRange[1]) {
       return false;
@@ -581,7 +601,7 @@ const ProductGrid = () => {
 
   return (
     <section className="w-full bg-gray-100 min-h-screen py-6">
-      <div className="max-w-[92rem] mx-auto px-4">
+      <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
 
         {/* Section Header */}
         <div className="text-center mb-12">
@@ -641,6 +661,19 @@ const ProductGrid = () => {
                 </div>
               </div>
 
+              {/* Available for Rent Checkbox */}
+              <div className="mb-6">
+                <label className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-all duration-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={showOnlyRentable}
+                    onChange={(e) => setShowOnlyRentable(e.target.checked)}
+                    className="w-4 h-4 text-[#2053db] border-gray-300 rounded focus:ring-[#2053db] focus:ring-2 cursor-pointer"
+                  />
+                  <span className="text-sm font-medium text-gray-700">Available for Rent</span>
+                </label>
+              </div>
+
               {/* Price Range */}
               <div className="mb-6">
                 <h3 className="text-sm font-semibold text-gray-800 mb-3">Price Range</h3>
@@ -672,15 +705,15 @@ const ProductGrid = () => {
                         selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
                       }`}
                     >
-                      {/* Small Blue Rating Dots */}
-                      <div className="flex items-center gap-1">
+                      {/* Star Ratings */}
+                      <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map(star => (
-                          <div
+                          <Star
                             key={star}
-                            className={`w-2 h-2 rounded-full ${
+                            className={`w-4 h-4 ${
                               star <= rating
-                                ? 'bg-[#2053db]'
-                                : 'bg-gray-300'
+                                ? 'fill-[#2053db] text-[#2053db]'
+                                : 'fill-gray-300 text-gray-300'
                             }`}
                           />
                         ))}
@@ -713,7 +746,7 @@ const ProductGrid = () => {
 
           {/* Product Cards Grid */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
               {filteredProducts.map(product => (
                 <div
                   key={product.id}
@@ -778,17 +811,17 @@ const ProductGrid = () => {
                       {product.brand}
                     </div>
 
-                    {/* Rating - Small Blue Dots */}
+                    {/* Rating - Stars */}
                     {product.rating && (
                       <div className="flex items-center gap-2 mb-3">
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map(star => (
-                            <div
+                            <Star
                               key={star}
-                              className={`w-1.5 h-1.5 rounded-full ${
+                              className={`w-3.5 h-3.5 ${
                                 star <= (product.rating || 0)
-                                  ? 'bg-[#2053db]'
-                                  : 'bg-gray-300'
+                                  ? 'fill-[#2053db] text-[#2053db]'
+                                  : 'fill-gray-300 text-gray-300'
                               }`}
                             />
                           ))}
@@ -818,7 +851,7 @@ const ProductGrid = () => {
                           <div className="text-base font-semibold text-gray-800">
                             ₹{product.rentPrice.toLocaleString()}
                           </div>
-                          <div className="text-xs text-gray-500">per week</div>
+                          <div className="text-xs text-gray-500">rent</div>
                         </div>
                       )}
                     </div>
