@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
 import IPhoneGrid from "@/components/iPhoneProducts";
-import FooterSection from "@/components/FooterSection";
 
 export default function iPhonesPage() {
   return (
@@ -12,8 +11,6 @@ export default function iPhonesPage() {
           <IPhoneGrid />
         </section>
       </main>
-
-      <FooterSection />
     </div>
   );
 }

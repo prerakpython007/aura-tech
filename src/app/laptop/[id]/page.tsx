@@ -24,6 +24,203 @@ interface LaptopDetails {
   reviews?: number;
 }
 
+// Static New Laptops data
+const staticNewLaptops = [
+  {
+    id: "laptop-new-1",
+    name: "Dell XPS 13 Plus",
+    price: 145000,
+    rentPrice: 7500,
+    specs: "Intel Core i7 13th Gen, 16GB RAM, 512GB SSD",
+    description: "Ultra-premium ultrabook with stunning InfinityEdge display",
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
+    brand: "Dell",
+    rating: 5,
+    reviews: 189,
+    condition: 'New'
+  },
+  {
+    id: "laptop-new-2",
+    name: "HP Spectre x360 14",
+    price: 135000,
+    rentPrice: 7000,
+    specs: "Intel Core i7 12th Gen, 16GB RAM, 1TB SSD",
+    description: "Convertible 2-in-1 laptop with OLED display",
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
+    brand: "HP",
+    discount: "5% OFF",
+    rating: 5,
+    reviews: 156,
+    condition: 'New'
+  },
+  {
+    id: "laptop-new-3",
+    name: "Lenovo ThinkPad X1 Carbon Gen 11",
+    price: 165000,
+    rentPrice: 8500,
+    specs: "Intel Core i7 13th Gen, 32GB RAM, 1TB SSD",
+    description: "Business flagship with military-grade durability",
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
+    brand: "Lenovo",
+    rating: 5,
+    reviews: 243,
+    condition: 'New'
+  },
+  {
+    id: "laptop-new-4",
+    name: "ASUS ROG Zephyrus G14",
+    price: 155000,
+    rentPrice: 8000,
+    specs: "AMD Ryzen 9, 16GB RAM, 1TB SSD, RTX 4060",
+    description: "Compact gaming powerhouse with AniMe Matrix display",
+    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
+    brand: "Asus",
+    discount: "8% OFF",
+    rating: 5,
+    reviews: 298,
+    condition: 'New'
+  },
+  {
+    id: "laptop-new-5",
+    name: "Acer Swift 3",
+    price: 65000,
+    rentPrice: 3500,
+    specs: "Intel Core i5 12th Gen, 8GB RAM, 512GB SSD",
+    description: "Affordable and portable laptop for everyday use",
+    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
+    brand: "Acer",
+    rating: 4,
+    reviews: 167,
+    condition: 'New'
+  },
+  {
+    id: "laptop-new-6",
+    name: "MSI Stealth 15M",
+    price: 125000,
+    rentPrice: 6500,
+    specs: "Intel Core i7 12th Gen, 16GB RAM, 512GB SSD, RTX 3060",
+    description: "Slim gaming laptop with powerful performance",
+    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
+    brand: "MSI",
+    rating: 4,
+    reviews: 134,
+    condition: 'New'
+  }
+];
+
+// Static Deals Laptops data (from /deals/laptops page)
+const staticDealsLaptops = [
+  {
+    id: "1",
+    name: "MacBook Pro 14\" M3",
+    brand: "Apple",
+    price: 169900,
+    rentPrice: 8500,
+    specs: "M3 chip, 16GB RAM, 512GB SSD",
+    description: "Latest MacBook Pro with stunning performance",
+    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
+    discount: "15% OFF",
+    rating: 5,
+    reviews: 234,
+    condition: 'New'
+  },
+  {
+    id: "2",
+    name: "Dell XPS 15",
+    brand: "Dell",
+    price: 135000,
+    rentPrice: 7000,
+    specs: "Intel i7, 16GB RAM, 512GB SSD",
+    description: "Premium ultrabook with InfinityEdge display",
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
+    discount: "13% OFF",
+    rating: 5,
+    reviews: 189,
+    condition: 'New'
+  },
+  {
+    id: "3",
+    name: "Lenovo ThinkPad X1",
+    brand: "Lenovo",
+    price: 125000,
+    rentPrice: 6500,
+    specs: "Intel i7, 16GB RAM, 1TB SSD",
+    description: "Business-class laptop with legendary durability",
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
+    rating: 5,
+    reviews: 312,
+    condition: 'New'
+  },
+  {
+    id: "4",
+    name: "HP Envy 14",
+    brand: "HP",
+    price: 95000,
+    rentPrice: 5000,
+    specs: "Intel i5, 16GB RAM, 512GB SSD",
+    description: "Sleek and powerful for creative professionals",
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
+    discount: "10% OFF",
+    rating: 4,
+    reviews: 156,
+    condition: 'New'
+  },
+  {
+    id: "5",
+    name: "Asus ROG Strix G15",
+    brand: "Asus",
+    price: 145000,
+    rentPrice: 7500,
+    specs: "Ryzen 9, 32GB RAM, 1TB SSD, RTX 4060",
+    description: "Gaming powerhouse with RGB lighting",
+    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
+    discount: "20% OFF",
+    rating: 5,
+    reviews: 287,
+    condition: 'New'
+  },
+  {
+    id: "6",
+    name: "HP Spectre x360",
+    brand: "HP",
+    price: 125000,
+    rentPrice: 6000,
+    specs: "Intel i7, 16GB RAM, 512GB SSD",
+    description: "Convertible 2-in-1 with stunning design",
+    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
+    rating: 4,
+    reviews: 198,
+    condition: 'New'
+  },
+  {
+    id: "7",
+    name: "Acer Swift 3",
+    brand: "Acer",
+    price: 65000,
+    rentPrice: 3500,
+    specs: "Ryzen 5, 8GB RAM, 512GB SSD",
+    description: "Affordable and portable everyday laptop",
+    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&h=400&fit=crop",
+    discount: "25% OFF",
+    rating: 4,
+    reviews: 423,
+    condition: 'New'
+  },
+  {
+    id: "8",
+    name: "MSI Prestige 14",
+    brand: "MSI",
+    price: 115000,
+    rentPrice: 6000,
+    specs: "Intel i7, 16GB RAM, 512GB SSD",
+    description: "Professional laptop for content creators",
+    image: "https://images.unsplash.com/photo-1561578397-9f0c7d2e9d8e?w=600&h=400&fit=crop",
+    rating: 4,
+    reviews: 167,
+    condition: 'New'
+  },
+];
+
 const reviews = [
   {
     id: 1,
@@ -95,14 +292,47 @@ export default function LaptopDetailsPage() {
   const [isFavorite, setIsFavorite] = useState(false);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0);
+  const [similarProducts, setSimilarProducts] = useState<any[]>([]);
 
   useEffect(() => {
     const getLaptopFromStorage = () => {
       try {
+        // Check all static laptop sources
+        const staticLaptop = staticNewLaptops.find(l => l.id === params.id) ||
+                           staticDealsLaptops.find(l => l.id === params.id);
+
+        // Get refurbished laptops from localStorage
         const laptopsData = localStorage.getItem("laptops");
+        let refurbishedLaptops: any[] = [];
         if (laptopsData) {
-          const laptops = JSON.parse(laptopsData);
-          const selectedLaptop = laptops.find((l: any) => l.id === params.id);
+          refurbishedLaptops = JSON.parse(laptopsData);
+        }
+
+        if (staticLaptop) {
+          // Format static laptop
+          const formattedLaptop = {
+            ...staticLaptop,
+            specs: {
+              processor: staticLaptop.specs,
+              ram: 'See description',
+              storage: 'See description',
+              display: 'Premium display',
+              graphics: 'Integrated/Dedicated GPU',
+            }
+          };
+          setLaptop(formattedLaptop);
+
+          // Get similar products from all sources
+          const allLaptops = [
+            ...staticNewLaptops.filter(l => l.id !== params.id),
+            ...staticDealsLaptops.filter(l => l.id !== params.id),
+            ...refurbishedLaptops
+          ];
+          setSimilarProducts(allLaptops.slice(0, 3));
+        } else {
+          // Check localStorage for refurbished laptops
+          const selectedLaptop = refurbishedLaptops.find((l: any) => l.id === params.id);
           if (selectedLaptop) {
             // Transform specs into proper format
             const formattedLaptop = {
@@ -116,6 +346,14 @@ export default function LaptopDetailsPage() {
               }
             };
             setLaptop(formattedLaptop);
+
+            // Get similar products from all sources
+            const allLaptops = [
+              ...staticNewLaptops,
+              ...staticDealsLaptops,
+              ...refurbishedLaptops.filter((l: any) => l.id !== params.id)
+            ];
+            setSimilarProducts(allLaptops.slice(0, 3));
           }
         }
 
@@ -214,13 +452,37 @@ export default function LaptopDetailsPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Left Column - Image */}
-          <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
-            <img
-              src={laptop.image}
-              alt={laptop.name}
-              className="w-full h-full object-contain p-8"
-            />
+          {/* Left Column - Image Gallery */}
+          <div className="space-y-4">
+            {/* Main Image */}
+            <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
+              <img
+                src={laptop.image}
+                alt={laptop.name}
+                className="w-full h-full object-contain p-8"
+              />
+            </div>
+
+            {/* Thumbnail Images */}
+            <div className="grid grid-cols-4 gap-3">
+              {[laptop.image, laptop.image, laptop.image, laptop.image].map((img, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImage(index)}
+                  className={`aspect-square bg-neutral-50 rounded-lg overflow-hidden border-2 transition-all ${
+                    selectedImage === index
+                      ? "border-[#2053db] ring-2 ring-[#2053db]/20"
+                      : "border-neutral-200 hover:border-neutral-300"
+                  }`}
+                >
+                  <img
+                    src={img}
+                    alt={`${laptop.name} view ${index + 1}`}
+                    className="w-full h-full object-contain p-2"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Right Column - Product Info */}
@@ -232,6 +494,25 @@ export default function LaptopDetailsPage() {
               <h1 className="text-3xl font-bold text-gray-900">
                 {laptop.name}
               </h1>
+
+              {/* Rating */}
+              <div className="flex items-center gap-2 mt-3">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-4 h-4 ${i < Math.floor(laptop.rating || 4.5)
+                          ? "fill-[#FFA800] text-[#FFA800]"
+                          : "text-neutral-300"
+                        }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-medium text-sm">{laptop.rating || 4.5} out of 5</span>
+                <span className="text-neutral-500 text-sm">
+                  ({laptop.reviews || 232} reviews)
+                </span>
+              </div>
 
               {/* Price Toggle and Display */}
               <div className="mt-6 space-y-4">
@@ -417,6 +698,15 @@ export default function LaptopDetailsPage() {
                 >
                   Description
                 </button>
+                <button
+                  onClick={() => setSelectedTab("reviews")}
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "reviews"
+                      ? "border-neutral-800 text-neutral-800"
+                      : "border-transparent text-neutral-500 hover:text-neutral-700"
+                    }`}
+                >
+                  Reviews
+                </button>
               </div>
             </div>
 
@@ -445,53 +735,80 @@ export default function LaptopDetailsPage() {
                 </p>
               </div>
             )}
+
+            {selectedTab === "reviews" && (
+              <div className="space-y-6">
+                {reviews.map((review) => (
+                  <div
+                    key={review.id}
+                    className="border-b border-neutral-200 pb-6 last:border-b-0"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <div className="font-medium text-neutral-800">
+                          {review.name}
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`w-3 h-3 ${i < review.rating
+                                    ? "fill-[#FFA800] text-[#FFA800]"
+                                    : "text-neutral-300"
+                                  }`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-neutral-500">
+                            {review.date}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <h4 className="font-medium text-neutral-800 mb-2">
+                      {review.title}
+                    </h4>
+                    <p className="text-neutral-600 text-sm">{review.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Customer Reviews Section */}
-        <div className="mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-semibold text-neutral-800">
-              Customer Reviews
+        {/* Similar Products Section */}
+        {similarProducts.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
+              Similar Products
             </h2>
-            <div className="flex items-center gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${i < Math.floor(laptop.rating || 4)
-                          ? "fill-[#FFA800] text-[#FFA800]"
-                          : "text-neutral-300"
-                        }`}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {similarProducts.map((product) => (
+                <div
+                  key={product.id}
+                  className="border border-neutral-200 rounded-lg hover:shadow-md transition bg-white cursor-pointer"
+                  onClick={() => {
+                    window.location.href = `/laptop/${product.id}`;
+                  }}
+                >
+                  <div className="aspect-[4/3] bg-neutral-50 p-6">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-contain"
                     />
-                  ))}
-                </div>
-                <span className="font-medium">{laptop.rating || 4} out of 5</span>
-              </div>
-              <span className="text-neutral-500">
-                ({laptop.reviews || reviews.length} reviews)
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {reviews.map((review) => (
-              <div
-                key={review.id}
-                className="border-b border-neutral-200 pb-6 last:border-b-0"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <div className="font-medium text-neutral-800">
-                      {review.name}
-                    </div>
-                    <div className="flex items-center gap-2 mt-1">
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-medium text-neutral-800 mb-2">
+                      {product.name}
+                    </h3>
+                    <div className="flex items-center gap-2 mb-2">
                       <div className="flex items-center gap-1">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className={`w-3 h-3 ${i < review.rating
+                            className={`w-3 h-3 ${i < Math.floor(product.rating || 4)
                                 ? "fill-[#FFA800] text-[#FFA800]"
                                 : "text-neutral-300"
                               }`}
@@ -499,67 +816,18 @@ export default function LaptopDetailsPage() {
                         ))}
                       </div>
                       <span className="text-xs text-neutral-500">
-                        {review.date}
+                        ({product.reviews || 0})
                       </span>
                     </div>
-                  </div>
-                </div>
-                <h4 className="font-medium text-neutral-800 mb-2">
-                  {review.title}
-                </h4>
-                <p className="text-neutral-600 text-sm">{review.comment}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Similar Products Section */}
-        <div>
-          <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
-            Similar Products
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {similarProducts.map((product) => (
-              <div
-                key={product.id}
-                className="border border-neutral-200 rounded-lg hover:shadow-md transition bg-white cursor-pointer"
-                onClick={() => router.push(`/laptop/${product.id}`)}
-              >
-                <div className="aspect-[4/3] bg-neutral-50 p-6">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-medium text-neutral-800 mb-2">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-3 h-3 ${i < Math.floor(product.rating)
-                              ? "fill-[#FFA800] text-[#FFA800]"
-                              : "text-neutral-300"
-                            }`}
-                        />
-                      ))}
+                    <div className="text-lg font-semibold text-neutral-800">
+                      ₹{product.price?.toLocaleString()}
                     </div>
-                    <span className="text-xs text-neutral-500">
-                      ({product.reviews})
-                    </span>
-                  </div>
-                  <div className="text-lg font-semibold text-neutral-800">
-                    ${product.price}
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </main>
 
       {/* Toast Notification */}

@@ -11,9 +11,9 @@ const AboutUs = () => (
             Exclusive  Deals
           
         </h1>
-       <button className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150">
-  Explore Deals
-</button>
+        <p className="text-lg md:text-xl text-gray-700 mb-8 px-4 max-w-2xl mx-auto">
+          Unlock unbeatable laptop rental deals tailored for students. Experience top-tier technology at student-friendly prices, perfect for your academic journey.  
+        </p>
 
       </div>
 
@@ -38,41 +38,21 @@ const AboutUs = () => (
             "polygon(0 10%, 2% 8%, 4% 10%, 6% 8%, 8% 10%, 10% 6%, 12% 10%, 14% 8%, 16% 10%, 18% 7%, 20% 10%, 22% 8%, 24% 10%, 26% 6%, 28% 10%, 30% 8%, 32% 10%, 34% 7%, 36% 10%, 38% 8%, 40% 10%, 42% 6%, 44% 10%, 46% 8%, 48% 10%, 50% 7%, 52% 10%, 54% 8%, 56% 10%, 58% 6%, 60% 10%, 62% 8%, 64% 10%, 66% 7%, 68% 10%, 70% 8%, 72% 10%, 74% 6%, 76% 10%, 78% 8%, 80% 10%, 82% 7%, 84% 10%, 86% 8%, 88% 10%, 90% 6%, 92% 10%, 94% 8%, 96% 10%, 98% 7%, 100% 10%, 100% 100%, 0 100%)",
         }}
       >
-        <div className="w-full px-4 mt-10">
-          <h3 className="text-2xl font-bold text-center text-white mb-6">
-            Trusted by Leading Brands
-          </h3>
-
-          {/* Logo Ticker */}
-          <div className="relative">
-            {/* Left Fade */}
-            <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#2053db] to-transparent z-10" />
-
-            {/* Scrolling Wrapper */}
-            <div className="overflow-hidden">
-              <div className="flex w-max animate-marquee">
-                {[
-                  { name: "Dell", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/1200px-Dell_logo_2016.svg.png" },
-                  { name: "Apple", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/1024px-Apple_logo_black.svg.png" },
-                  { name: "HP", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/1024px-HP_logo_2012.svg.png" },
-                  { name: "Lenovo", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lenovo_global_logo.svg/1024px-Lenovo_global_logo.svg.png" },
-                  { name: "Asus", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ASUS_Logo.svg/1024px-ASUS_Logo.svg.png" },
-                  { name: "Acer", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Acer_logo_2011.svg/1024px-Acer_logo_2011.svg.png" },
-                  { name: "MSI", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/MSI_logo.svg/1024px-MSI_logo.svg.png" },
-                  { name: "Samsung", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/1024px-Samsung_Logo.svg.png" },
-                  { name: "Dell", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/1200px-Dell_logo_2016.svg.png" },
-                  { name: "Apple", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/1024px-Apple_logo_black.svg.png" },
-                  { name: "HP", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/1024px-HP_logo_2012.svg.png" },
-                  { name: "Lenovo", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Lenovo_global_logo.svg/1024px-Lenovo_global_logo.svg.png" },
-                  { name: "Asus", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ASUS_Logo.svg/1024px-ASUS_Logo.svg.png" },
-                  { name: "Acer", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Acer_logo_2011.svg/1024px-Acer_logo_2011.svg.png" },
-                  { name: "MSI", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/MSI_logo.svg/1024px-MSI_logo.svg.png" },
-                  { name: "Samsung", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/1024px-Samsung_Logo.svg.png" },
-                ].map((company, index) => (
-                  <div
-                    key={index}
-                    className="flex-shrink-0 w-24 h-12 mx-8 relative brightness-0 invert opacity-80 hover:opacity-100 transition-all duration-300"
-                  >
+        <div className="w-full px-4 max-w-7xl mx-auto -mt-16">
+          {/* Main Grid Container */}
+          <div className="grid grid-cols-7 gap-0 border-2 border-white/30">
+            {/* Left Side - 3 Logos */}
+            <div className="col-span-1 grid grid-rows-3">
+              {[
+                { name: "Dell", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/1200px-Dell_logo_2016.svg.png" },
+                { name: "Apple", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/1024px-Apple_logo_black.svg.png" },
+                { name: "Alienware", logo: "/brand-logos/alienware.png" },
+              ].map((company, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                >
+                  <div className={`relative brightness-0 invert opacity-90 ${company.name === "Alienware" ? "w-28 h-14" : "w-20 h-10"}`}>
                     <Image
                       src={company.logo}
                       alt={company.name}
@@ -81,12 +61,113 @@ const AboutUs = () => (
                       unoptimized
                     />
                   </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Center Section */}
+            <div className="col-span-5">
+              {/* Top Row - 5 Logos */}
+              <div className="grid grid-cols-5">
+                {[
+                  { name: "HP", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/1024px-HP_logo_2012.svg.png" },
+                  { name: "Lenovo", logo: "/brand-logos/lenovo.png" },
+                  { name: "Asus", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ASUS_Logo.svg/1024px-ASUS_Logo.svg.png" },
+                  { name: "Acer", logo: "/brand-logos/acer.png" },
+                  { name: "MSI", logo: "/brand-logos/msi.png" },
+                ].map((company, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                  >
+                    <div className="relative w-20 h-10 brightness-0 invert opacity-90">
+                      <Image
+                        src={company.logo}
+                        alt={company.name}
+                        fill
+                        className="object-contain"
+                        unoptimized
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Center Text - Scrolling Ticker */}
+              <div className="relative flex items-center justify-center h-32 border border-white/30 col-span-5 overflow-hidden">
+                {/* Left Fade */}
+                <div className="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#2053db] to-transparent z-10" />
+
+                {/* Scrolling Text */}
+                <div className="flex w-max animate-ticker">
+                  {[...Array(8)].map((_, i) => (
+                    <h3
+                      key={i}
+                      className={`text-3xl md:text-4xl font-bold px-8 whitespace-nowrap ${
+                        i % 2 === 0
+                          ? 'text-white'
+                          : 'text-transparent [-webkit-text-stroke:2px_white] [text-stroke:2px_white]'
+                      }`}
+                    >
+                      Trusted by Leading Brands
+                    </h3>
+                  ))}
+                </div>
+
+                {/* Right Fade */}
+                <div className="absolute right-0 top-0 w-20 h-full bg-gradient-to-l from-[#2053db] to-transparent z-10" />
+              </div>
+
+              {/* Bottom Row - 5 Logos */}
+              <div className="grid grid-cols-5">
+                {[
+                  { name: "Samsung", logo: "/brand-logos/samsung.png" },
+                  { name: "ROG", logo: "/brand-logos/rog.png" },
+                  { name: "Microsoft", logo: "/brand-logos/microsoft.png" },
+                  { name: "Sony", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Sony_logo.svg/1024px-Sony_logo.svg.png" },
+                  { name: "Razer", logo: "/brand-logos/razer.png" },
+                ].map((company, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                  >
+                    <div className={`relative brightness-0 invert opacity-90 ${company.name === "Samsung" || company.name === "Razer" ? "w-28 h-14" : "w-20 h-10"}`}>
+                      <Image
+                        src={company.logo}
+                        alt={company.name}
+                        fill
+                        className="object-contain"
+                        unoptimized
+                      />
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
 
-            {/* Right Fade */}
-            <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#2053db] to-transparent z-10" />
+            {/* Right Side - 3 Logos */}
+            <div className="col-span-1 grid grid-rows-3">
+              {[
+                { name: "Intel", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Intel_logo_%282006-2020%29.svg/1024px-Intel_logo_%282006-2020%29.svg.png" },
+                { name: "AMD", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/1024px-AMD_Logo.svg.png" },
+                { name: "NVIDIA", logo: "https://upload.wikimedia.org/wikipedia/sco/thumb/2/21/Nvidia_logo.svg/1024px-Nvidia_logo.svg.png" },
+              ].map((company, index) => (
+                <div
+                  key={index}
+                  className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                >
+                  <div className="relative w-20 h-10 brightness-0 invert opacity-90">
+                    <Image
+                      src={company.logo}
+                      alt={company.name}
+                      fill
+                      className="object-contain"
+                      unoptimized
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
@@ -127,9 +208,9 @@ const AboutUs = () => (
         <span className="text-gray-700">Flexible terms & bulk delivery options</span>
       </div>
     </div>
-    <button className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150">
+    {/* <button className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150">
       Get Corporate Quote
-    </button>
+    </button> */}
   </div>
 
   {/* Right side images - Same structure kept */}
@@ -164,7 +245,7 @@ const AboutUs = () => (
     </section>
 
     <style jsx>{`
-      @keyframes marquee {
+      @keyframes ticker {
         0% {
           transform: translateX(0);
         }
@@ -173,14 +254,8 @@ const AboutUs = () => (
         }
       }
 
-      .animate-marquee {
-        display: flex;
-        animation: marquee 25s linear infinite;
-      }
-
-      /* Smooth animation on hover pause */
-      .animate-marquee:hover {
-        animation-play-state: paused;
+      .animate-ticker {
+        animation: ticker 15s linear infinite;
       }
     `}</style>
   </main>

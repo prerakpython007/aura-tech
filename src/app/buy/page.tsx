@@ -1,6 +1,5 @@
 import Header from "@/components/Header";
-import LaptopGrid from "@/components/Products";
-import FooterSection from "@/components/FooterSection";
+import LaptopGrid from "@/components/LaptopProducts";
 
 export default function LaptopsPage() {
   return (
@@ -12,8 +11,6 @@ export default function LaptopsPage() {
           <LaptopGrid />
         </section>
       </main>
-
-      <FooterSection />
     </div>
   );
 }

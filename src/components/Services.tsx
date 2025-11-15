@@ -10,7 +10,7 @@ const Services = () => {
       details:
         "Perfect for businesses, students, and professionals. Get enterprise-grade laptops without the capital investment. Upgrade anytime.",
       icon: Laptop,
-      image: "/rent.png",
+      image: "/service-cards/rent.png",
     },
     {
       id: 2,
@@ -19,7 +19,7 @@ const Services = () => {
       details:
         "Save up to 60% on certified refurbished devices. Full diagnostics, performance testing, and 2-year warranty on all purchases.",
       icon: ShoppingCart,
-      image: "/buy.png",
+      image: "/service-cards/buy.png",
     },
     {
       id: 3,
@@ -28,7 +28,7 @@ const Services = () => {
       details:
         "Hardware repairs, software fixes, and data recovery. Expert technicians with 10+ years of experience. 24-hour turnaround available.",
       icon: Wrench,
-      image: "/repair.png",
+      image: "/service-cards/repair.png",
     },
     {
       id: 4,
@@ -37,7 +37,7 @@ const Services = () => {
       details:
         "Complete restoration with hardware upgrades, OS installation, and quality verification. Extend device lifecycle responsibly.",
       icon: Sparkles,
-      image: "/refurbished.png",
+      image: "/service-cards/refurbished.png",
     },
   ]
 

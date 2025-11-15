@@ -42,7 +42,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 8500,
       specs: "M3 chip, 16GB RAM, 512GB SSD",
       description: "Latest MacBook Pro with stunning performance",
-      image: "/laptop1.png",
+      image: "https://images.unsplash.com/photo-1651241680016-cc9e407e7dc3?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
       discount: "15% OFF",
       rating: 5,
       reviews: 234
@@ -55,7 +55,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 7000,
       specs: "Intel i7, 16GB RAM, 512GB SSD",
       description: "Premium ultrabook with InfinityEdge display",
-      image: "/laptop2.png",
+      image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
       discount: "13% OFF",
       rating: 5,
       reviews: 189
@@ -68,7 +68,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 6500,
       specs: "Intel i7, 16GB RAM, 1TB SSD",
       description: "Business-class laptop with legendary durability",
-      image: "/laptop3.png",
+      image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
       rating: 5,
       reviews: 312
     },
@@ -80,7 +80,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 5000,
       specs: "Intel i5, 16GB RAM, 512GB SSD",
       description: "Sleek and powerful for creative professionals",
-      image: "/laptop4.png",
+      image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
       discount: "10% OFF",
       rating: 4,
       reviews: 156
@@ -93,7 +93,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 7500,
       specs: "Ryzen 9, 32GB RAM, 1TB SSD, RTX 4060",
       description: "Gaming powerhouse with RGB lighting",
-      image: "/laptop5.png",
+      image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
       discount: "20% OFF",
       rating: 5,
       reviews: 287
@@ -106,7 +106,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 6000,
       specs: "Intel i7, 16GB RAM, 512GB SSD",
       description: "Convertible 2-in-1 with stunning design",
-      image: "/laptop6.png",
+      image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
       rating: 4,
       reviews: 198
     },
@@ -118,7 +118,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 3500,
       specs: "Ryzen 5, 8GB RAM, 512GB SSD",
       description: "Affordable and portable everyday laptop",
-      image: "/laptop7.png",
+      image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&h=400&fit=crop",
       discount: "25% OFF",
       rating: 4,
       reviews: 423
@@ -131,7 +131,7 @@ export default function DealsLaptopsPage() {
       rentPrice: 6000,
       specs: "Intel i7, 16GB RAM, 512GB SSD",
       description: "Professional laptop for content creators",
-      image: "/laptop8.png",
+      image: "https://images.unsplash.com/photo-1602080858428-57174f9431cf?w=600&h=400&fit=crop",
       rating: 4,
       reviews: 167
     },

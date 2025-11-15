@@ -11,6 +11,7 @@ const Header = () => {
   const [lastScrollY, setLastScrollY] = useState(0);
   const [activeLink, setActiveLink] = useState<string | null>(null);
   const [cartCount, setCartCount] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -71,6 +72,25 @@ const Header = () => {
     { name: "Contact Us", href: "/contact" },
   ];
 
+  // Handle search field click - scroll to products
+  const handleSearchClick = () => {
+    const productsSection = document.getElementById('products');
+    if (productsSection) {
+      productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
+  // Handle search input change - filter products
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const query = e.target.value;
+    setSearchQuery(query);
+
+    // Dispatch custom event to filter products
+    window.dispatchEvent(new CustomEvent('searchProducts', {
+      detail: { query }
+    }));
+  };
+
   return (
     <>
       {/* Spacer to prevent content from hiding behind fixed navbar */}
@@ -126,14 +146,14 @@ const Header = () => {
                   <input
                     type="text"
                     placeholder="Search products..."
-                    className="bg-transparent text-white rounded-none px-3 py-1 pl-8 outline-none border-0 border-b border-gray-300 focus:border-transparent transition-all duration-300 w-full placeholder-gray-500"
+                    value={searchQuery}
+                    onClick={handleSearchClick}
+                    onChange={handleSearchChange}
+                    className="bg-transparent text-black rounded-none px-3 py-1 pl-8 outline-none border-0 border-b border-gray-300 focus:border-[#2053db] transition-all duration-300 w-full placeholder-gray-400"
                   />
                   <span className="absolute left-2 top-1/2 transform -translate-y-1/2 text-[#25a9ff]">
                     <Search size={16} />
                   </span>
-
-                  {/* Animated border effect */}
-                 
                 </div>
               </div>
             </div>
@@ -209,10 +229,6 @@ const Header = () => {
           .relative:focus-within .input-focus-border {
             width: 100%;
             height: 1px;
-          }
-          input:focus {
-            background: transparent;
-            border-bottom-color: transparent !important;
           }
         `}</style>
       </header>

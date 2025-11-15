@@ -21,7 +21,7 @@ const LatestDeals = () => {
       id: "laptops",
       title: "New Arrivals",
       subtitle: "Reasonable Refurbished Laptops",
-      image: "/man-laptop.png",
+      image: "/banners/banner1.jpg",
       link: "/deals/laptops",
       bgGradient: "from-blue-500 via-purple-500 to-pink-500",
     },
@@ -29,7 +29,7 @@ const LatestDeals = () => {
       id: "iphones",
       title: "Latest iPhones",
       subtitle: "Premium Smartphones at Great Prices",
-      image: "/girl-laptop.png",
+      image: "/banners/banner2.png",
       link: "/deals/iphones",
       bgGradient: "from-green-500 via-teal-500 to-blue-500",
     },
@@ -49,7 +49,7 @@ const LatestDeals = () => {
   };
 
   return (
-    <section className="w-full py-16 bg-white">
+    <section className="w-full py-16 bg-grey-100">
       <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
         {/* Section Header */}
         <div className="text-center mb-10">
@@ -108,36 +108,17 @@ const LatestDeals = () => {
                   href={banner.link}
                   className="group flex-shrink-0 w-full"
                 >
-                  <div className={`relative h-[300px] bg-gradient-to-r ${banner.bgGradient} rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform duration-300`}>
-                    {/* Banner Content */}
-                    <div className="absolute inset-0 flex items-center justify-between px-8 md:px-16">
-                      {/* Text Content */}
-                      <div className="z-10">
-                        <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
-                          {banner.title}
-                        </h2>
-                        <p className="text-lg md:text-xl text-white/90 mb-6">
-                          {banner.subtitle}
-                        </p>
-                        <div className="inline-flex items-center gap-2 px-6 py-3 bg-white text-gray-900 rounded-full font-semibold hover:bg-gray-100 transition-all duration-200">
-                          Shop Now
-                          <span className="text-xl">→</span>
-                        </div>
-                      </div>
-
-                      {/* Banner Image */}
-                      <div className="relative w-[300px] h-[250px] hidden md:block">
-                        <Image
-                          src={banner.image}
-                          alt={banner.title}
-                          fill
-                          className="object-contain"
-                          sizes="300px"
-                          unoptimized
-                          priority
-                        />
-                      </div>
-                    </div>
+                  <div className="relative h-[400px] md:h-[700px] rounded-2xl overflow-hidden hover:scale-[1.02] transition-transform duration-300">
+                    {/* Full Banner Image */}
+                    <Image
+                      src={banner.image}
+                      alt={banner.title}
+                      fill
+                      className="object-cover"
+                      sizes="100vw"
+                      unoptimized
+                      priority
+                    />
                   </div>
                 </Link>
               ))}

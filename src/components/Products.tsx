@@ -29,7 +29,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 7500,
     specs: "Intel Core i7 13th Gen, 16GB RAM, 512GB SSD",
     description: "Ultra-premium ultrabook with stunning InfinityEdge display",
-    image: "https://i.dell.com/is/image/DellContent/content/dam/ss2/product-images/dell-client-products/notebooks/xps-notebooks/xps-13-9315/media-gallery/notebook-xps-9315-nt-blue-gallery-4.psd?fmt=png-alpha&pscan=auto&scl=1&hei=402&wid=402&qlt=100,1&resMode=sharp2&size=402,402&chrss=full",
+    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
     brand: "Dell",
     rating: 5,
     reviews: 189,
@@ -43,7 +43,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 7000,
     specs: "Intel Core i7 12th Gen, 16GB RAM, 1TB SSD",
     description: "Convertible 2-in-1 laptop with OLED display",
-    image: "https://ssl-product-images.www8-hp.com/digmedialib/prodimg/lowres/c08109782.png",
+    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
     brand: "HP",
     discount: "5% OFF",
     rating: 5,
@@ -58,7 +58,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 8500,
     specs: "Intel Core i7 13th Gen, 32GB RAM, 1TB SSD",
     description: "Business flagship with military-grade durability",
-    image: "https://p3-ofp.static.pub//fes/cms/2023/08/28/6uo91hbmo5g5rbic63rk8a25qyc3y4984712.png",
+    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
     brand: "Lenovo",
     rating: 5,
     reviews: 243,
@@ -72,7 +72,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 8000,
     specs: "AMD Ryzen 9, 16GB RAM, 1TB SSD, RTX 4060",
     description: "Compact gaming powerhouse with AniMe Matrix display",
-    image: "https://dlcdnwebimgs.asus.com/gain/8e7f8e84-3e3f-4b5b-9c5e-0b0c8b0f8b0f/w800/h800",
+    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
     brand: "Asus",
     discount: "8% OFF",
     rating: 5,
@@ -87,7 +87,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 3500,
     specs: "Intel Core i5 12th Gen, 8GB RAM, 512GB SSD",
     description: "Affordable and portable laptop for everyday use",
-    image: "https://static-ecapac.acer.com/media/catalog/product/a/c/acer-swift-3-sf314-512-pure-silver-01_1_1.png",
+    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
     brand: "Acer",
     rating: 4,
     reviews: 167,
@@ -101,7 +101,7 @@ const staticNewLaptops: Product[] = [
     rentPrice: 6500,
     specs: "Intel Core i7 12th Gen, 16GB RAM, 512GB SSD, RTX 3060",
     description: "Slim gaming laptop with powerful performance",
-    image: "https://asset.msi.com/resize/image/global/product/product_1611048550e7c6c5c0c5f5c0c5f5c0c5f5c0c5f5.png62405b38c58fe0f07fcef2367d8a9ba1/1024.png",
+    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
     brand: "MSI",
     rating: 4,
     reviews: 134,
@@ -242,6 +242,7 @@ const ProductGrid = () => {
   const [showOnlyRentable, setShowOnlyRentable] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [searchQuery, setSearchQuery] = useState<string>("");
 
   // Load favorites from localStorage on component mount
   useEffect(() => {
@@ -266,6 +267,20 @@ const ProductGrid = () => {
 
     return () => {
       window.removeEventListener('activateRentFilter', handleActivateRentFilter);
+    };
+  }, []);
+
+  // Listen for search events from Header
+  useEffect(() => {
+    const handleSearch = (event: any) => {
+      const query = event.detail.query;
+      setSearchQuery(query);
+    };
+
+    window.addEventListener('searchProducts', handleSearch);
+
+    return () => {
+      window.removeEventListener('searchProducts', handleSearch);
     };
   }, []);
 
@@ -572,6 +587,19 @@ const ProductGrid = () => {
       return false;
     }
 
+    // Search query filter
+    if (searchQuery.trim() !== '') {
+      const query = searchQuery.toLowerCase();
+      const matchesName = product.name.toLowerCase().includes(query);
+      const matchesBrand = product.brand.toLowerCase().includes(query);
+      const matchesSpecs = product.specs.toLowerCase().includes(query);
+      const matchesDescription = product.description.toLowerCase().includes(query);
+
+      if (!matchesName && !matchesBrand && !matchesSpecs && !matchesDescription) {
+        return false;
+      }
+    }
+
     return true;
   });
 
@@ -600,7 +628,7 @@ const ProductGrid = () => {
   }
 
   return (
-    <section className="w-full bg-gray-100 min-h-screen py-6">
+    <section id="products" className="w-full bg-gray-100 min-h-screen py-6">
       <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
 
         {/* Section Header */}

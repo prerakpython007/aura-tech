@@ -37,7 +37,7 @@ export default function DealsIPhonesPage() {
       price: 159900,
       specs: "A17 Pro chip, 256GB",
       description: "The ultimate iPhone with titanium design",
-      image: "/iphone1.png",
+      image: "/iphone-15-pro-max.webp",
       discount: "10% OFF",
       rating: 5,
       reviews: 342
@@ -49,7 +49,7 @@ export default function DealsIPhonesPage() {
       price: 134900,
       specs: "A17 Pro chip, 128GB",
       description: "Pro performance in a compact size",
-      image: "/iphone2.png",
+      image: "/iphone-15-pro.webp",
       rating: 5,
       reviews: 289
     },
@@ -60,7 +60,7 @@ export default function DealsIPhonesPage() {
       price: 79900,
       specs: "A16 Bionic, 128GB",
       description: "Dynamic Island and advanced camera",
-      image: "/iphone3.png",
+      image: "/iphone-15.webp",
       rating: 4,
       reviews: 456
     },
@@ -71,7 +71,7 @@ export default function DealsIPhonesPage() {
       price: 89900,
       specs: "A16 Bionic, 128GB",
       description: "Larger display with all-day battery",
-      image: "/iphone4.png",
+      image: "/iphone-15plus.webp",
       rating: 4,
       reviews: 234
     },
@@ -82,7 +82,7 @@ export default function DealsIPhonesPage() {
       price: 69900,
       specs: "A15 Bionic, 128GB",
       description: "Great value and performance",
-      image: "/iphone5.png",
+      image: "/iphone-14.webp",
       discount: "20% OFF",
       rating: 4,
       reviews: 678
@@ -94,7 +94,7 @@ export default function DealsIPhonesPage() {
       price: 109900,
       specs: "A16 Bionic, 128GB",
       description: "Previous gen Pro with exceptional performance",
-      image: "/iphone6.png",
+      image: "/iphone-14-pro.webp",
       discount: "15% OFF",
       rating: 5,
       reviews: 567

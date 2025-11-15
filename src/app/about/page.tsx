@@ -140,51 +140,6 @@ const AboutPage = () => {
           <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
         </div>
 
-        {/* Arrow Background Pattern */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0 pointer-events-none opacity-30 animate-float">
-          {/* First arrow head with fade */}
-          <svg className="w-[1800px] h-[900px]" viewBox="0 0 200 100" fill="none">
-            <defs>
-              <linearGradient id="arrowGradient1-hero" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" style={{ stopColor: '#5578d8', stopOpacity: 0 }} />
-                <stop offset="50%" style={{ stopColor: '#5578d8', stopOpacity: 0.3 }} />
-                <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
-              </linearGradient>
-            </defs>
-            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1-hero)" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          {/* Second arrow head with fade */}
-          <svg className="w-[1800px] h-[900px] -mt-[750px]" viewBox="0 0 200 100" fill="none">
-            <defs>
-              <linearGradient id="arrowGradient2-hero" x1="0%" y1="100%" x2="0%" y2="0%">
-                <stop offset="0%" style={{ stopColor: '#5578d8', stopOpacity: 0 }} />
-                <stop offset="50%" style={{ stopColor: '#5578d8', stopOpacity: 0.3 }} />
-                <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
-              </linearGradient>
-            </defs>
-            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2-hero)" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-        </div>
-
-        {/* Floating Tech Icons */}
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-32 right-20 animate-bounce-slow">
-            <div className="w-16 h-16 bg-white/80 backdrop-blur rounded-xl shadow-lg flex items-center justify-center">
-              <Shield className="w-8 h-8 text-[#2053db]" />
-            </div>
-          </div>
-          <div className="absolute bottom-32 left-20 animate-bounce-slow" style={{animationDelay: '0.5s'}}>
-            <div className="w-16 h-16 bg-white/80 backdrop-blur rounded-xl shadow-lg flex items-center justify-center">
-              <Zap className="w-8 h-8 text-sky-500" />
-            </div>
-          </div>
-          <div className="absolute top-1/2 right-1/3 animate-bounce-slow" style={{animationDelay: '1s'}}>
-            <div className="w-16 h-16 bg-white/80 backdrop-blur rounded-xl shadow-lg flex items-center justify-center">
-              <Award className="w-8 h-8 text-cyan-500" />
-            </div>
-          </div>
-        </div>
-
         <div className="relative z-10 grid md:grid-cols-2 gap-20 items-center">
           {/* Left - Text */}
           <div className="animate-fadeInUp">
@@ -210,9 +165,6 @@ const AboutPage = () => {
                   Explore Products
                 </button>
               </Link>
-              <button className="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold text-lg border-2 border-gray-300">
-                Learn More
-              </button>
             </div>
 
             {/* Mini Stats */}
@@ -254,18 +206,6 @@ const AboutPage = () => {
               />
             </div>
 
-            {/* Floating Badge */}
-            <div className="absolute -bottom-4 left-8 bg-white p-4 rounded-2xl shadow-xl border-2 border-gray-100 animate-bounce-slow">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                  <CheckCircle className="w-6 h-6 text-green-600" />
-                </div>
-                <div>
-                  <div className="font-bold text-gray-900">Certified Quality</div>
-                  <div className="text-sm text-gray-500">100% Tested</div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
@@ -329,7 +269,7 @@ const AboutPage = () => {
         `}</style>
       </section>
 
-      {/* Brand Ticker Section */}
+      {/* Brand Logos Ticker Section */}
       <section className="w-full bg-gray-50 py-12 overflow-hidden">
         <div className="max-w-6xl mx-auto px-4">
           <h3 className="text-2xl font-bold text-center text-gray-800 mb-8">
@@ -341,12 +281,29 @@ const AboutPage = () => {
               <div className="flex animate-marquee">
                 {[...Array(2)].map((_, groupIndex) => (
                   <div key={groupIndex} className="flex gap-16 mr-16">
-                    {["Dell", "Apple", "HP", "Lenovo", "ASUS", "Acer", "MSI", "Samsung"].map((brand, index) => (
+                    {[
+                      { name: "Acer", logo: "/brand-logos/acer.png" },
+                      { name: "Alienware", logo: "/brand-logos/alienware.png" },
+                      { name: "Lenovo", logo: "/brand-logos/lenovo.png" },
+                      { name: "Microsoft", logo: "/brand-logos/microsoft.png" },
+                      { name: "MSI", logo: "/brand-logos/msi.png" },
+                      { name: "Razer", logo: "/brand-logos/razer.png" },
+                      { name: "ROG", logo: "/brand-logos/rog.png" },
+                      { name: "Samsung", logo: "/brand-logos/samsung.png" },
+                    ].map((brand, index) => (
                       <div
                         key={index}
                         className="flex-shrink-0 px-8 py-4 bg-white rounded-xl border-2 border-gray-200"
                       >
-                        <span className="text-xl font-bold text-gray-700">{brand}</span>
+                        <div className="relative w-24 h-12">
+                          <Image
+                            src={brand.logo}
+                            alt={brand.name}
+                            fill
+                            className="object-contain grayscale"
+                            unoptimized
+                          />
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -496,83 +453,161 @@ const AboutPage = () => {
         </div>
       </section>
 
-      {/* Testimonials Section */}
-      <section className="max-w-6xl mx-auto px-4 py-20 mb-32">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-            What Our <span className="text-[#2053db]">Customers</span> Say
-          </h2>
-          <p className="text-xl text-gray-600">Real experiences from real customers</p>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              name: "John Smith",
-              role: "Business Owner",
-              review: "Aura Tech provided me with a refurbished MacBook that looks and performs like new. The savings were incredible!",
-              rating: 5
-            },
-            {
-              name: "Sarah Johnson",
-              role: "Student",
-              review: "Fast delivery and excellent customer service. My refurbished iPhone works perfectly. Highly recommend!",
-              rating: 5
-            },
-            {
-              name: "Michael Chen",
-              role: "Developer",
-              review: "Quality products at unbeatable prices. The warranty gave me peace of mind. Will definitely buy again!",
-              rating: 5
-            }
-          ].map((testimonial, index) => (
-            <div key={index} className="relative">
-              <div className="bg-white p-8 rounded-2xl border-2 border-gray-200 hover:border-[#2053db] transition-colors">
-                <Quote className="w-10 h-10 text-[#2053db]/20 mb-4" />
-                <div className="flex gap-1 mb-4">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} className="w-5 h-5 fill-yellow-400 text-yellow-400" />
-                  ))}
-                </div>
-                <p className="text-gray-600 mb-6 italic">"{testimonial.review}"</p>
-                <div>
-                  <p className="font-bold text-gray-900">{testimonial.name}</p>
-                  <p className="text-sm text-gray-500">{testimonial.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="bg-gray-50 py-20 mb-32">
-        <div className="max-w-6xl mx-auto px-4">
+      {/* Testimonials Section - Vertical Tickers */}
+      <section className="w-full bg-white py-20 mb-32">
+        <div className="max-w-7xl mx-auto px-4">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Meet Our <span className="text-[#2053db]">Team</span>
+              What Our <span className="text-[#2053db]">Customers</span> Say
             </h2>
-            <p className="text-xl text-gray-600">The experts behind your tech solutions</p>
+            <p className="text-xl text-gray-600">Real experiences from our amazing community</p>
           </div>
 
-          <div className="grid md:grid-cols-4 gap-8">
-            {[
-              { name: "Alex Kumar", role: "CEO & Founder", icon: <Users className="w-16 h-16" /> },
-              { name: "Lisa Wang", role: "Head of Quality", icon: <Shield className="w-16 h-16" /> },
-              { name: "David Martinez", role: "Customer Success", icon: <Headphones className="w-16 h-16" /> },
-              { name: "Emma Wilson", role: "Operations Lead", icon: <Zap className="w-16 h-16" /> }
-            ].map((member, index) => (
-              <div key={index} className="text-center group">
-                <div className="w-32 h-32 mx-auto mb-4 bg-gradient-to-br from-[#2053db] to-[#5578d8] rounded-full flex items-center justify-center text-white group-hover:scale-110 transition-transform">
-                  {member.icon}
-                </div>
-                <h3 className="font-bold text-xl text-gray-900 mb-1">{member.name}</h3>
-                <p className="text-gray-600">{member.role}</p>
+          {/* Three Column Vertical Tickers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 h-[600px] overflow-hidden">
+            {/* Column 1 - Scrolls Up */}
+            <div className="relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-white to-transparent z-10" />
+              <div className="animate-scroll-up space-y-4">
+                {[...Array(2)].map((_, setIndex) => (
+                  <div key={setIndex} className="space-y-4">
+                    {[
+                      { name: "John Smith", role: "Business Owner", text: "Aura Tech provided me with a refurbished MacBook that looks and performs like new. The savings were incredible!", rating: 5 },
+                      { name: "Sarah Johnson", role: "Student", text: "Fast delivery and excellent customer service. My refurbished iPhone works perfectly. Highly recommend!", rating: 5 },
+                      { name: "Michael Chen", role: "Developer", text: "Quality products at unbeatable prices. The warranty gave me peace of mind. Will definitely buy again!", rating: 5 },
+                      { name: "Emily Davis", role: "Teacher", text: "Perfect for my classroom needs! Great refurbished laptops at student-friendly prices.", rating: 5 },
+                    ].map((testimonial, index) => (
+                      <div key={index} className="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200">
+                        <Quote className="w-8 h-8 text-[#2053db]/20 mb-3" />
+                        <div className="flex gap-1 mb-3">
+                          {[...Array(testimonial.rating)].map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          ))}
+                        </div>
+                        <p className="text-gray-700 mb-4 leading-relaxed italic">"{testimonial.text}"</p>
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-[#2053db] rounded-full flex items-center justify-center text-white font-bold">
+                            {testimonial.name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                            <p className="text-sm text-gray-500">{testimonial.role}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
               </div>
-            ))}
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent z-10" />
+            </div>
+
+            {/* Column 2 - Scrolls Down */}
+            <div className="relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-white to-transparent z-10" />
+              <div className="animate-scroll-down space-y-4">
+                {[...Array(2)].map((_, setIndex) => (
+                  <div key={setIndex} className="space-y-4">
+                    {[
+                      { name: "David Wilson", role: "Photographer", text: "High-performance MacBook for editing! Saved thousands compared to buying new. Excellent quality!", rating: 5 },
+                      { name: "Lisa Anderson", role: "Startup Founder", text: "Equipped our entire team with refurbished devices. Professional service and great bulk discounts!", rating: 5 },
+                      { name: "James Taylor", role: "Student", text: "Affordable and reliable! Perfect laptop for my college assignments. Highly satisfied!", rating: 5 },
+                      { name: "Rachel Green", role: "Designer", text: "Amazing refurbished iMac! Works flawlessly for all my creative projects. Great investment!", rating: 5 },
+                    ].map((testimonial, index) => (
+                      <div key={index} className="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200">
+                        <Quote className="w-8 h-8 text-[#2053db]/20 mb-3" />
+                        <div className="flex gap-1 mb-3">
+                          {[...Array(testimonial.rating)].map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          ))}
+                        </div>
+                        <p className="text-gray-700 mb-4 leading-relaxed italic">"{testimonial.text}"</p>
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-[#2053db] rounded-full flex items-center justify-center text-white font-bold">
+                            {testimonial.name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                            <p className="text-sm text-gray-500">{testimonial.role}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent z-10" />
+            </div>
+
+            {/* Column 3 - Scrolls Up */}
+            <div className="relative overflow-hidden">
+              <div className="absolute top-0 left-0 right-0 h-20 bg-gradient-to-b from-white to-transparent z-10" />
+              <div className="animate-scroll-up space-y-4">
+                {[...Array(2)].map((_, setIndex) => (
+                  <div key={setIndex} className="space-y-4">
+                    {[
+                      { name: "Mark Johnson", role: "IT Manager", text: "Bulk order for our company was seamless! Every device certified and working perfectly.", rating: 5 },
+                      { name: "Anna Martinez", role: "Content Creator", text: "Perfect MacBook Pro for video editing! Can't believe the price for this quality!", rating: 5 },
+                      { name: "Chris Brown", role: "Engineer", text: "Powerful refurbished workstation! Runs all my CAD software smoothly. Great deal!", rating: 5 },
+                      { name: "Sophie Lee", role: "Accountant", text: "Reliable laptop for all my business needs. Fast delivery and excellent support team!", rating: 5 },
+                    ].map((testimonial, index) => (
+                      <div key={index} className="bg-gray-50 p-6 rounded-2xl border-2 border-gray-200">
+                        <Quote className="w-8 h-8 text-[#2053db]/20 mb-3" />
+                        <div className="flex gap-1 mb-3">
+                          {[...Array(testimonial.rating)].map((_, i) => (
+                            <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" />
+                          ))}
+                        </div>
+                        <p className="text-gray-700 mb-4 leading-relaxed italic">"{testimonial.text}"</p>
+                        <div className="flex items-center gap-3">
+                          <div className="w-10 h-10 bg-[#2053db] rounded-full flex items-center justify-center text-white font-bold">
+                            {testimonial.name.charAt(0)}
+                          </div>
+                          <div>
+                            <p className="font-semibold text-gray-900">{testimonial.name}</p>
+                            <p className="text-sm text-gray-500">{testimonial.role}</p>
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ))}
+              </div>
+              <div className="absolute bottom-0 left-0 right-0 h-20 bg-gradient-to-t from-white to-transparent z-10" />
+            </div>
           </div>
         </div>
+
+        {/* Testimonial Ticker Styles */}
+        <style jsx>{`
+          @keyframes scroll-up {
+            0% {
+              transform: translateY(0);
+            }
+            100% {
+              transform: translateY(-50%);
+            }
+          }
+
+          @keyframes scroll-down {
+            0% {
+              transform: translateY(-50%);
+            }
+            100% {
+              transform: translateY(0);
+            }
+          }
+
+          .animate-scroll-up {
+            animation: scroll-up 30s linear infinite;
+          }
+
+          .animate-scroll-down {
+            animation: scroll-down 30s linear infinite;
+          }
+        `}</style>
       </section>
+
 
       {/* FAQ Section */}
       <section className="max-w-4xl mx-auto px-4 py-20 mb-32">
@@ -681,10 +716,11 @@ const AboutPage = () => {
             Have questions about our products or services? Get in touch with our team today!
           </p>
           <div className="flex flex-wrap justify-center gap-6">
-           
-            <button className="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold text-lg border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all duration-150">
-              Contact Us
-            </button>
+            <Link href="/contact">
+              <button className="px-8 py-4 bg-white text-gray-900 rounded-full font-semibold text-lg border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all duration-150">
+                Contact Us
+              </button>
+            </Link>
           </div>
         </div>
       </section>

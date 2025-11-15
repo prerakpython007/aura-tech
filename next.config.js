@@ -2,21 +2,67 @@
 const nextConfig = {
   reactStrictMode: true,
   images: {
-    domains: [
-      'upload.wikimedia.org',
-      'images.unsplash.com',
-      'logos-world.net',
-      'slide-images-aura.s3.ap-south-1.amazonaws.com', // Added AWS S3 bucket domain
-      'store.storeimages.cdn-apple.com', // Apple products
-      'i.dell.com', // Dell products
-      'ssl-product-images.www8-hp.com', // HP products
-      'p1-ofp.static.pub', // Lenovo products
-      'p2-ofp.static.pub', // Lenovo products
-      'dlcdnwebimgs.asus.com', // ASUS products
-      'static-ecapac.acer.com', // Acer products
-      'asset.msi.com', // MSI products
-      'images.samsung.com', // Samsung products
-      'ui-avatars.com', // Profile avatars
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'upload.wikimedia.org',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.unsplash.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'logos-world.net',
+      },
+      {
+        protocol: 'https',
+        hostname: 'slide-images-aura.s3.ap-south-1.amazonaws.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'store.storeimages.cdn-apple.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'i.dell.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ssl-product-images.www8-hp.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'p1-ofp.static.pub',
+      },
+      {
+        protocol: 'https',
+        hostname: 'p2-ofp.static.pub',
+      },
+      {
+        protocol: 'https',
+        hostname: 'p3-ofp.static.pub',
+      },
+      {
+        protocol: 'https',
+        hostname: 'dlcdnwebimgs.asus.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'static-ecapac.acer.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'asset.msi.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'images.samsung.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'ui-avatars.com',
+      },
     ],
   },
 };

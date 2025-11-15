@@ -1,5 +1,6 @@
 "use client";
 import React, { useState, useEffect } from "react";
+import { State , City } from "country-state-city";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -16,7 +17,8 @@ import {
   ArrowLeft,
   Shield,
   Package,
-  Heart
+  Heart,
+  Download
 } from "lucide-react";
 
 const ProfilePage = () => {
@@ -28,8 +30,6 @@ const ProfilePage = () => {
     email: "",
     phone: "",
     address: "",
-    city: "",
-    state: "",
     pincode: "",
   });
 
@@ -44,12 +44,16 @@ const ProfilePage = () => {
         email: user.email || "",
         phone: user.phone || "",
         address: user.address || "",
-        city: user.city || "",
-        state: user.state || "",
         pincode: user.pincode || "",
       });
     }
   }, [user, isLoading, router]);
+
+  const [States , setStates] = useState(State.getStatesOfCountry("IN"));
+  const [Cities , setCities] = useState<any[]>([]);
+
+  const [selectedState , setSelectedState] = useState("");
+  const [selectedCity , setSelectedCity] = useState("");
 
   const handleSave = () => {
     updateProfile(profileData);
@@ -59,6 +63,14 @@ const ProfilePage = () => {
   const handleLogout = () => {
     logout();
     router.push("/");
+  };
+
+  const handleDownloadInvoice = (e: React.MouseEvent, orderId: string) => {
+    e.stopPropagation();
+    // TODO: Implement actual invoice download logic
+    console.log(`Downloading invoice for order: ${orderId}`);
+    // Placeholder: Generate and download invoice
+    alert(`Invoice for order ${orderId} will be downloaded`);
   };
 
   if (isLoading) {
@@ -243,45 +255,60 @@ const ProfilePage = () => {
                     />
                   </div>
                 </div>
-
-                {/* City Field */}
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
-                    City
-                  </label>
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                    <input
-                      type="text"
-                      value={profileData.city}
-                      onChange={(e) => setProfileData({ ...profileData, city: e.target.value })}
-                      disabled={!isEditing}
-                      placeholder="Enter your city"
-                      className={`w-full px-12 py-4 border-2 border-gray-200 rounded-xl outline-none transition-colors ${
-                        isEditing ? "focus:border-[#2053db] bg-white" : "bg-gray-50 cursor-not-allowed"
-                      }`}
-                    />
-                  </div>
-                </div>
-
-                {/* State Field */}
-                <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-2">
+                <div className="container">
+                  {/* state city */}
+                      <div className="row">
+                      <div className="col">
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
                     State
                   </label>
-                  <div className="relative">
-                    <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
-                    <input
-                      type="text"
-                      value={profileData.state}
-                      onChange={(e) => setProfileData({ ...profileData, state: e.target.value })}
-                      disabled={!isEditing}
-                      placeholder="Enter your state"
-                      className={`w-full px-12 py-4 border-2 border-gray-200 rounded-xl outline-none transition-colors ${
+                      <select
+                      className={`w-full px-4 py-4 border-2 border-gray-200 rounded-xl outline-none transition-colors ${
                         isEditing ? "focus:border-[#2053db] bg-white" : "bg-gray-50 cursor-not-allowed"
                       }`}
-                    />
-                  </div>
+                      value={selectedState}
+                      onChange={(e) => {
+                        setSelectedState(e.target.value);
+                        const cities = City.getCitiesOfState("IN", e.target.value);
+                        setCities(cities);
+                        setSelectedCity("");
+                      }}
+                      disabled={!isEditing}
+                    >
+                      <option value="" disabled>
+                        Select State
+                      </option>
+                      {States.map((state) => (
+                        <option key={state.isoCode} value={state.isoCode}>
+                          {state.name}
+                        </option>
+                      ))}
+                    </select>
+                      </div>
+                      <div className="col">
+                      <label className="block text-sm font-semibold text-gray-700 mb-2">
+                    City
+                  </label>
+                      <select
+                      className={`w-full px-4 py-4 border-2 border-gray-200 rounded-xl outline-none transition-colors ${
+                        isEditing ? "focus:border-[#2053db] bg-white" : "bg-gray-50 cursor-not-allowed"
+                      }`}
+                      value={selectedCity}
+                      onChange={(e) => setSelectedCity(e.target.value)}
+                      disabled={!isEditing || !selectedState}
+                    >
+                      <option value="" disabled>
+                        Select City
+                      </option>
+                      {Cities.map((city) => (
+                        <option key={city.name} value={city.name}>
+                          {city.name}
+                        </option>
+                      ))}
+                    </select>
+                      </div>
+                      
+                      </div>
                 </div>
 
                 {/* Pincode Field */}
@@ -307,64 +334,51 @@ const ProfilePage = () => {
               </div>
             </div>
 
-            {/* Security Settings */}
-            <div className="bg-white rounded-2xl border border-gray-200 p-8">
-              <h2 className="text-2xl font-bold text-gray-900 mb-6">Security Settings</h2>
-
-              <div className="space-y-4">
-                <button className="w-full p-4 border-2 border-gray-200 rounded-xl text-left hover:border-[#2053db] transition-colors">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-[#2053db]/10 rounded-full flex items-center justify-center">
-                        <Shield className="w-5 h-5 text-[#2053db]" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900">Change Password</h3>
-                        <p className="text-sm text-gray-500">Update your password regularly</p>
-                      </div>
-                    </div>
-                    <span className="text-gray-400">→</span>
-                  </div>
-                </button>
-
-                <button className="w-full p-4 border-2 border-gray-200 rounded-xl text-left hover:border-[#2053db] transition-colors">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-green-50 rounded-full flex items-center justify-center">
-                        <Shield className="w-5 h-5 text-green-600" />
-                      </div>
-                      <div>
-                        <h3 className="font-semibold text-gray-900">Two-Factor Authentication</h3>
-                        <p className="text-sm text-gray-500">Add an extra layer of security</p>
-                      </div>
-                    </div>
-                    <span className="text-gray-400">→</span>
-                  </div>
-                </button>
-              </div>
-            </div>
-
             {/* Recent Orders */}
             <div className="bg-white rounded-2xl border border-gray-200 p-8">
               <h2 className="text-2xl font-bold text-gray-900 mb-6">Recent Orders</h2>
 
               <div className="space-y-4">
-                <div className="p-4 bg-gray-50 rounded-xl">
+                <div
+                  onClick={() => router.push('/orders/12345')}
+                  className="p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors"
+                >
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-gray-900">MacBook Pro 2021</h3>
                     <span className="px-3 py-1 bg-green-100 text-green-600 rounded-full text-sm font-medium">Delivered</span>
                   </div>
                   <p className="text-sm text-gray-500 mb-1">Order #12345 • Nov 10, 2024</p>
-                  <p className="text-lg font-bold text-[#2053db]">₹89,999</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <p className="text-lg font-bold text-[#2053db]">₹89,999</p>
+                    <button
+                      onClick={(e) => handleDownloadInvoice(e, '12345')}
+                      className="px-4 py-2 bg-[#2053db] text-white rounded-lg font-semibold border-2 border-black shadow-[3px_3px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#000] transition-all duration-150 flex items-center gap-2"
+                    >
+                      <Download className="w-4 h-4" />
+                      Invoice
+                    </button>
+                  </div>
                 </div>
 
-                <div className="p-4 bg-gray-50 rounded-xl">
+                <div
+                  onClick={() => router.push('/orders/12346')}
+                  className="p-4 bg-gray-50 rounded-xl cursor-pointer hover:bg-gray-100 transition-colors"
+                >
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-semibold text-gray-900">iPhone 13 Pro</h3>
                     <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full text-sm font-medium">In Transit</span>
                   </div>
                   <p className="text-sm text-gray-500 mb-1">Order #12346 • Nov 12, 2024</p>
-                  <p className="text-lg font-bold text-[#2053db]">₹69,999</p>
+                  <div className="flex items-center justify-between mt-3">
+                    <p className="text-lg font-bold text-[#2053db]">₹69,999</p>
+                    <button
+                      onClick={(e) => handleDownloadInvoice(e, '12346')}
+                      className="px-4 py-2 bg-[#2053db] text-white rounded-lg font-semibold border-2 border-black shadow-[3px_3px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#000] transition-all duration-150 flex items-center gap-2"
+                    >
+                      <Download className="w-4 h-4" />
+                      Invoice
+                    </button>
+                  </div>
                 </div>
               </div>
 

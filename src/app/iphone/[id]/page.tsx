@@ -54,6 +54,182 @@ const reviews = [
   },
 ];
 
+// Static iPhones data
+const staticPhones = [
+  {
+    id: "iphone-15-pro-max",
+    name: "iPhone 15 Pro Max",
+    brand: "Apple",
+    price: 159900,
+    rentPrice: 8000,
+    specs: "A17 Pro chip, 256GB",
+    description: "The ultimate iPhone with titanium design and advanced camera system. Features the most powerful chip ever in a smartphone, ProMotion display with always-on capability, and the best iPhone camera system yet.",
+    image: "/iphone-15-pro-max.webp",
+    discount: "10% OFF",
+    rating: 5,
+    reviews: 342
+  },
+  {
+    id: "iphone-15-pro",
+    name: "iPhone 15 Pro",
+    brand: "Apple",
+    price: 134900,
+    rentPrice: 7000,
+    specs: "A17 Pro chip, 128GB",
+    description: "Pro performance in a more compact size. Titanium design, A17 Pro chip, and pro camera system in a design that fits perfectly in your hand.",
+    image: "/iphone-15-pro.webp",
+    rating: 5,
+    reviews: 289
+  },
+  {
+    id: "iphone-15",
+    name: "iPhone 15",
+    brand: "Apple",
+    price: 79900,
+    rentPrice: 4500,
+    specs: "A16 Bionic, 128GB",
+    description: "Dynamic Island and advanced dual-camera system. Featuring the Dynamic Island, 48MP main camera, and USB-C connectivity.",
+    image: "/iphone-15.webp",
+    rating: 4,
+    reviews: 456
+  },
+  {
+    id: "iphone-15-plus",
+    name: "iPhone 15 Plus",
+    brand: "Apple",
+    price: 89900,
+    rentPrice: 5000,
+    specs: "A16 Bionic, 128GB",
+    description: "Larger display with all-day battery life. Enjoy the big screen experience with the longest battery life ever in an iPhone.",
+    image: "/iphone-15plus.webp",
+    rating: 4,
+    reviews: 234
+  },
+  {
+    id: "iphone-14-pro",
+    name: "iPhone 14 Pro",
+    brand: "Apple",
+    price: 109900,
+    rentPrice: 6000,
+    specs: "A16 Bionic, 128GB",
+    description: "Previous generation Pro with exceptional performance. Still one of the most powerful smartphones available with pro camera features.",
+    image: "/iphone-14-pro.webp",
+    discount: "15% OFF",
+    rating: 5,
+    reviews: 567
+  },
+  {
+    id: "iphone-14",
+    name: "iPhone 14",
+    brand: "Apple",
+    price: 69900,
+    rentPrice: 4000,
+    specs: "A15 Bionic, 128GB",
+    description: "Powerful performance at a great value. Advanced dual-camera system and all-day battery life at an incredible price.",
+    image: "/iphone-14.webp",
+    rating: 4,
+    reviews: 678
+  },
+  {
+    id: "iphone-13",
+    name: "iPhone 13",
+    brand: "Apple",
+    price: 59900,
+    rentPrice: 3500,
+    specs: "A15 Bionic, 128GB",
+    description: "Still powerful, incredible value. The A15 Bionic chip delivers incredible performance for everyday tasks and gaming.",
+    image: "/iphone-13.webp",
+    discount: "20% OFF",
+    rating: 4,
+    reviews: 892
+  },
+  {
+    id: "iphone-se-2022",
+    name: "iPhone SE (2022)",
+    brand: "Apple",
+    price: 43900,
+    rentPrice: 2500,
+    specs: "A15 Bionic, 64GB",
+    description: "Classic design with modern power. The most affordable way to get the latest iPhone features in a compact design.",
+    image: "/iphone-se.webp",
+    rating: 4,
+    reviews: 445
+  }
+];
+
+// Static Deals iPhones data (from /deals/iphones page)
+const staticDealsPhones = [
+  {
+    id: "1",
+    name: "iPhone 15 Pro Max",
+    brand: "Apple",
+    price: 159900,
+    specs: "A17 Pro chip, 256GB",
+    description: "The ultimate iPhone with titanium design",
+    image: "/iphone-15-pro-max.webp",
+    discount: "10% OFF",
+    rating: 5,
+    reviews: 342
+  },
+  {
+    id: "2",
+    name: "iPhone 15 Pro",
+    brand: "Apple",
+    price: 134900,
+    specs: "A17 Pro chip, 128GB",
+    description: "Pro performance in a compact size",
+    image: "/iphone-15-pro.webp",
+    rating: 5,
+    reviews: 289
+  },
+  {
+    id: "3",
+    name: "iPhone 15",
+    brand: "Apple",
+    price: 79900,
+    specs: "A16 Bionic, 128GB",
+    description: "Dynamic Island and advanced camera",
+    image: "/iphone-15.webp",
+    rating: 4,
+    reviews: 456
+  },
+  {
+    id: "4",
+    name: "iPhone 15 Plus",
+    brand: "Apple",
+    price: 89900,
+    specs: "A16 Bionic, 128GB",
+    description: "Larger display with all-day battery",
+    image: "/iphone-15plus.webp",
+    rating: 4,
+    reviews: 234
+  },
+  {
+    id: "5",
+    name: "iPhone 14",
+    brand: "Apple",
+    price: 69900,
+    specs: "A15 Bionic, 128GB",
+    description: "Great value and performance",
+    image: "/iphone-14.webp",
+    discount: "20% OFF",
+    rating: 4,
+    reviews: 678
+  },
+  {
+    id: "6",
+    name: "iPhone 14 Pro",
+    brand: "Apple",
+    price: 109900,
+    specs: "A16 Bionic, 128GB",
+    description: "Previous gen Pro with exceptional performance",
+    image: "/iphone-14-pro.webp",
+    discount: "15% OFF",
+    rating: 5,
+    reviews: 567
+  },
+];
+
 const similarProducts = [
   {
     id: "iphone-15-pro",
@@ -91,115 +267,15 @@ export default function iPhoneDetailsPage() {
   const [isFavorite, setIsFavorite] = useState(false);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(0);
 
   useEffect(() => {
     const getIPhoneFromStorage = () => {
       try {
-        // For now, we'll use the static data from the component
-        // In production, you would fetch from API or localStorage
-        const staticPhones = [
-          {
-            id: "iphone-15-pro-max",
-            name: "iPhone 15 Pro Max",
-            brand: "Apple",
-            price: 159900,
-            rentPrice: 8000,
-            specs: "A17 Pro chip, 256GB",
-            description: "The ultimate iPhone with titanium design and advanced camera system. Features the most powerful chip ever in a smartphone, ProMotion display with always-on capability, and the best iPhone camera system yet.",
-            image: "/iphone-15-pro-max.webp",
-            discount: "10% OFF",
-            rating: 5,
-            reviews: 342
-          },
-          {
-            id: "iphone-15-pro",
-            name: "iPhone 15 Pro",
-            brand: "Apple",
-            price: 134900,
-            rentPrice: 7000,
-            specs: "A17 Pro chip, 128GB",
-            description: "Pro performance in a more compact size. Titanium design, A17 Pro chip, and pro camera system in a design that fits perfectly in your hand.",
-            image: "/iphone-15-pro.webp",
-            rating: 5,
-            reviews: 289
-          },
-          {
-            id: "iphone-15",
-            name: "iPhone 15",
-            brand: "Apple",
-            price: 79900,
-            rentPrice: 4500,
-            specs: "A16 Bionic, 128GB",
-            description: "Dynamic Island and advanced dual-camera system. Featuring the Dynamic Island, 48MP main camera, and USB-C connectivity.",
-            image: "/iphone-15.webp",
-            rating: 4,
-            reviews: 456
-          },
-          {
-            id: "iphone-15-plus",
-            name: "iPhone 15 Plus",
-            brand: "Apple",
-            price: 89900,
-            rentPrice: 5000,
-            specs: "A16 Bionic, 128GB",
-            description: "Larger display with all-day battery life. Enjoy the big screen experience with the longest battery life ever in an iPhone.",
-            image: "/iphone-15plus.webp",
-            rating: 4,
-            reviews: 234
-          },
-          {
-            id: "iphone-14-pro",
-            name: "iPhone 14 Pro",
-            brand: "Apple",
-            price: 109900,
-            rentPrice: 6000,
-            specs: "A16 Bionic, 128GB",
-            description: "Previous generation Pro with exceptional performance. Still one of the most powerful smartphones available with pro camera features.",
-            image: "/iphone-14-pro.webp",
-            discount: "15% OFF",
-            rating: 5,
-            reviews: 567
-          },
-          {
-            id: "iphone-14",
-            name: "iPhone 14",
-            brand: "Apple",
-            price: 69900,
-            rentPrice: 4000,
-            specs: "A15 Bionic, 128GB",
-            description: "Powerful performance at a great value. Advanced dual-camera system and all-day battery life at an incredible price.",
-            image: "/iphone-14.webp",
-            rating: 4,
-            reviews: 678
-          },
-          {
-            id: "iphone-13",
-            name: "iPhone 13",
-            brand: "Apple",
-            price: 59900,
-            rentPrice: 3500,
-            specs: "A15 Bionic, 128GB",
-            description: "Still powerful, incredible value. The A15 Bionic chip delivers incredible performance for everyday tasks and gaming.",
-            image: "/iphone-13.webp",
-            discount: "20% OFF",
-            rating: 4,
-            reviews: 892
-          },
-          {
-            id: "iphone-se-2022",
-            name: "iPhone SE (2022)",
-            brand: "Apple",
-            price: 43900,
-            rentPrice: 2500,
-            specs: "A15 Bionic, 64GB",
-            description: "Classic design with modern power. The most affordable way to get the latest iPhone features in a compact design.",
-            image: "/iphone-se.webp",
-            rating: 4,
-            reviews: 445
-          }
-        ];
+        // Check all static iPhone sources
+        const selectediPhone = staticPhones.find((p: any) => p.id === params.id) ||
+                              staticDealsPhones.find((p: any) => p.id === params.id);
 
-        const selectediPhone = staticPhones.find((p: any) => p.id === params.id);
         if (selectediPhone) {
           setIPhone(selectediPhone);
         }
@@ -299,13 +375,37 @@ export default function iPhoneDetailsPage() {
 
       <main className="max-w-7xl mx-auto px-4 py-12">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
-          {/* Left Column - Image */}
-          <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
-            <img
-              src={iPhone.image}
-              alt={iPhone.name}
-              className="w-full h-full object-contain p-8"
-            />
+          {/* Left Column - Image Gallery */}
+          <div className="space-y-4">
+            {/* Main Image */}
+            <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
+              <img
+                src={iPhone.image}
+                alt={iPhone.name}
+                className="w-full h-full object-contain p-8"
+              />
+            </div>
+
+            {/* Thumbnail Images */}
+            <div className="grid grid-cols-4 gap-3">
+              {[iPhone.image, iPhone.image, iPhone.image, iPhone.image].map((img, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedImage(index)}
+                  className={`aspect-square bg-neutral-50 rounded-lg overflow-hidden border-2 transition-all ${
+                    selectedImage === index
+                      ? "border-[#2053db] ring-2 ring-[#2053db]/20"
+                      : "border-neutral-200 hover:border-neutral-300"
+                  }`}
+                >
+                  <img
+                    src={img}
+                    alt={`${iPhone.name} view ${index + 1}`}
+                    className="w-full h-full object-contain p-2"
+                  />
+                </button>
+              ))}
+            </div>
           </div>
 
           {/* Right Column - Product Info */}
@@ -317,6 +417,25 @@ export default function iPhoneDetailsPage() {
               <h1 className="text-3xl font-bold text-gray-900">
                 {iPhone.name}
               </h1>
+
+              {/* Rating */}
+              <div className="flex items-center gap-2 mt-3">
+                <div className="flex items-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <Star
+                      key={i}
+                      className={`w-4 h-4 ${i < Math.floor(iPhone.rating || 4.5)
+                          ? "fill-[#FFA800] text-[#FFA800]"
+                          : "text-neutral-300"
+                        }`}
+                    />
+                  ))}
+                </div>
+                <span className="font-medium text-sm">{iPhone.rating || 4.5} out of 5</span>
+                <span className="text-neutral-500 text-sm">
+                  ({iPhone.reviews || 232} reviews)
+                </span>
+              </div>
 
               {/* Price Display */}
               <div className="mt-6">
@@ -473,6 +592,15 @@ export default function iPhoneDetailsPage() {
                 >
                   Description
                 </button>
+                <button
+                  onClick={() => setSelectedTab("reviews")}
+                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "reviews"
+                      ? "border-neutral-800 text-neutral-800"
+                      : "border-transparent text-neutral-500 hover:text-neutral-700"
+                    }`}
+                >
+                  Reviews
+                </button>
               </div>
             </div>
 
@@ -512,53 +640,80 @@ export default function iPhoneDetailsPage() {
                 </p>
               </div>
             )}
+
+            {selectedTab === "reviews" && (
+              <div className="space-y-6">
+                {reviews.map((review) => (
+                  <div
+                    key={review.id}
+                    className="border-b border-neutral-200 pb-6 last:border-b-0"
+                  >
+                    <div className="flex items-start justify-between mb-3">
+                      <div>
+                        <div className="font-medium text-neutral-800">
+                          {review.name}
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, i) => (
+                              <Star
+                                key={i}
+                                className={`w-3 h-3 ${i < review.rating
+                                    ? "fill-[#FFA800] text-[#FFA800]"
+                                    : "text-neutral-300"
+                                  }`}
+                              />
+                            ))}
+                          </div>
+                          <span className="text-xs text-neutral-500">
+                            {review.date}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                    <h4 className="font-medium text-neutral-800 mb-2">
+                      {review.title}
+                    </h4>
+                    <p className="text-neutral-600 text-sm">{review.comment}</p>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
-        {/* Customer Reviews Section */}
-        <div className="mb-16">
-          <div className="flex items-center justify-between mb-8">
-            <h2 className="text-2xl font-semibold text-neutral-800">
-              Customer Reviews
+        {/* Similar Products Section */}
+        {similarProducts.length > 0 && (
+          <div>
+            <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
+              Similar Products
             </h2>
-            <div className="flex items-center gap-4 text-sm">
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className={`w-4 h-4 ${i < Math.floor(iPhone.rating || 4)
-                          ? "fill-[#FFA800] text-[#FFA800]"
-                          : "text-neutral-300"
-                        }`}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {similarProducts.map((product) => (
+                <div
+                  key={product.id}
+                  className="border border-neutral-200 rounded-lg hover:shadow-md transition bg-white cursor-pointer"
+                  onClick={() => {
+                    window.location.href = `/iphone/${product.id}`;
+                  }}
+                >
+                  <div className="aspect-[4/3] bg-neutral-50 p-6">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-contain"
                     />
-                  ))}
-                </div>
-                <span className="font-medium">{iPhone.rating || 4} out of 5</span>
-              </div>
-              <span className="text-neutral-500">
-                ({iPhone.reviews || reviews.length} reviews)
-              </span>
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {reviews.map((review) => (
-              <div
-                key={review.id}
-                className="border-b border-neutral-200 pb-6 last:border-b-0"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <div className="font-medium text-neutral-800">
-                      {review.name}
-                    </div>
-                    <div className="flex items-center gap-2 mt-1">
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-medium text-neutral-800 mb-2">
+                      {product.name}
+                    </h3>
+                    <div className="flex items-center gap-2 mb-2">
                       <div className="flex items-center gap-1">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className={`w-3 h-3 ${i < review.rating
+                            className={`w-3 h-3 ${i < Math.floor(product.rating || 4)
                                 ? "fill-[#FFA800] text-[#FFA800]"
                                 : "text-neutral-300"
                               }`}
@@ -566,67 +721,18 @@ export default function iPhoneDetailsPage() {
                         ))}
                       </div>
                       <span className="text-xs text-neutral-500">
-                        {review.date}
+                        ({product.reviews || 0})
                       </span>
                     </div>
-                  </div>
-                </div>
-                <h4 className="font-medium text-neutral-800 mb-2">
-                  {review.title}
-                </h4>
-                <p className="text-neutral-600 text-sm">{review.comment}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Similar Products Section */}
-        <div>
-          <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
-            Similar Products
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {similarProducts.map((product) => (
-              <div
-                key={product.id}
-                className="border border-neutral-200 rounded-lg hover:shadow-md transition bg-white cursor-pointer"
-                onClick={() => router.push(`/iphone/${product.id}`)}
-              >
-                <div className="aspect-[4/3] bg-neutral-50 p-6">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-                <div className="p-4">
-                  <h3 className="font-medium text-neutral-800 mb-2">
-                    {product.name}
-                  </h3>
-                  <div className="flex items-center gap-2 mb-2">
-                    <div className="flex items-center gap-1">
-                      {[...Array(5)].map((_, i) => (
-                        <Star
-                          key={i}
-                          className={`w-3 h-3 ${i < Math.floor(product.rating)
-                              ? "fill-[#FFA800] text-[#FFA800]"
-                              : "text-neutral-300"
-                            }`}
-                        />
-                      ))}
+                    <div className="text-lg font-semibold text-neutral-800">
+                      ₹{product.price?.toLocaleString()}
                     </div>
-                    <span className="text-xs text-neutral-500">
-                      ({product.reviews})
-                    </span>
-                  </div>
-                  <div className="text-lg font-semibold text-neutral-800">
-                    ₹{product.price.toLocaleString()}
                   </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        )}
       </main>
 
       {/* Toast Notification */}

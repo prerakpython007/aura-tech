@@ -7,60 +7,70 @@ const HeroSection = () => {
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
-  const slides = [
-    {
-      text: "Tech",
-      src: "/heroLaptop.png",
-      alt: "Laptop",
-      duration: 4000 // Tech stays longer
+  const images = [
+    { 
+      src: "/heroiphone2.png", 
+      alt: "iPhone", 
+      size: "max-w-xs lg:max-w-md", 
+      position: "pt-32 lg:pt-40" 
     },
-    {
-      text: "Performance",
-      src: "/herogaminglaptop.png",
-      alt: "Gaming Laptop",
-      duration: 2500
+    { 
+      src: "/heroLaptop.png", 
+      alt: "Laptop", 
+      size: "max-w-lg lg:max-w-2xl", 
+      position: "pt-28 lg:pt-36" 
     },
-    {
-      text: "Gaming",
-      src: "/herolaptop2.png",
-      alt: "Gaming Laptop 2",
-      duration: 2500
+    { 
+      src: "/herogaminglaptop.png", 
+      alt: "Gaming Laptop", 
+      size: "max-w-xl lg:max-w-4xl", 
+      position: "pt-24 lg:pt-32" 
     },
-    {
-      text: "Reliable",
-      src: "/heroiphone2.png",
-      alt: "iPhone",
-      duration: 2500
+     { 
+      src: "/heroiphonesall.png", 
+      alt: "Gaming Laptop", 
+      size: "max-w-xl lg:max-w-4xl", 
+      position: "pt-24 lg:pt-32" 
     },
-    {
-      text: "Fast",
-      src: "/heroiphonecenter.png",
-      alt: "iPhone",
-      duration: 2500
+     { 
+      src: "/herolaptop2.png", 
+      alt: "Gaming Laptop", 
+      size: "max-w-xl lg:max-w-4xl", 
+      position: "pt-24 lg:pt-32" 
     },
-    {
-      text: "Powerful",
-      src: "/heroiphonesall.png",
-      alt: "iPhones",
-      duration: 2500
+     { 
+      src: "/heroiphonecenter.png", 
+      alt: "Gaming Laptop", 
+      size: "max-w-xl lg:max-w-4xl", 
+      position: "pt-24 lg:pt-32" 
     },
   ];
 
-  // Sync text and image changes
+  const words = [
+    { text: "Powerful", duration: 3500 },
+    { text: "Fast", duration: 3500 },
+    { text: "Reliable", duration: 3500 },
+    { text: "Gaming", duration: 3500 },
+    { text: "Performance", duration: 3500 },
+    { text: "Tech", duration: 3500 },
+  ];
+
+  // Sync word and image changes together
   useEffect(() => {
+    const CHANGE_INTERVAL = 3500; // Both text and images change every 3.5 seconds
+
     const timer = setTimeout(() => {
       setIsExiting(true);
 
       setTimeout(() => {
-        const nextIndex = (currentWordIndex + 1) % slides.length;
-        setCurrentWordIndex(nextIndex);
-        setCurrentImageIndex(nextIndex); // Sync image with text
+        setCurrentWordIndex((prevIndex) => (prevIndex + 1) % words.length);
+        setCurrentImageIndex((prevIndex) => (prevIndex + 1) % images.length);
         setIsExiting(false);
       }, 500);
-    }, slides[currentWordIndex].duration);
+    }, CHANGE_INTERVAL);
 
     return () => clearTimeout(timer);
-  }, [currentWordIndex, slides]);
+  }, [currentWordIndex, words.length, images.length]);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -81,9 +91,7 @@ const HeroSection = () => {
   };
 
   const handleRentNow = () => {
-    // Dispatch custom event to trigger rent filter
     window.dispatchEvent(new CustomEvent('activateRentFilter'));
-
     const productsSection = document.getElementById('products');
     if (productsSection) {
       productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -137,13 +145,13 @@ const HeroSection = () => {
       </div>
 
       {/* Device image with fade effect and rotation */}
-      <div className="absolute inset-0 flex items-center justify-center pt-28 lg:pt-36 z-5">
-        <div className="relative w-full max-w-lg lg:max-w-2xl h-[300px] lg:h-[500px]">
+      <div className={`absolute inset-0 flex items-center justify-center ${images[currentImageIndex].position} z-5`}>
+        <div className={`relative w-full ${images[currentImageIndex].size}`}>
           <img
             key={currentImageIndex}
-            src={slides[currentImageIndex].src || "/placeholder.svg"}
-            alt={slides[currentImageIndex].alt}
-            className="w-full h-full object-contain animate-fadeIn"
+            src={images[currentImageIndex].src || "/placeholder.svg"}
+            alt={images[currentImageIndex].alt}
+            className="w-full h-auto object-contain animate-fadeIn"
             style={{
               transform: `translate(${mousePosition.x}px, ${mousePosition.y}px)`,
               transition: 'transform 0.3s ease-out',
@@ -220,7 +228,7 @@ const HeroSection = () => {
                   transition: 'width 0.3s ease-in-out'
                 }}
               >
-                {slides[currentWordIndex].text}
+                {words[currentWordIndex].text}
               </span>
             </span>
           </h1>
