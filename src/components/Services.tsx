@@ -48,12 +48,12 @@ const Services = () => {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-4 mb-4">
             <div className="w-12 h-0.5 bg-[#2053db]"></div>
-            <h2 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
               Our <span className="text-[#2053db]">Services</span>
             </h2>
             <div className="w-12 h-0.5 bg-[#2053db]"></div>
           </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Comprehensive solutions for all your laptop needs</p>
+          <p className="text-gray-600 text-sm md:text-base lg:text-lg max-w-2xl mx-auto">Comprehensive solutions for all your laptop needs</p>
         </div>
 
         {/* Service Cards Grid */}

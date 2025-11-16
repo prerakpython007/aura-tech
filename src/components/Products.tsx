@@ -117,7 +117,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 15 Pro Max",
     brand: "Apple",
     price: 159900,
-    rentPrice: 8000,
     specs: "A17 Pro chip, 256GB",
     description: "The ultimate iPhone with titanium design and advanced camera system",
     image: "/iphone-15-pro-max.webp",
@@ -132,7 +131,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 15 Pro",
     brand: "Apple",
     price: 134900,
-    rentPrice: 7000,
     specs: "A17 Pro chip, 128GB",
     description: "Pro performance in a more compact size",
     image: "/iphone-15-pro.webp",
@@ -146,7 +144,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 15",
     brand: "Apple",
     price: 79900,
-    rentPrice: 4500,
     specs: "A16 Bionic, 128GB",
     description: "Dynamic Island and advanced dual-camera system",
     image: "/iphone-15.webp",
@@ -160,7 +157,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 15 Plus",
     brand: "Apple",
     price: 89900,
-    rentPrice: 5000,
     specs: "A16 Bionic, 128GB",
     description: "Larger display with all-day battery life",
     image: "/iphone-15plus.webp",
@@ -174,7 +170,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 14 Pro",
     brand: "Apple",
     price: 109900,
-    rentPrice: 6000,
     specs: "A16 Bionic, 128GB",
     description: "Previous generation Pro with exceptional performance",
     image: "/iphone-14-pro.webp",
@@ -189,7 +184,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 14",
     brand: "Apple",
     price: 69900,
-    rentPrice: 4000,
     specs: "A15 Bionic, 128GB",
     description: "Powerful performance at a great value",
     image: "/iphone-14.webp",
@@ -203,7 +197,6 @@ const staticIPhones: Product[] = [
     name: "iPhone 13",
     brand: "Apple",
     price: 59900,
-    rentPrice: 3500,
     specs: "A15 Bionic, 128GB",
     description: "Still powerful, incredible value",
     image: "/iphone-13.webp",
@@ -218,7 +211,6 @@ const staticIPhones: Product[] = [
     name: "iPhone SE (2022)",
     brand: "Apple",
     price: 43900,
-    rentPrice: 2500,
     specs: "A15 Bionic, 64GB",
     description: "Classic design with modern power",
     image: "/iphone-se.webp",
@@ -243,6 +235,20 @@ const ProductGrid = () => {
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [showAllProducts, setShowAllProducts] = useState<boolean>(false);
+  const [isMobile, setIsMobile] = useState<boolean>(false);
+
+  // Check if mobile on mount and window resize
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Load favorites from localStorage on component mount
   useEffect(() => {
@@ -628,36 +634,36 @@ const ProductGrid = () => {
   }
 
   return (
-    <section id="products" className="w-full bg-gray-100 min-h-screen py-6">
-      <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
+    <section id="products" className="w-full bg-gray-100 min-h-screen py-4 md:py-6">
+      <div className="w-full px-3 md:px-6 lg:px-8 xl:px-12 2xl:px-16">
 
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
-            <h2 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+        <div className="text-center mb-6 md:mb-12">
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
               Our <span className="text-[#2053db]">Products</span>
             </h2>
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
           </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Discover our wide range of premium laptops and iPhones</p>
+          <p className="text-gray-600 text-xs md:text-base lg:text-lg max-w-2xl mx-auto px-4">Discover our wide range of premium laptops and iPhones</p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6">
+        <div className="flex flex-col lg:flex-row gap-4 md:gap-6">
 
           {/* Floating Dock - Filters Sidebar */}
           <div className="lg:w-72 flex-shrink-0">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-3 md:p-4 sticky top-20 md:top-6">
 
               {/* Category Filter */}
-              <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 mb-3">Category</h3>
-                <div className="flex flex-wrap gap-2">
+              <div className="mb-4 md:mb-6">
+                <h3 className="text-xs md:text-sm font-semibold text-gray-800 mb-2 md:mb-3">Category</h3>
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
                   {(['All', 'iPhone', 'Laptop'] as const).map(category => (
                     <button
                       key={category}
                       onClick={() => setSelectedCategory(category)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 ${
                         selectedCategory === category
                           ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
                           : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
@@ -670,14 +676,14 @@ const ProductGrid = () => {
               </div>
 
               {/* Condition Filter */}
-              <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 mb-3">Condition</h3>
-                <div className="flex flex-wrap gap-2">
+              <div className="mb-4 md:mb-6">
+                <h3 className="text-xs md:text-sm font-semibold text-gray-800 mb-2 md:mb-3">Condition</h3>
+                <div className="flex flex-wrap gap-1.5 md:gap-2">
                   {(['All', 'New', 'Refurbished'] as const).map(condition => (
                     <button
                       key={condition}
                       onClick={() => setSelectedCondition(condition)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                      className={`px-3 md:px-4 py-1.5 md:py-2 rounded-lg text-xs md:text-sm font-medium transition-all duration-200 ${
                         selectedCondition === condition
                           ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
                           : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
@@ -690,21 +696,21 @@ const ProductGrid = () => {
               </div>
 
               {/* Available for Rent Checkbox */}
-              <div className="mb-6">
-                <label className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-50 transition-all duration-200 cursor-pointer">
+              <div className="mb-4 md:mb-6">
+                <label className="flex items-center gap-2 md:gap-3 p-2 md:p-3 rounded-lg hover:bg-gray-50 transition-all duration-200 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={showOnlyRentable}
                     onChange={(e) => setShowOnlyRentable(e.target.checked)}
                     className="w-4 h-4 text-[#2053db] border-gray-300 rounded focus:ring-[#2053db] focus:ring-2 cursor-pointer"
                   />
-                  <span className="text-sm font-medium text-gray-700">Available for Rent</span>
+                  <span className="text-xs md:text-sm font-medium text-gray-700">Available for Rent</span>
                 </label>
               </div>
 
               {/* Price Range */}
-              <div className="mb-6">
-                <h3 className="text-sm font-semibold text-gray-800 mb-3">Price Range</h3>
+              <div className="mb-4 md:mb-6">
+                <h3 className="text-xs md:text-sm font-semibold text-gray-800 mb-2 md:mb-3">Price Range</h3>
                 <div className="space-y-4">
                   <input
                     type="range"
@@ -774,16 +780,16 @@ const ProductGrid = () => {
 
           {/* Product Cards Grid */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
-              {filteredProducts.map(product => (
+            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-3 md:gap-6">
+              {(isMobile && !showAllProducts ? filteredProducts.slice(0, 4) : filteredProducts).map(product => (
                 <div
                   key={product.id}
                   onClick={() => handleProductClick(product)}
-                  className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
+                  className="bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
                 >
 
                   {/* Image with Heart Icon */}
-                  <div className="relative h-72 bg-gray-100">
+                  <div className="relative h-56 md:h-72 bg-gray-100">
                     <Image
                       src={product.image}
                       alt={product.name}
@@ -828,25 +834,25 @@ const ProductGrid = () => {
                   </div>
 
                   {/* Product Info */}
-                  <div className="p-6">
+                  <div className="p-2 md:p-6">
                     {/* Model Name */}
-                    <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                    <h3 className="font-semibold text-gray-800 text-xs md:text-base mb-1 line-clamp-1">
                       {product.name}
                     </h3>
 
                     {/* Brand Name */}
-                    <div className="text-xs text-gray-500 mb-2">
+                    <div className="text-[10px] md:text-xs text-gray-500 mb-1 md:mb-2">
                       {product.brand}
                     </div>
 
                     {/* Rating - Stars */}
                     {product.rating && (
-                      <div className="flex items-center gap-2 mb-3">
+                      <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-3">
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map(star => (
                             <Star
                               key={star}
-                              className={`w-3.5 h-3.5 ${
+                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${
                                 star <= (product.rating || 0)
                                   ? 'fill-[#2053db] text-[#2053db]'
                                   : 'fill-gray-300 text-gray-300'
@@ -854,39 +860,39 @@ const ProductGrid = () => {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-[9px] md:text-xs text-gray-500">
                           ({product.reviews || 0})
                         </span>
                       </div>
                     )}
 
                     {/* Divider Line */}
-                    <div className="h-[1px] bg-gray-200 mb-3"></div>
+                    <div className="h-[1px] bg-gray-200 mb-1.5 md:mb-3"></div>
 
                     {/* Pricing Section */}
-                    <div className="flex justify-between items-start mb-3">
+                    <div className="flex justify-between items-start mb-1.5 md:mb-3">
                       {/* Buy Price */}
                       <div>
-                        <div className="text-lg font-bold text-gray-800">
+                        <div className="text-sm md:text-lg font-bold text-gray-800">
                           ₹{product.price.toLocaleString()}
                         </div>
-                        <div className="text-xs text-gray-500">Buy Price</div>
+                        <div className="text-[9px] md:text-xs text-gray-500">Buy Price</div>
                       </div>
 
                       {/* Rent Price */}
                       {product.rentPrice && (
                         <div className="text-right">
-                          <div className="text-base font-semibold text-gray-800">
+                          <div className="text-sm md:text-base font-semibold text-gray-800">
                             ₹{product.rentPrice.toLocaleString()}
                           </div>
-                          <div className="text-xs text-gray-500">rent</div>
+                          <div className="text-[9px] md:text-xs text-gray-500">rent</div>
                         </div>
                       )}
                     </div>
 
                     {/* Stock Status */}
                     <div>
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      <span className={`inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${
                         true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                       }`}>
                         {true ? 'In Stock' : 'Out of Stock'}
@@ -896,6 +902,37 @@ const ProductGrid = () => {
                 </div>
               ))}
             </div>
+
+            {/* View More Button - Only on mobile when there are more than 4 products */}
+            {!showAllProducts && filteredProducts.length > 4 && (
+              <div className="flex justify-center mt-6 lg:hidden">
+                <button
+                  onClick={() => setShowAllProducts(true)}
+                  className="px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold text-sm border-2 border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
+                >
+                  View More Products ({filteredProducts.length - 4} more)
+                </button>
+              </div>
+            )}
+
+            {/* View Less Button - Only on mobile when showing all products */}
+            {showAllProducts && filteredProducts.length > 4 && (
+              <div className="flex justify-center mt-6 lg:hidden">
+                <button
+                  onClick={() => {
+                    setShowAllProducts(false);
+                    // Scroll to products section
+                    const productsSection = document.getElementById('products');
+                    if (productsSection) {
+                      productsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                  className="px-8 py-3 bg-gray-600 text-white rounded-full font-semibold text-sm border-2 border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
+                >
+                  View Less
+                </button>
+              </div>
+            )}
 
             {/* No Results */}
             {filteredProducts.length === 0 && (

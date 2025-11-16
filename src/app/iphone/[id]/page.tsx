@@ -360,34 +360,34 @@ export default function iPhoneDetailsPage() {
     <div className="min-h-screen bg-white">
       {/* Header with Back Button */}
       <header className="sticky top-0 bg-white border-b border-neutral-200 z-40">
-        <div className="max-w-7xl mx-auto px-4">
-          <div className="flex items-center h-16">
+        <div className="max-w-7xl mx-auto px-3 md:px-4">
+          <div className="flex items-center h-14 md:h-16">
             <button
               onClick={() => router.push("/")}
-              className="flex items-center gap-2 text-neutral-600 hover:text-[#2053db]"
+              className="flex items-center gap-1.5 md:gap-2 text-neutral-600 hover:text-[#2053db] text-sm md:text-base"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
               <span>Back to Home</span>
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+      <main className="max-w-7xl mx-auto px-3 md:px-4 py-6 md:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-12 mb-8 md:mb-16">
           {/* Left Column - Image Gallery */}
-          <div className="space-y-4">
+          <div className="space-y-3 md:space-y-4">
             {/* Main Image */}
             <div className="aspect-[4/3] bg-neutral-50 rounded-lg overflow-hidden border border-neutral-200">
               <img
                 src={iPhone.image}
                 alt={iPhone.name}
-                className="w-full h-full object-contain p-8"
+                className="w-full h-full object-contain p-4 md:p-8"
               />
             </div>
 
             {/* Thumbnail Images */}
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-4 gap-2 md:gap-3">
               {[iPhone.image, iPhone.image, iPhone.image, iPhone.image].map((img, index) => (
                 <button
                   key={index}
@@ -409,43 +409,43 @@ export default function iPhoneDetailsPage() {
           </div>
 
           {/* Right Column - Product Info */}
-          <div className="space-y-8">
+          <div className="space-y-4 md:space-y-8">
             <div>
-              <div className="text-sm text-neutral-500 mb-2">
+              <div className="text-xs md:text-sm text-neutral-500 mb-1 md:mb-2">
                 {iPhone.brand}
               </div>
-              <h1 className="text-3xl font-bold text-gray-900">
+              <h1 className="text-xl md:text-2xl lg:text-3xl font-bold text-gray-900">
                 {iPhone.name}
               </h1>
 
               {/* Rating */}
-              <div className="flex items-center gap-2 mt-3">
-                <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5 md:gap-2 mt-2 md:mt-3">
+                <div className="flex items-center gap-0.5 md:gap-1">
                   {[...Array(5)].map((_, i) => (
                     <Star
                       key={i}
-                      className={`w-4 h-4 ${i < Math.floor(iPhone.rating || 4.5)
+                      className={`w-3 h-3 md:w-4 md:h-4 ${i < Math.floor(iPhone.rating || 4.5)
                           ? "fill-[#FFA800] text-[#FFA800]"
                           : "text-neutral-300"
                         }`}
                     />
                   ))}
                 </div>
-                <span className="font-medium text-sm">{iPhone.rating || 4.5} out of 5</span>
-                <span className="text-neutral-500 text-sm">
+                <span className="font-medium text-xs md:text-sm">{iPhone.rating || 4.5} out of 5</span>
+                <span className="text-neutral-500 text-xs md:text-sm">
                   ({iPhone.reviews || 232} reviews)
                 </span>
               </div>
 
               {/* Price Display */}
-              <div className="mt-6">
+              <div className="mt-4 md:mt-6">
                 <div className="flex items-center justify-between">
                   <div>
-                    <div className="text-2xl font-bold text-[#2053db]">
+                    <div className="text-xl md:text-2xl font-bold text-[#2053db]">
                       ₹{iPhone.price.toLocaleString()}
                     </div>
                   </div>
-                  <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm font-medium">
+                  <span className="px-2 md:px-3 py-0.5 md:py-1 bg-green-100 text-green-800 rounded-full text-xs md:text-sm font-medium">
                     In Stock
                   </span>
                 </div>
@@ -453,21 +453,21 @@ export default function iPhoneDetailsPage() {
             </div>
 
             {/* Quantity Selector */}
-            <div className="flex items-center gap-4">
-              <span className="text-sm font-medium text-gray-700">Quantity:</span>
-              <div className="flex items-center border-[3px] border-black rounded-full overflow-hidden shadow-[4px_4px_0_#000]">
+            <div className="flex items-center gap-2 md:gap-4">
+              <span className="text-xs md:text-sm font-medium text-gray-700">Quantity:</span>
+              <div className="flex items-center border-2 md:border-[3px] border-black rounded-full overflow-hidden shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000]">
                 <button
                   onClick={decrementQuantity}
-                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                  className="px-2.5 md:px-4 py-1 md:py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold text-sm md:text-base"
                 >
                   -
                 </button>
-                <div className="px-6 py-2 bg-white border-x-[3px] border-black font-semibold text-gray-900">
+                <div className="px-3 md:px-6 py-1 md:py-2 bg-white border-x-2 md:border-x-[3px] border-black font-semibold text-gray-900 text-sm md:text-base">
                   {quantity}
                 </div>
                 <button
                   onClick={incrementQuantity}
-                  className="px-4 py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold"
+                  className="px-2.5 md:px-4 py-1 md:py-2 bg-white hover:bg-gray-100 transition text-gray-900 font-semibold text-sm md:text-base"
                 >
                   +
                 </button>
@@ -475,7 +475,7 @@ export default function iPhoneDetailsPage() {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex gap-4">
+            <div className="flex flex-col sm:flex-row gap-2 md:gap-4">
               <button
                 onClick={() => {
                   // Prepare product data for direct checkout
@@ -494,89 +494,92 @@ export default function iPhoneDetailsPage() {
                   const encodedProduct = encodeURIComponent(JSON.stringify(productData));
                   router.push(`/checkout?product=${encodedProduct}`);
                 }}
-                className="flex-1 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-2"
+                className="flex-1 px-4 md:px-8 py-2.5 md:py-3 bg-[#2053db] text-white rounded-full font-semibold border-2 md:border-[3px] border-black shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-1.5 md:gap-2 text-sm md:text-base"
               >
-                <ShoppingCart className="w-5 h-5" />
+                <ShoppingCart className="w-4 h-4 md:w-5 md:h-5" />
                 Buy Now
               </button>
-              <button
-                onClick={() => {
-                  // Add to cart functionality
-                  try {
-                    const cartData = localStorage.getItem("cart");
-                    let cart = cartData ? JSON.parse(cartData) : [];
+              <div className="flex gap-2 md:gap-4">
+                <button
+                  onClick={() => {
+                    // Add to cart functionality
+                    try {
+                      const cartData = localStorage.getItem("cart");
+                      let cart = cartData ? JSON.parse(cartData) : [];
 
-                    // Check if item already exists in cart
-                    const existingItemIndex = cart.findIndex((item: any) => item.id === iPhone.id && item.type === 'iphone');
+                      // Check if item already exists in cart
+                      const existingItemIndex = cart.findIndex((item: any) => item.id === iPhone.id && item.type === 'iphone');
 
-                    if (existingItemIndex > -1) {
-                      // Update quantity
-                      cart[existingItemIndex].quantity += quantity;
-                    } else {
-                      // Add new item
-                      cart.push({
-                        id: iPhone.id,
-                        type: 'iphone',
-                        name: iPhone.name,
-                        image: iPhone.image,
-                        price: iPhone.price,
-                        priceMode: 'buy',
-                        quantity: quantity,
-                        brand: iPhone.brand
-                      });
+                      if (existingItemIndex > -1) {
+                        // Update quantity
+                        cart[existingItemIndex].quantity += quantity;
+                      } else {
+                        // Add new item
+                        cart.push({
+                          id: iPhone.id,
+                          type: 'iphone',
+                          name: iPhone.name,
+                          image: iPhone.image,
+                          price: iPhone.price,
+                          priceMode: 'buy',
+                          quantity: quantity,
+                          brand: iPhone.brand
+                        });
+                      }
+
+                      localStorage.setItem("cart", JSON.stringify(cart));
+
+                      // Dispatch custom event to update cart count
+                      window.dispatchEvent(new Event("cartUpdated"));
+
+                      setToastMessage(`Added ${quantity} ${iPhone.name} to cart`);
+                      setShowToast(true);
+                      setTimeout(() => setShowToast(false), 3000);
+                    } catch (error) {
+                      console.error("Error adding to cart:", error);
                     }
-
-                    localStorage.setItem("cart", JSON.stringify(cart));
-
-                    // Dispatch custom event to update cart count
-                    window.dispatchEvent(new Event("cartUpdated"));
-
-                    setToastMessage(`Added ${quantity} ${iPhone.name} to cart`);
-                    setShowToast(true);
-                    setTimeout(() => setShowToast(false), 3000);
-                  } catch (error) {
-                    console.error("Error adding to cart:", error);
-                  }
-                }}
-                className="px-6 py-3 bg-white text-gray-900 rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center gap-2"
-              >
-                <ShoppingCart className="w-5 h-5" />
-                Add to Cart
-              </button>
-              <button
-                onClick={toggleFavorite}
-                className="p-3 border-[3px] border-black rounded-full hover:bg-gray-100 transition shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000]"
-              >
-                <Heart
-                  className={`w-5 h-5 transition-colors ${
-                    isFavorite ? "text-red-500 fill-red-500" : "text-gray-600"
-                  }`}
-                />
-              </button>
+                  }}
+                  className="flex-1 sm:flex-none px-3 md:px-6 py-2.5 md:py-3 bg-white text-gray-900 rounded-full font-semibold border-2 md:border-[3px] border-black shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-1.5 md:gap-2 text-sm md:text-base"
+                >
+                  <ShoppingCart className="w-4 h-4 md:w-5 md:h-5" />
+                  <span className="hidden sm:inline">Add to Cart</span>
+                  <span className="sm:hidden">Cart</span>
+                </button>
+                <button
+                  onClick={toggleFavorite}
+                  className="p-2.5 md:p-3 border-2 md:border-[3px] border-black rounded-full hover:bg-gray-100 transition shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000]"
+                >
+                  <Heart
+                    className={`w-4 h-4 md:w-5 md:h-5 transition-colors ${
+                      isFavorite ? "text-red-500 fill-red-500" : "text-gray-600"
+                    }`}
+                  />
+                </button>
+              </div>
             </div>
 
             {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-neutral-200">
-              <div className="flex items-center gap-2 text-xs text-neutral-600">
-                <Shield className="w-4 h-4" />
+            <div className="grid grid-cols-3 gap-2 md:gap-4 pt-3 md:pt-4 border-t border-neutral-200">
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-1 md:gap-2 text-[10px] md:text-xs text-neutral-600 text-center md:text-left">
+                <Shield className="w-3 h-3 md:w-4 md:h-4" />
                 <span>1 Year Warranty</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-neutral-600">
-                <Truck className="w-4 h-4" />
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-1 md:gap-2 text-[10px] md:text-xs text-neutral-600 text-center md:text-left">
+                <Truck className="w-3 h-3 md:w-4 md:h-4" />
                 <span>Free Shipping</span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-neutral-600">
-                <RotateCcw className="w-4 h-4" />
+              <div className="flex flex-col md:flex-row items-center md:items-start gap-1 md:gap-2 text-[10px] md:text-xs text-neutral-600 text-center md:text-left">
+                <RotateCcw className="w-3 h-3 md:w-4 md:h-4" />
                 <span>14-Day Returns</span>
               </div>
             </div>
 
             {/* Tabs */}
             <div className="border-b border-neutral-200">
-              <div className="flex gap-8">
+              <div className="flex gap-4 md:gap-8 overflow-x-auto">
                 <button
                   onClick={() => setSelectedTab("specs")}
-                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "specs"
+                  className={`pb-2 md:pb-3 text-xs md:text-sm font-medium border-b-2 transition whitespace-nowrap ${selectedTab === "specs"
                       ? "border-neutral-800 text-neutral-800"
                       : "border-transparent text-neutral-500 hover:text-neutral-700"
                     }`}
@@ -585,7 +588,7 @@ export default function iPhoneDetailsPage() {
                 </button>
                 <button
                   onClick={() => setSelectedTab("description")}
-                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "description"
+                  className={`pb-2 md:pb-3 text-xs md:text-sm font-medium border-b-2 transition whitespace-nowrap ${selectedTab === "description"
                       ? "border-neutral-800 text-neutral-800"
                       : "border-transparent text-neutral-500 hover:text-neutral-700"
                     }`}
@@ -594,7 +597,7 @@ export default function iPhoneDetailsPage() {
                 </button>
                 <button
                   onClick={() => setSelectedTab("reviews")}
-                  className={`pb-3 text-sm font-medium border-b-2 transition ${selectedTab === "reviews"
+                  className={`pb-2 md:pb-3 text-xs md:text-sm font-medium border-b-2 transition whitespace-nowrap ${selectedTab === "reviews"
                       ? "border-neutral-800 text-neutral-800"
                       : "border-transparent text-neutral-500 hover:text-neutral-700"
                     }`}
@@ -605,28 +608,28 @@ export default function iPhoneDetailsPage() {
             </div>
 
             {selectedTab === "specs" && (
-              <div className="space-y-4">
-                <div className="p-4 bg-neutral-50 rounded-lg">
-                  <div className="text-sm font-medium text-neutral-800 mb-1">
+              <div className="space-y-3 md:space-y-4">
+                <div className="p-3 md:p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-xs md:text-sm font-medium text-neutral-800 mb-1">
                     Chipset
                   </div>
-                  <div className="text-sm text-neutral-600">
+                  <div className="text-xs md:text-sm text-neutral-600">
                     {iPhone.specs}
                   </div>
                 </div>
-                <div className="p-4 bg-neutral-50 rounded-lg">
-                  <div className="text-sm font-medium text-neutral-800 mb-1">
+                <div className="p-3 md:p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-xs md:text-sm font-medium text-neutral-800 mb-1">
                     Display
                   </div>
-                  <div className="text-sm text-neutral-600">
+                  <div className="text-xs md:text-sm text-neutral-600">
                     Super Retina XDR display
                   </div>
                 </div>
-                <div className="p-4 bg-neutral-50 rounded-lg">
-                  <div className="text-sm font-medium text-neutral-800 mb-1">
+                <div className="p-3 md:p-4 bg-neutral-50 rounded-lg">
+                  <div className="text-xs md:text-sm font-medium text-neutral-800 mb-1">
                     Camera
                   </div>
-                  <div className="text-sm text-neutral-600">
+                  <div className="text-xs md:text-sm text-neutral-600">
                     Advanced camera system
                   </div>
                 </div>
@@ -635,7 +638,7 @@ export default function iPhoneDetailsPage() {
 
             {selectedTab === "description" && (
               <div className="prose max-w-none">
-                <p className="text-neutral-700 leading-relaxed">
+                <p className="text-neutral-700 leading-relaxed text-sm md:text-base">
                   {iPhone.description}
                 </p>
               </div>
@@ -685,10 +688,10 @@ export default function iPhoneDetailsPage() {
         {/* Similar Products Section */}
         {similarProducts.length > 0 && (
           <div>
-            <h2 className="text-2xl font-semibold text-neutral-800 mb-8">
+            <h2 className="text-lg md:text-2xl font-semibold text-neutral-800 mb-4 md:mb-8">
               Similar Products
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
               {similarProducts.map((product) => (
                 <div
                   key={product.id}
@@ -697,34 +700,34 @@ export default function iPhoneDetailsPage() {
                     window.location.href = `/iphone/${product.id}`;
                   }}
                 >
-                  <div className="aspect-[4/3] bg-neutral-50 p-6">
+                  <div className="aspect-[4/3] bg-neutral-50 p-3 md:p-6">
                     <img
                       src={product.image}
                       alt={product.name}
                       className="w-full h-full object-contain"
                     />
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-medium text-neutral-800 mb-2">
+                  <div className="p-2 md:p-4">
+                    <h3 className="font-medium text-neutral-800 mb-1 md:mb-2 text-xs md:text-base line-clamp-1">
                       {product.name}
                     </h3>
-                    <div className="flex items-center gap-2 mb-2">
-                      <div className="flex items-center gap-1">
+                    <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
+                      <div className="flex items-center gap-0.5 md:gap-1">
                         {[...Array(5)].map((_, i) => (
                           <Star
                             key={i}
-                            className={`w-3 h-3 ${i < Math.floor(product.rating || 4)
+                            className={`w-2 h-2 md:w-3 md:h-3 ${i < Math.floor(product.rating || 4)
                                 ? "fill-[#FFA800] text-[#FFA800]"
                                 : "text-neutral-300"
                               }`}
                           />
                         ))}
                       </div>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-[10px] md:text-xs text-neutral-500">
                         ({product.reviews || 0})
                       </span>
                     </div>
-                    <div className="text-lg font-semibold text-neutral-800">
+                    <div className="text-sm md:text-lg font-semibold text-neutral-800">
                       ₹{product.price?.toLocaleString()}
                     </div>
                   </div>

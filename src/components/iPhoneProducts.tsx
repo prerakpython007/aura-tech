@@ -6,7 +6,6 @@ import { useRouter } from 'next/navigation';
 interface iPhone {
   id: string;
   price: number;
-  rentPrice?: number;
   name: string;
   specs: string;
   description: string;
@@ -15,6 +14,7 @@ interface iPhone {
   discount?: string;
   rating?: number;
   reviews?: number;
+  condition: 'New' | 'Refurbished';
 }
 
 // Static iPhone data
@@ -24,99 +24,99 @@ const staticPhones: iPhone[] = [
     name: "iPhone 15 Pro Max",
     brand: "Apple",
     price: 159900,
-    rentPrice: 8000,
     specs: "A17 Pro chip, 256GB",
     description: "The ultimate iPhone with titanium design and advanced camera system",
     image: "/iphone-15-pro-max.webp",
     discount: "10% OFF",
     rating: 5,
-    reviews: 342
+    reviews: 342,
+    condition: 'New'
   },
   {
     id: "iphone-15-pro",
     name: "iPhone 15 Pro",
     brand: "Apple",
     price: 134900,
-    rentPrice: 7000,
     specs: "A17 Pro chip, 128GB",
     description: "Pro performance in a more compact size",
     image: "/iphone-15-pro.webp",
     rating: 5,
-    reviews: 289
+    reviews: 289,
+    condition: 'New'
   },
   {
     id: "iphone-15",
     name: "iPhone 15",
     brand: "Apple",
     price: 79900,
-    rentPrice: 4500,
     specs: "A16 Bionic, 128GB",
     description: "Dynamic Island and advanced dual-camera system",
     image: "/iphone-15.webp",
     rating: 4,
-    reviews: 456
+    reviews: 456,
+    condition: 'New'
   },
   {
     id: "iphone-15-plus",
     name: "iPhone 15 Plus",
     brand: "Apple",
     price: 89900,
-    rentPrice: 5000,
     specs: "A16 Bionic, 128GB",
     description: "Larger display with all-day battery life",
     image: "/iphone-15plus.webp",
     rating: 4,
-    reviews: 234
+    reviews: 234,
+    condition: 'New'
   },
   {
     id: "iphone-14-pro",
     name: "iPhone 14 Pro",
     brand: "Apple",
     price: 109900,
-    rentPrice: 6000,
     specs: "A16 Bionic, 128GB",
     description: "Previous generation Pro with exceptional performance",
     image: "/iphone-14-pro.webp",
     discount: "15% OFF",
     rating: 5,
-    reviews: 567
+    reviews: 567,
+    condition: 'Refurbished'
   },
   {
     id: "iphone-14",
     name: "iPhone 14",
     brand: "Apple",
     price: 69900,
-    rentPrice: 4000,
     specs: "A15 Bionic, 128GB",
     description: "Powerful performance at a great value",
     image: "/iphone-14.webp",
     rating: 4,
-    reviews: 678
+    reviews: 678,
+    condition: 'Refurbished'
   },
   {
     id: "iphone-13",
     name: "iPhone 13",
     brand: "Apple",
     price: 59900,
-    rentPrice: 3500,
     specs: "A15 Bionic, 128GB",
     description: "Still powerful, incredible value",
     image: "/iphone-13.webp",
     discount: "20% OFF",
     rating: 4,
-    reviews: 892
+    reviews: 892,
+    condition: 'Refurbished'
   },
   {
     id: "iphone-se-2022",
     name: "iPhone SE (2022)",
     brand: "Apple",
     price: 43900,
-    rentPrice: 2500,
     specs: "A15 Bionic, 64GB",
     description: "Classic design with modern power",
     image: "/iphone-se.webp",
     rating: 4,
-    reviews: 445
+    reviews: 445,
+    condition: 'Refurbished'
   }
 ];
 
@@ -127,8 +127,23 @@ const IPhoneGrid = () => {
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200000]);
   const [selectedRating, setSelectedRating] = useState<number>(0);
+  const [selectedCondition, setSelectedCondition] = useState<'All' | 'New' | 'Refurbished'>('All');
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [showAllPhones, setShowAllPhones] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
+
+  // Check if mobile
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   // Load favorites from localStorage on component mount
   useEffect(() => {
@@ -180,6 +195,11 @@ const IPhoneGrid = () => {
 
   // Filter phones based on selected filters
   const filteredPhones = phones.filter(phone => {
+    // Condition filter
+    if (selectedCondition !== 'All' && phone.condition !== selectedCondition) {
+      return false;
+    }
+
     // Price filter
     if (phone.price < priceRange[0] || phone.price > priceRange[1]) {
       return false;
@@ -209,22 +229,55 @@ const IPhoneGrid = () => {
       <div className="max-w-[92rem] mx-auto px-4">
 
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
-            <h2 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+        <div className="text-center mb-6 md:mb-12">
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-2 md:mb-4">
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold text-[#000000]">
               Our <span className="text-[#2053db]">iPhones</span>
             </h2>
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
           </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Discover our premium collection of iPhones</p>
+          <p className="text-gray-600 text-sm md:text-lg max-w-2xl mx-auto px-4 md:px-0">Discover our premium collection of iPhones</p>
+        </div>
+
+        {/* Mobile Filter Button */}
+        <div className="md:hidden mb-4 px-4">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="w-full px-4 py-2 bg-white border-2 border-gray-300 rounded-lg flex items-center justify-center gap-2 text-sm font-medium"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            Filters
+          </button>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
 
           {/* Floating Dock - Filters Sidebar */}
-          <div className="lg:w-72 flex-shrink-0">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
+          <div className={`${showFilters ? 'block' : 'hidden'} md:block lg:w-72 flex-shrink-0`}>
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:sticky md:top-6">
+
+              {/* Condition Filter */}
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Condition</h3>
+                <div className="flex flex-wrap gap-2">
+                  {(['All', 'New', 'Refurbished'] as const).map(condition => (
+                    <button
+                      key={condition}
+                      onClick={() => setSelectedCondition(condition)}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                        selectedCondition === condition
+                          ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
+                          : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
+                      }`}
+                    >
+                      {condition}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               {/* Price Range */}
               <div className="mb-6">
@@ -280,8 +333,8 @@ const IPhoneGrid = () => {
 
           {/* iPhone Cards Grid */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-6">
-              {filteredPhones.map(phone => (
+            <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-2 2xl:grid-cols-3 gap-3 md:gap-6 px-2 md:px-0">
+              {(isMobile && !showAllPhones ? filteredPhones.slice(0, 4) : filteredPhones).map(phone => (
                 <div
                   key={phone.id}
                   onClick={() => handlePhoneClick(phone.id)}
@@ -289,7 +342,7 @@ const IPhoneGrid = () => {
                 >
 
                   {/* Image with Heart Icon */}
-                  <div className="relative h-72 bg-gray-100">
+                  <div className="relative h-36 md:h-72 bg-gray-100">
                     <Image
                       src={phone.image}
                       alt={phone.name}
@@ -304,10 +357,10 @@ const IPhoneGrid = () => {
                         e.stopPropagation();
                         toggleFavorite(phone.id);
                       }}
-                      className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
+                      className="absolute top-2 right-2 md:top-4 md:right-4 p-1.5 md:p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                     >
                       <svg
-                        className={`w-6 h-6 transition-colors duration-200 ${
+                        className={`w-4 h-4 md:w-6 md:h-6 transition-colors duration-200 ${
                           favorites.has(phone.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
                         }`}
                         fill={favorites.has(phone.id) ? "currentColor" : "none"}
@@ -320,32 +373,32 @@ const IPhoneGrid = () => {
 
                     {/* Discount Badge */}
                     {phone.discount && (
-                      <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-sm font-semibold">
                         {phone.discount}
                       </div>
                     )}
                   </div>
 
                   {/* iPhone Info */}
-                  <div className="p-6">
+                  <div className="p-3 md:p-6">
                     {/* Model Name */}
-                    <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                    <h3 className="font-semibold text-gray-800 text-xs md:text-base mb-1 line-clamp-1">
                       {phone.name}
                     </h3>
 
                     {/* Brand Name */}
-                    <div className="text-xs text-gray-500 mb-2">
+                    <div className="text-[10px] md:text-xs text-gray-500 mb-1 md:mb-2">
                       {phone.brand}
                     </div>
 
                     {/* Rating - Small Blue Dots */}
                     {phone.rating && (
-                      <div className="flex items-center gap-2 mb-3">
+                      <div className="flex items-center gap-1 md:gap-2 mb-2 md:mb-3">
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map(star => (
                             <div
                               key={star}
-                              className={`w-1.5 h-1.5 rounded-full ${
+                              className={`w-1 h-1 md:w-1.5 md:h-1.5 rounded-full ${
                                 star <= (phone.rating || 0)
                                   ? 'bg-[#2053db]'
                                   : 'bg-gray-300'
@@ -353,39 +406,29 @@ const IPhoneGrid = () => {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-[10px] md:text-xs text-gray-500">
                           ({phone.reviews || 0})
                         </span>
                       </div>
                     )}
 
                     {/* Divider Line */}
-                    <div className="h-[1px] bg-gray-200 mb-3"></div>
+                    <div className="h-[1px] bg-gray-200 mb-2 md:mb-3"></div>
 
                     {/* Pricing Section */}
-                    <div className="flex justify-between items-start mb-3">
+                    <div className="mb-2 md:mb-3">
                       {/* Buy Price */}
                       <div>
-                        <div className="text-lg font-bold text-gray-800">
+                        <div className="text-sm md:text-lg font-bold text-gray-800">
                           ₹{phone.price.toLocaleString()}
                         </div>
-                        <div className="text-xs text-gray-500">Buy Price</div>
+                        <div className="text-[9px] md:text-xs text-gray-500">{phone.condition}</div>
                       </div>
-
-                      {/* Rent Price */}
-                      {phone.rentPrice && (
-                        <div className="text-right">
-                          <div className="text-base font-semibold text-gray-800">
-                            ₹{phone.rentPrice.toLocaleString()}
-                          </div>
-                          <div className="text-xs text-gray-500">per week</div>
-                        </div>
-                      )}
                     </div>
 
                     {/* Stock Status */}
                     <div>
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      <span className={`inline-flex items-center px-1.5 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${
                         true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                       }`}>
                         {true ? 'In Stock' : 'Out of Stock'}
@@ -396,6 +439,18 @@ const IPhoneGrid = () => {
               ))}
             </div>
 
+            {/* View More/Less Button - Mobile Only */}
+            {isMobile && filteredPhones.length > 4 && (
+              <div className="flex justify-center mt-6">
+                <button
+                  onClick={() => setShowAllPhones(!showAllPhones)}
+                  className="px-6 py-2 bg-[#2053db] text-white rounded-full font-semibold border-[2px] border-black shadow-[3px_3px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#000] transition-all duration-150 text-sm"
+                >
+                  {showAllPhones ? 'View Less' : 'View More'}
+                </button>
+              </div>
+            )}
+
             {/* No Results */}
             {filteredPhones.length === 0 && (
               <div className="text-center py-16">
@@ -404,6 +459,7 @@ const IPhoneGrid = () => {
                   onClick={() => {
                     setPriceRange([0, 200000]);
                     setSelectedRating(0);
+                    setSelectedCondition('All');
                   }}
                   className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
                 >

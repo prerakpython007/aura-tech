@@ -114,6 +114,9 @@ const LaptopGrid = () => {
   const [showOnlyRentable, setShowOnlyRentable] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [showAllLaptops, setShowAllLaptops] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const [showFilters, setShowFilters] = useState(false);
 
   // Load laptops from localStorage and combine with static new laptops
   useEffect(() => {
@@ -143,6 +146,17 @@ const LaptopGrid = () => {
     };
 
     loadLaptops();
+  }, []);
+
+  // Check if mobile
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
   // Load favorites from localStorage on component mount
@@ -231,25 +245,38 @@ const LaptopGrid = () => {
 
   return (
     <section className="w-full bg-gray-100 min-h-screen py-6">
-      <div className="w-full px-6 lg:px-8 xl:px-12 2xl:px-16">
+      <div className="w-full px-3 md:px-6 lg:px-8 xl:px-12 2xl:px-16">
 
         {/* Section Header */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
-            <h2 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+        <div className="text-center mb-6 md:mb-12">
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-2 md:mb-4">
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-5xl lg:text-6xl font-bold text-[#000000]">
               Our <span className="text-[#2053db]">Laptops</span>
             </h2>
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
           </div>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">Discover our premium collection of laptops</p>
+          <p className="text-gray-600 text-sm md:text-lg max-w-2xl mx-auto px-4 md:px-0">Discover our premium collection of laptops</p>
+        </div>
+
+        {/* Mobile Filter Button */}
+        <div className="md:hidden mb-4 px-4">
+          <button
+            onClick={() => setShowFilters(!showFilters)}
+            className="w-full px-4 py-2 bg-white border-2 border-gray-300 rounded-lg flex items-center justify-center gap-2 text-sm font-medium"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+            </svg>
+            Filters
+          </button>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
 
           {/* Floating Dock - Filters Sidebar */}
-          <div className="lg:w-72 flex-shrink-0">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
+          <div className={`${showFilters ? 'block' : 'hidden'} md:block lg:w-72 flex-shrink-0`}>
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:sticky md:top-6">
 
               {/* Condition Filter */}
               <div className="mb-6">
@@ -338,8 +365,8 @@ const LaptopGrid = () => {
 
           {/* Laptop Cards Grid */}
           <div className="flex-1">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-6">
-              {filteredLaptops.map(laptop => (
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 gap-3 md:gap-6 px-2 md:px-0">
+              {(isMobile && !showAllLaptops ? filteredLaptops.slice(0, 4) : filteredLaptops).map(laptop => (
                 <div
                   key={laptop.id}
                   onClick={() => handleLaptopClick(laptop.id)}
@@ -347,12 +374,12 @@ const LaptopGrid = () => {
                 >
 
                   {/* Image with Heart Icon */}
-                  <div className="relative h-72 bg-gray-100">
+                  <div className="relative h-36 md:h-72 bg-gray-100">
                     <Image
                       src={laptop.image}
                       alt={laptop.name}
                       fill
-                      className="object-contain p-4"
+                      className="object-contain p-2 md:p-4"
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       priority={false}
                       unoptimized
@@ -364,10 +391,10 @@ const LaptopGrid = () => {
                         e.stopPropagation();
                         toggleFavorite(laptop.id);
                       }}
-                      className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
+                      className="absolute top-2 right-2 md:top-4 md:right-4 p-1.5 md:p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                     >
                       <svg
-                        className={`w-6 h-6 transition-colors duration-200 ${
+                        className={`w-4 h-4 md:w-6 md:h-6 transition-colors duration-200 ${
                           favorites.has(laptop.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
                         }`}
                         fill={favorites.has(laptop.id) ? "currentColor" : "none"}
@@ -380,37 +407,37 @@ const LaptopGrid = () => {
 
                     {/* Discount Badge */}
                     {laptop.discount && (
-                      <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                      <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-sm font-semibold">
                         {laptop.discount}
                       </div>
                     )}
 
                     {/* Condition Badge */}
-                    <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-gray-700">
+                    <div className="absolute bottom-2 left-2 md:bottom-4 md:left-4 bg-white/90 backdrop-blur-sm px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[10px] md:text-xs font-semibold text-gray-700">
                       {laptop.condition}
                     </div>
                   </div>
 
                   {/* Laptop Info */}
-                  <div className="p-6">
+                  <div className="p-3 md:p-6">
                     {/* Model Name */}
-                    <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                    <h3 className="font-semibold text-gray-800 text-xs md:text-base mb-1 line-clamp-1">
                       {laptop.name}
                     </h3>
 
                     {/* Brand Name */}
-                    <div className="text-xs text-gray-500 mb-2">
+                    <div className="text-[10px] md:text-xs text-gray-500 mb-1 md:mb-2">
                       {laptop.brand}
                     </div>
 
                     {/* Rating - Stars */}
                     {laptop.rating && (
-                      <div className="flex items-center gap-2 mb-3">
+                      <div className="flex items-center gap-1 md:gap-2 mb-2 md:mb-3">
                         <div className="flex items-center gap-0.5">
                           {[1, 2, 3, 4, 5].map(star => (
                             <Star
                               key={star}
-                              className={`w-3.5 h-3.5 ${
+                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${
                                 star <= (laptop.rating || 0)
                                   ? 'fill-[#2053db] text-[#2053db]'
                                   : 'fill-gray-300 text-gray-300'
@@ -418,39 +445,39 @@ const LaptopGrid = () => {
                             />
                           ))}
                         </div>
-                        <span className="text-xs text-gray-500">
+                        <span className="text-[10px] md:text-xs text-gray-500">
                           ({laptop.reviews || 0})
                         </span>
                       </div>
                     )}
 
                     {/* Divider Line */}
-                    <div className="h-[1px] bg-gray-200 mb-3"></div>
+                    <div className="h-[1px] bg-gray-200 mb-2 md:mb-3"></div>
 
                     {/* Pricing Section */}
-                    <div className="flex justify-between items-start mb-3">
+                    <div className="flex justify-between items-start mb-2 md:mb-3">
                       {/* Buy Price */}
                       <div>
-                        <div className="text-lg font-bold text-gray-800">
+                        <div className="text-sm md:text-lg font-bold text-gray-800">
                           ₹{laptop.price.toLocaleString()}
                         </div>
-                        <div className="text-xs text-gray-500">Buy Price</div>
+                        <div className="text-[9px] md:text-xs text-gray-500">Buy Price</div>
                       </div>
 
                       {/* Rent Price */}
                       {laptop.rentPrice && (
                         <div className="text-right">
-                          <div className="text-base font-semibold text-gray-800">
+                          <div className="text-xs md:text-base font-semibold text-gray-800">
                             ₹{laptop.rentPrice.toLocaleString()}
                           </div>
-                          <div className="text-xs text-gray-500">rent</div>
+                          <div className="text-[9px] md:text-xs text-gray-500">rent</div>
                         </div>
                       )}
                     </div>
 
                     {/* Stock Status */}
                     <div>
-                      <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                      <span className={`inline-flex items-center px-1.5 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${
                         true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
                       }`}>
                         {true ? 'In Stock' : 'Out of Stock'}
@@ -460,6 +487,18 @@ const LaptopGrid = () => {
                 </div>
               ))}
             </div>
+
+            {/* View More/Less Button - Mobile Only */}
+            {isMobile && filteredLaptops.length > 4 && (
+              <div className="flex justify-center mt-6">
+                <button
+                  onClick={() => setShowAllLaptops(!showAllLaptops)}
+                  className="px-6 py-2 bg-[#2053db] text-white rounded-full font-semibold border-[2px] border-black shadow-[3px_3px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-[1px_1px_0_#000] transition-all duration-150 text-sm"
+                >
+                  {showAllLaptops ? 'View Less' : 'View More'}
+                </button>
+              </div>
+            )}
 
             {/* No Results */}
             {filteredLaptops.length === 0 && (

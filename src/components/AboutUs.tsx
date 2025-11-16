@@ -3,22 +3,22 @@ import Image from "next/image"
 
 const AboutUs = () => (
   <main className="w-full bg-gray-100">
-    <section className="relative w-full h-[270vh] overflow-hidden">
+    <section className="relative w-full h-auto md:h-[270vh] overflow-hidden">
       {/* Hero Text and Button */}
-      <div className="relative pt-32 text-center">
-        <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-4">
+      <div className="relative pt-8 md:pt-32 text-center">
+        <h1 className="text-2xl md:text-4xl lg:text-6xl font-bold text-gray-900 mb-1 md:mb-4">
           <span className="text-[#2053db]">Student </span>
             Exclusive  Deals
-          
+
         </h1>
-        <p className="text-lg md:text-xl text-gray-700 mb-8 px-4 max-w-2xl mx-auto">
-          Unlock unbeatable laptop rental deals tailored for students. Experience top-tier technology at student-friendly prices, perfect for your academic journey.  
+        <p className="text-sm md:text-lg lg:text-xl text-gray-700 mb-2 md:mb-8 px-4 max-w-2xl mx-auto">
+          Unlock unbeatable laptop rental deals tailored for students. Experience top-tier technology at student-friendly prices, perfect for your academic journey.
         </p>
 
       </div>
 
       {/* Laptop Image Container */}
-      <div className="relative w-[90%] h-[800px] mx-auto z-0">
+      <div className="relative w-[90%] h-[250px] md:h-[600px] lg:h-[800px] mx-auto z-0 mt-1 md:mt-0">
         <Image
           src="/main-laptop2.png"
           alt="Laptop blank screen"
@@ -32,17 +32,17 @@ const AboutUs = () => (
 
       {/* Zigzag Overlay - Dark Blue */}
       <div
-        className="absolute bottom-[25%] left-0 right-0 h-[35%] bg-[#2053db] flex items-center justify-center z-10"
+        className="relative md:absolute md:bottom-[25%] left-0 right-0 h-auto md:h-[35%] bg-[#2053db] flex items-center justify-center z-10 -mt-20 md:mt-0"
         style={{
           clipPath:
             "polygon(0 10%, 2% 8%, 4% 10%, 6% 8%, 8% 10%, 10% 6%, 12% 10%, 14% 8%, 16% 10%, 18% 7%, 20% 10%, 22% 8%, 24% 10%, 26% 6%, 28% 10%, 30% 8%, 32% 10%, 34% 7%, 36% 10%, 38% 8%, 40% 10%, 42% 6%, 44% 10%, 46% 8%, 48% 10%, 50% 7%, 52% 10%, 54% 8%, 56% 10%, 58% 6%, 60% 10%, 62% 8%, 64% 10%, 66% 7%, 68% 10%, 70% 8%, 72% 10%, 74% 6%, 76% 10%, 78% 8%, 80% 10%, 82% 7%, 84% 10%, 86% 8%, 88% 10%, 90% 6%, 92% 10%, 94% 8%, 96% 10%, 98% 7%, 100% 10%, 100% 100%, 0 100%)",
         }}
       >
-        <div className="w-full px-4 max-w-7xl mx-auto -mt-16">
+        <div className="w-full px-2 md:px-4 max-w-7xl mx-auto py-6 md:py-0 md:-mt-16">
           {/* Main Grid Container */}
-          <div className="grid grid-cols-7 gap-0 border-2 border-white/30">
+          <div className="grid grid-cols-3 md:grid-cols-7 gap-0 border-2 border-white/30">
             {/* Left Side - 3 Logos */}
-            <div className="col-span-1 grid grid-rows-3">
+            <div className="hidden md:grid col-span-1 grid-rows-3">
               {[
                 { name: "Dell", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/1200px-Dell_logo_2016.svg.png" },
                 { name: "Apple", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/1024px-Apple_logo_black.svg.png" },
@@ -50,9 +50,9 @@ const AboutUs = () => (
               ].map((company, index) => (
                 <div
                   key={index}
-                  className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                  className="flex items-center justify-center h-20 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
                 >
-                  <div className={`relative brightness-0 invert opacity-90 ${company.name === "Alienware" ? "w-28 h-14" : "w-20 h-10"}`}>
+                  <div className={`relative brightness-0 invert opacity-90 ${company.name === "Alienware" ? "w-16 h-8 md:w-28 md:h-14" : "w-12 h-6 md:w-20 md:h-10"}`}>
                     <Image
                       src={company.logo}
                       alt={company.name}
@@ -66,9 +66,9 @@ const AboutUs = () => (
             </div>
 
             {/* Center Section */}
-            <div className="col-span-5">
+            <div className="col-span-3 md:col-span-5">
               {/* Top Row - 5 Logos */}
-              <div className="grid grid-cols-5">
+              <div className="grid grid-cols-3 md:grid-cols-5">
                 {[
                   { name: "HP", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/HP_logo_2012.svg/1024px-HP_logo_2012.svg.png" },
                   { name: "Lenovo", logo: "/brand-logos/lenovo.png" },
@@ -78,9 +78,9 @@ const AboutUs = () => (
                 ].map((company, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                    className={`flex items-center justify-center h-20 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
                   >
-                    <div className="relative w-20 h-10 brightness-0 invert opacity-90">
+                    <div className="relative w-12 h-6 md:w-20 md:h-10 brightness-0 invert opacity-90">
                       <Image
                         src={company.logo}
                         alt={company.name}
@@ -94,7 +94,7 @@ const AboutUs = () => (
               </div>
 
               {/* Center Text - Scrolling Ticker */}
-              <div className="relative flex items-center justify-center h-32 border border-white/30 col-span-5 overflow-hidden">
+              <div className="relative flex items-center justify-center h-20 md:h-32 border border-white/30 col-span-3 md:col-span-5 overflow-hidden">
                 {/* Left Fade */}
                 <div className="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#2053db] to-transparent z-10" />
 
@@ -103,10 +103,10 @@ const AboutUs = () => (
                   {[...Array(8)].map((_, i) => (
                     <h3
                       key={i}
-                      className={`text-3xl md:text-4xl font-bold px-8 whitespace-nowrap ${
+                      className={`text-lg md:text-4xl font-bold px-4 md:px-8 whitespace-nowrap ${
                         i % 2 === 0
                           ? 'text-white'
-                          : 'text-transparent [-webkit-text-stroke:2px_white] [text-stroke:2px_white]'
+                          : 'text-transparent [-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white] [text-stroke:1px_white] md:[text-stroke:2px_white]'
                       }`}
                     >
                       Trusted by Leading Brands
@@ -119,7 +119,7 @@ const AboutUs = () => (
               </div>
 
               {/* Bottom Row - 5 Logos */}
-              <div className="grid grid-cols-5">
+              <div className="grid grid-cols-3 md:grid-cols-5">
                 {[
                   { name: "Samsung", logo: "/brand-logos/samsung.png" },
                   { name: "ROG", logo: "/brand-logos/rog.png" },
@@ -129,9 +129,9 @@ const AboutUs = () => (
                 ].map((company, index) => (
                   <div
                     key={index}
-                    className="flex items-center justify-center h-32 border border-white/30 hover:bg-white/10 transition-all duration-300"
+                    className={`flex items-center justify-center h-20 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
                   >
-                    <div className={`relative brightness-0 invert opacity-90 ${company.name === "Samsung" || company.name === "Razer" ? "w-28 h-14" : "w-20 h-10"}`}>
+                    <div className={`relative brightness-0 invert opacity-90 ${company.name === "Samsung" || company.name === "Razer" ? "w-16 h-8 md:w-28 md:h-14" : "w-12 h-6 md:w-20 md:h-10"}`}>
                       <Image
                         src={company.logo}
                         alt={company.name}
@@ -146,7 +146,7 @@ const AboutUs = () => (
             </div>
 
             {/* Right Side - 3 Logos */}
-            <div className="col-span-1 grid grid-rows-3">
+            <div className="hidden md:grid col-span-1 grid-rows-3">
               {[
                 { name: "Intel", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Intel_logo_%282006-2020%29.svg/1024px-Intel_logo_%282006-2020%29.svg.png" },
                 { name: "AMD", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/AMD_Logo.svg/1024px-AMD_Logo.svg.png" },
@@ -173,39 +173,39 @@ const AboutUs = () => (
       </div>
 
       <div
-        className="absolute bottom-0 left-0 right-0 h-[37%] bg-blue-200 flex items-center justify-center z-10"
+        className="relative md:absolute md:bottom-0 left-0 right-0 h-auto md:h-[37%] bg-blue-200 flex items-center justify-center z-10"
         style={{
           clipPath:
             "polygon(0 10%, 2% 8%, 4% 10%, 6% 8%, 8% 10%, 10% 6%, 12% 10%, 14% 8%, 16% 10%, 18% 7%, 20% 10%, 22% 8%, 24% 10%, 26% 6%, 28% 10%, 30% 8%, 32% 10%, 34% 7%, 36% 10%, 38% 8%, 40% 10%, 42% 6%, 44% 10%, 46% 8%, 48% 10%, 50% 7%, 52% 10%, 54% 8%, 56% 10%, 58% 6%, 60% 10%, 62% 8%, 64% 10%, 66% 7%, 68% 10%, 70% 8%, 72% 10%, 74% 6%, 76% 10%, 78% 8%, 80% 10%, 82% 7%, 84% 10%, 86% 8%, 88% 10%, 90% 6%, 92% 10%, 94% 8%, 96% 10%, 98% 7%, 100% 10%, 100% 100%, 0 100%)",
         }}
       >
-        <div className="w-full max-w-7xl px-8 pt-28 flex items-center justify-between gap-12">
+        <div className="w-full max-w-7xl px-4 md:px-8 pt-24 pb-12 md:pt-28 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-12">
   {/* Left side content */}
-  <div className="w-1/2 space-y-6">
-    <h2 className="text-4xl font-bold text-gray-900">
+  <div className="w-full md:w-1/2 space-y-3 md:space-y-6">
+    <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">
       Bulk & Corporate Orders
-      <span className="block text-[#2053db] mt-2">500+ Units & Enterprise Solutions</span>
+      <span className="block text-[#2053db] mt-1 md:mt-2 text-xl md:text-2xl lg:text-3xl">500+ Units & Enterprise Solutions</span>
     </h2>
-    <p className="text-lg text-gray-600 leading-relaxed">
-      Scale your business with our premium bulk ordering solutions. From startups to Fortune 500 companies, 
+    <p className="text-sm md:text-base lg:text-lg text-gray-600 leading-relaxed">
+      Scale your business with our premium bulk ordering solutions. From startups to Fortune 500 companies,
       we provide enterprise-grade devices with volume discounts, dedicated support, and customized rental terms.
     </p>
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="w-2 h-2 bg-[#2053db] rounded-full"></div>
-        <span className="text-gray-700">Volume discounts for 500+ unit orders</span>
+    <div className="space-y-2 md:space-y-4">
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#2053db] rounded-full"></div>
+        <span className="text-xs md:text-sm lg:text-base text-gray-700">Volume discounts for 500+ unit orders</span>
       </div>
-      <div className="flex items-center gap-3">
-        <div className="w-2 h-2 bg-[#2053db] rounded-full"></div>
-        <span className="text-gray-700">Customized corporate rental programs</span>
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#2053db] rounded-full"></div>
+        <span className="text-xs md:text-sm lg:text-base text-gray-700">Customized corporate rental programs</span>
       </div>
-      <div className="flex items-center gap-3">
-        <div className="w-2 h-2 bg-[#2053db] rounded-full"></div>
-        <span className="text-gray-700">Dedicated account management & priority support</span>
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#2053db] rounded-full"></div>
+        <span className="text-xs md:text-sm lg:text-base text-gray-700">Dedicated account management & priority support</span>
       </div>
-      <div className="flex items-center gap-3">
-        <div className="w-2 h-2 bg-[#2053db] rounded-full"></div>
-        <span className="text-gray-700">Flexible terms & bulk delivery options</span>
+      <div className="flex items-center gap-2 md:gap-3">
+        <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-[#2053db] rounded-full"></div>
+        <span className="text-xs md:text-sm lg:text-base text-gray-700">Flexible terms & bulk delivery options</span>
       </div>
     </div>
     {/* <button className="mt-6 px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150">
@@ -214,7 +214,7 @@ const AboutUs = () => (
   </div>
 
   {/* Right side images - Same structure kept */}
-  <div className="w-1/2 grid grid-cols-2 gap-6">
+  <div className="w-full md:w-1/2 grid grid-cols-2 gap-3 md:gap-6">
     {[
        {
       image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?ixlib=rb-4.0.3&w=300&h=300&fit=crop",
@@ -234,7 +234,7 @@ const AboutUs = () => (
     },
     ].map((item, index) => (
       <div key={index} className="items-center">
-        <div className={`relative w-full h-44 overflow-hidden transition-shadow ${item.borderRadius}`}>
+        <div className={`relative w-full h-32 md:h-36 lg:h-44 overflow-hidden transition-shadow ${item.borderRadius}`}>
           <Image src={item.image} alt="Product" fill className="object-cover" />
         </div>
       </div>

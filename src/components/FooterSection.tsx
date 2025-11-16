@@ -44,7 +44,7 @@ const FooterSection = () => {
               transform: 'translate(-50%, -50%)'
             }}
           >
-            <div className="bg-gradient-to-br from-gray-100 to-white rounded-3xl shadow-2xl p-8 relative overflow-hidden border border-gray-200">
+            <div className="bg-gradient-to-br from-gray-100 to-white rounded-2xl md:rounded-3xl shadow-2xl p-6 md:p-8 relative overflow-hidden border border-gray-200">
               {/* SVG Arrow Background */}
               <div className="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
                 <svg className="w-full h-full" viewBox="0 0 200 100" fill="none" preserveAspectRatio="xMidYMid slice">
@@ -74,19 +74,19 @@ const FooterSection = () => {
               {/* Content */}
               <div className="relative z-10 text-center">
                 {/* Title */}
-                <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">
                   Successfully Subscribed!
                 </h3>
 
                 {/* Description */}
-                <p className="text-gray-600 mb-6 leading-relaxed">
+                <p className="text-sm md:text-base text-gray-600 mb-4 md:mb-6 leading-relaxed">
                   Thank you for subscribing! You'll receive our latest updates, exclusive offers, and tech insights directly to your inbox.
                 </p>
 
                 {/* Action Button */}
                 <button
                   onClick={closeToast}
-                  className="px-6 py-3 bg-gradient-to-r from-[#5578d8] to-[#4568c8] text-white font-semibold rounded-xl shadow-md hover:from-[#4568c8] hover:to-[#3558b8] hover:shadow-lg hover:scale-105 transition-all duration-300"
+                  className="px-5 md:px-6 py-2.5 md:py-3 bg-gradient-to-r from-[#5578d8] to-[#4568c8] text-white font-semibold text-sm md:text-base rounded-xl shadow-md hover:from-[#4568c8] hover:to-[#3558b8] hover:shadow-lg hover:scale-105 transition-all duration-300"
                 >
                   Got it!
                 </button>
@@ -118,7 +118,7 @@ const FooterSection = () => {
         }
       `}</style>
 
-      <footer className="w-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white pt-20 pb-10 relative overflow-hidden">
+      <footer className="w-full bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 text-white pt-12 md:pt-20 pb-6 md:pb-10 relative overflow-hidden">
     {/* Grain effects */}
     <div className="absolute inset-0 pointer-events-none">
       {/* Primary Noise Layer */}
@@ -141,7 +141,7 @@ const FooterSection = () => {
       ></div>
     </div>
 
-    <div className="w-full mx-auto flex flex-col lg:flex-row justify-between items-start px-6 lg:px-12 relative z-10 gap-12">
+    <div className="w-full mx-auto flex flex-col lg:flex-row justify-between items-start px-4 md:px-6 lg:px-12 relative z-10 gap-8 md:gap-12">
       {/* Left Side: Logo and Description */}
       <div className="flex flex-col items-start max-w-xs">
         {/* Logo Image */}
@@ -208,10 +208,10 @@ const FooterSection = () => {
       </div>
 
       {/* Right: Links Sections */}
-      <div className="flex gap-28 pr-10">
+      <div className="flex flex-col sm:flex-row gap-8 sm:gap-12 md:gap-28 sm:pr-10 w-full lg:w-auto">
         {/* Quick Links */}
         <div>
-          <h4 className="font-bold text-base mb-6 text-white border-l-3 border-blue-500 pl-2">Quick Links</h4>
+          <h4 className="font-bold text-sm md:text-base mb-4 md:mb-6 text-white border-l-3 border-blue-500 pl-2">Quick Links</h4>
           <ul className="space-y-4 text-gray-300 text-sm">
             <li className="group flex items-center gap-1 cursor-pointer transition-all duration-300 hover:text-blue-400">
               <span className="group-hover:translate-x-1 transition-transform duration-300">Home</span>
@@ -234,7 +234,7 @@ const FooterSection = () => {
 
         {/* Important Links */}
         <div>
-           <h4 className="font-bold text-base mb-6 text-white border-l-3 border-blue-500 pl-2">Important</h4>
+           <h4 className="font-bold text-sm md:text-base mb-4 md:mb-6 text-white border-l-3 border-blue-500 pl-2">Important</h4>
   <ul className="space-y-4 text-gray-300 text-sm">
     <li>
       <a
@@ -278,9 +278,9 @@ const FooterSection = () => {
     </div>
 
     {/* Footer Bottom */}
-    <div className="w-full mx-auto px-6 lg:px-12 pt-8 mt-8 border-t border-gray-700 relative z-10">
+    <div className="w-full mx-auto px-4 md:px-6 lg:px-12 pt-6 md:pt-8 mt-6 md:mt-8 border-t border-gray-700 relative z-10">
       {/* AURATECH and Social Icons */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-6">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-4 md:mb-6">
         {/* AURATECH with dotted background */}
         <div className="relative mb-4 md:mb-0">
           {/* Blurred dot pattern background */}
@@ -291,13 +291,13 @@ const FooterSection = () => {
               backgroundSize: '15px 15px'
             }}
           ></div>
-          <h2 className="text-7xl md:text-[170px] font-light py-10 text-white relative z-10 tracking-[0.1em]">
+          <h2 className="text-4xl sm:text-5xl md:text-7xl lg:text-[170px] font-light py-4 md:py-10 text-white relative z-10 tracking-[0.1em]">
             AURA TECH<span className="text-blue-400">.</span>
           </h2>
         </div>
 
         {/* Social Icons */}
-        <div className="flex gap-3">
+        <div className="flex gap-2 md:gap-3">
           <a
             href="#"
             className="w-10 h-10 bg-gray-700 rounded-full flex items-center justify-center text-gray-400 hover:bg-blue-500 hover:text-white hover:scale-110 transition-all duration-300"

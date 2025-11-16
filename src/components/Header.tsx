@@ -94,17 +94,17 @@ const Header = () => {
   return (
     <>
       {/* Spacer to prevent content from hiding behind fixed navbar */}
-    
+
 
       <header
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-50"
+        className="fixed top-2 md:top-4 left-1/2 -translate-x-1/2 z-50 w-full px-2 md:px-0 hidden lg:block"
       >
         <nav
-          className={`bg-white border-2 border-black backdrop-blur-md rounded-full py-1 ${
-            showExpanded ? "px-6" : "px-4"
+          className={`bg-white border-2 border-black backdrop-blur-md rounded-full py-1 mx-auto ${
+            showExpanded ? "px-3 md:px-6" : "px-2 md:px-4"
           }`}
           style={{
-            width: showExpanded ? "min(85vw, 1100px)" : "550px",
+            width: showExpanded ? "min(95vw, 1100px)" : "min(90vw, 550px)",
             maxWidth: showExpanded ? "990px" : "550px",
             minWidth: showExpanded ? "1000px" : "700px",
             transition: "all 900ms cubic-bezier(0.65, 0, 0.35, 1)"
@@ -113,7 +113,7 @@ const Header = () => {
           <div className="flex items-center justify-between w-full">
 
             {/* Left Section: Logo + Search (when expanded) */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 md:gap-4">
               {/* Logo - Always visible */}
               <Link
                 href="/"
@@ -122,15 +122,15 @@ const Header = () => {
                 <Image
                   src="/Final_logo.svg"
                   alt="Auratech Logo"
-                  width={50}
-                  height={50}
-                  className="cursor-pointer hover:scale-105 transition-transform duration-200"
+                  width={40}
+                  height={40}
+                  className="cursor-pointer hover:scale-105 transition-transform duration-200 md:w-[50px] md:h-[50px]"
                 />
               </Link>
 
-              {/* Search Box - Only visible when expanded, beside logo */}
+              {/* Search Box - Only visible when expanded, beside logo, hidden on mobile */}
               <div
-                className="relative overflow-hidden flex-shrink-0"
+                className="relative overflow-hidden flex-shrink-0 hidden md:block"
                 style={{
                   width: showExpanded ? "240px" : "0px",
                   transition: "width 900ms cubic-bezier(0.65, 0, 0.35, 1)"
@@ -159,9 +159,9 @@ const Header = () => {
             </div>
 
             {/* Right Section: Nav Links + Cart & User */}
-            <div className="flex items-center gap-6">
-              {/* Nav Links */}
-              <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 md:gap-6">
+              {/* Nav Links - Hidden on mobile */}
+              <div className="hidden lg:flex items-center gap-2">
                 {navLinks.map((link, index) => (
                   <React.Fragment key={link.name}>
                     <Link
@@ -181,25 +181,25 @@ const Header = () => {
               </div>
 
               {/* Icons */}
-              <div className="flex items-center rounded-full bg-gray-100 px-2 gap-4">
+              <div className="flex items-center rounded-full bg-gray-100 px-1 md:px-2 gap-1 md:gap-4">
                 {/* Favorites */}
                 <Link
                   href="/favorites"
-                  className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer"
                   aria-label="Favorites"
                 >
-                  <Heart size={20} className="text-red-500" strokeWidth={2} />
+                  <Heart size={18} className="text-red-500 md:w-5 md:h-5" strokeWidth={2} />
                 </Link>
 
                 {/* Cart */}
                 <Link
                   href="/cart"
-                  className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
                   aria-label="Cart"
                 >
-                  <ShoppingCart size={20} className="text-black" strokeWidth={2} />
+                  <ShoppingCart size={18} className="text-black md:w-5 md:h-5" strokeWidth={2} />
                   {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">
+                    <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-4 h-4 md:w-5 md:h-5 flex items-center justify-center border-2 border-white">
                       {cartCount > 99 ? '99+' : cartCount}
                     </span>
                   )}
@@ -208,16 +208,16 @@ const Header = () => {
                 {/* Profile/Login Icon - Dynamic based on auth */}
                 <Link
                   href={user ? "/profile" : "/auth/login"}
-                  className="p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
                   aria-label={user ? "Profile" : "Login"}
                 >
                   {user ? (
                     <>
-                      <User size={20} className="text-[#2053db]" strokeWidth={2} />
+                      <User size={18} className="text-[#2053db] md:w-5 md:h-5" strokeWidth={2} />
                       <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full"></div>
                     </>
                   ) : (
-                    <LogIn size={20} className="text-[#25a9ff]" strokeWidth={2} />
+                    <LogIn size={18} className="text-[#25a9ff] md:w-5 md:h-5" strokeWidth={2} />
                   )}
                 </Link>
               </div>
