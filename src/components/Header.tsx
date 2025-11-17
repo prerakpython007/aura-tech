@@ -4,9 +4,11 @@ import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { Search, ShoppingCart, User, Heart, LogIn } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
   const { user } = useAuth();
+  const pathname = usePathname();
   const [showExpanded, setShowExpanded] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);
   const [activeLink, setActiveLink] = useState<string | null>(null);
@@ -30,6 +32,16 @@ const Header = () => {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [lastScrollY]);
+
+  // Set active link based on current pathname
+  useEffect(() => {
+    const currentLink = navLinks.find(link => link.href === pathname);
+    if (currentLink) {
+      setActiveLink(currentLink.name);
+    } else {
+      setActiveLink(null);
+    }
+  }, [pathname]);
 
   // Load cart count
   useEffect(() => {
@@ -91,10 +103,13 @@ const Header = () => {
     }));
   };
 
+  const handleLinkClick = (linkName: string) => {
+    setActiveLink(linkName);
+  };
+
   return (
     <>
       {/* Spacer to prevent content from hiding behind fixed navbar */}
-
 
       <header
         className="fixed top-2 md:top-4 left-1/2 -translate-x-1/2 z-50 w-full px-2 md:px-0 hidden lg:block"
@@ -118,6 +133,7 @@ const Header = () => {
               <Link
                 href="/"
                 className="flex items-center justify-center flex-shrink-0"
+                onClick={() => setActiveLink(null)}
               >
                 <Image
                   src="/Final_logo.svg"
@@ -166,9 +182,11 @@ const Header = () => {
                   <React.Fragment key={link.name}>
                     <Link
                       href={link.href}
-                      onClick={() => setActiveLink(link.name)}
-                      className={`px-3 py-1.5 text-black font-medium text-sm rounded-full ${
-                        activeLink === link.name ? "border-2 border-black" : "border-2 border-transparent"
+                      onClick={() => handleLinkClick(link.name)}
+                      className={`px-3 py-1.5 text-black font-medium text-sm rounded-full transition-all duration-300 ${
+                        activeLink === link.name 
+                          ? "border-2 border-black bg-gray-100 shadow-sm" 
+                          : "border-2 border-transparent hover:border-gray-300 hover:bg-black  hover:text-white"
                       }`}
                     >
                       {link.name}
@@ -185,21 +203,29 @@ const Header = () => {
                 {/* Favorites */}
                 <Link
                   href="/favorites"
-                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer group relative"
                   aria-label="Favorites"
                 >
-                  <Heart size={18} className="text-red-500 md:w-5 md:h-5" strokeWidth={2} />
+                  <Heart 
+                    size={18} 
+                    className="text-red-500 md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
+                    strokeWidth={2} 
+                  />
                 </Link>
 
                 {/* Cart */}
                 <Link
                   href="/cart"
-                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer relative group"
                   aria-label="Cart"
                 >
-                  <ShoppingCart size={18} className="text-black md:w-5 md:h-5" strokeWidth={2} />
+                  <ShoppingCart 
+                    size={18} 
+                    className="text-black md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
+                    strokeWidth={2} 
+                  />
                   {cartCount > 0 && (
-                    <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-4 h-4 md:w-5 md:h-5 flex items-center justify-center border-2 border-white">
+                    <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-4 h-4 md:w-5 md:h-5 flex items-center justify-center border-2 border-white group-hover:scale-110 transition-transform duration-300">
                       {cartCount > 99 ? '99+' : cartCount}
                     </span>
                   )}
@@ -208,16 +234,24 @@ const Header = () => {
                 {/* Profile/Login Icon - Dynamic based on auth */}
                 <Link
                   href={user ? "/profile" : "/auth/login"}
-                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-100 transition cursor-pointer relative"
+                  className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer relative group"
                   aria-label={user ? "Profile" : "Login"}
                 >
                   {user ? (
                     <>
-                      <User size={18} className="text-[#2053db] md:w-5 md:h-5" strokeWidth={2} />
-                      <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full"></div>
+                      <User 
+                        size={18} 
+                        className="text-[#2053db] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
+                        strokeWidth={2} 
+                      />
+                      <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
                     </>
                   ) : (
-                    <LogIn size={18} className="text-[#25a9ff] md:w-5 md:h-5" strokeWidth={2} />
+                    <LogIn 
+                      size={18} 
+                      className="text-[#25a9ff] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
+                      strokeWidth={2} 
+                    />
                   )}
                 </Link>
               </div>

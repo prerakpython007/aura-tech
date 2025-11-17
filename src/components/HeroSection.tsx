@@ -100,7 +100,7 @@ const HeroSection = () => {
 
   return (
     <section
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-white"
+      className="relative min-h-[95vh] md:min-h-[85vh] lg:min-h-screen flex items-center justify-center overflow-hidden bg-white"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
@@ -194,7 +194,7 @@ const HeroSection = () => {
         </p>
 
         {/* Center blob with buttons - Made smaller */}
-        <div className="w-[65%] sm:w-[200px] lg:w-[250px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
+        <div className="w-[41%] sm:w-[200px] lg:w-[250px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
           <button
             onClick={handleBuyNow}
             className="group relative px-3 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs md:text-xs lg:text-sm"

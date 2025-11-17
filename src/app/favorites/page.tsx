@@ -215,13 +215,13 @@ export default function FavoritesPage() {
     <div className="min-h-screen bg-gray-100">
       {/* Header */}
       <header className="bg-white border-b border-gray-200 sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-4">
+        <div className="max-w-7xl mx-auto px-3 md:px-4 py-3 md:py-4">
+          <div className="flex items-center gap-2 md:gap-4">
             <button
               onClick={() => router.push("/")}
-              className="flex items-center gap-2 text-gray-600 hover:text-[#2053db] transition"
+              className="flex items-center gap-2 text-gray-600 hover:text-[#2053db] transition text-sm md:text-base"
             >
-              <ArrowLeft className="w-5 h-5" />
+              <ArrowLeft className="w-4 h-4 md:w-5 md:h-5" />
               <span>Back to Home</span>
             </button>
           </div>
@@ -229,37 +229,37 @@ export default function FavoritesPage() {
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-12">
+      <main className="max-w-7xl mx-auto px-3 md:px-4 py-8 md:py-12">
         {/* Page Title */}
-        <div className="text-center mb-12">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
-            <h1 className="text-5xl lg:text-6xl font-bold text-[#000000]">
+        <div className="text-center mb-8 md:mb-12">
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+            <div className="w-8 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <h1 className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
               My <span className="text-[#2053db]">Favorites</span>
             </h1>
-            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-8 md:w-12 h-0.5 bg-[#2053db]"></div>
           </div>
-          <p className="text-gray-600 text-lg">
+          <p className="text-gray-600 text-sm md:text-base lg:text-lg">
             {favorites.length} {favorites.length === 1 ? "item" : "items"} in your wishlist
           </p>
         </div>
 
         {/* Favorites Grid */}
         {favorites.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 md:gap-6">
             {favorites.map((product) => (
               <div
                 key={product.id}
-                className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300"
+                className="bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300"
               >
                 {/* Image */}
-                <div className="relative h-72 bg-gray-100 cursor-pointer" onClick={() => handleProductClick(product)}>
+                <div className="relative h-40 md:h-56 lg:h-72 bg-gray-100 cursor-pointer" onClick={() => handleProductClick(product)}>
                   <Image
                     src={product.image}
                     alt={product.name}
                     fill
                     className="object-cover"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
+                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
                   />
 
                   {/* Remove Heart Icon */}
@@ -268,66 +268,66 @@ export default function FavoritesPage() {
                       e.stopPropagation();
                       removeFavorite(product.id);
                     }}
-                    className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
+                    className="absolute top-2 right-2 md:top-4 md:right-4 p-1.5 md:p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                   >
-                    <Heart className="w-6 h-6 text-red-500 fill-red-500" />
+                    <Heart className="w-4 h-4 md:w-5 md:h-5 lg:w-6 lg:h-6 text-red-500 fill-red-500" />
                   </button>
 
                   {/* Discount Badge */}
                   {product.discount && (
-                    <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                    <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-sm font-semibold">
                       {product.discount}
                     </div>
                   )}
                 </div>
 
                 {/* Product Info */}
-                <div className="p-6">
+                <div className="p-3 md:p-4 lg:p-6">
                   {/* Model Name */}
-                  <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                  <h3 className="font-semibold text-gray-800 text-xs md:text-sm lg:text-base mb-0.5 md:mb-1 line-clamp-1">
                     {product.name}
                   </h3>
 
                   {/* Brand Name */}
-                  <div className="text-xs text-gray-500 mb-2">{product.brand}</div>
+                  <div className="text-[10px] md:text-xs text-gray-500 mb-1 md:mb-2">{product.brand}</div>
 
                   {/* Rating */}
                   {product.rating && (
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="flex items-center gap-1 md:gap-2 mb-2 md:mb-3">
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map((star) => (
                           <div
                             key={star}
-                            className={`w-1.5 h-1.5 rounded-full ${
+                            className={`w-1 h-1 md:w-1.5 md:h-1.5 rounded-full ${
                               star <= (product.rating || 0) ? "bg-[#2053db]" : "bg-gray-300"
                             }`}
                           />
                         ))}
                       </div>
-                      <span className="text-xs text-gray-500">({product.reviews || 0})</span>
+                      <span className="text-[9px] md:text-xs text-gray-500">({product.reviews || 0})</span>
                     </div>
                   )}
 
                   {/* Divider Line */}
-                  <div className="h-[1px] bg-gray-200 mb-3"></div>
+                  <div className="h-[1px] bg-gray-200 mb-2 md:mb-3"></div>
 
                   {/* Pricing Section */}
-                  <div className="flex justify-between items-start mb-3">
+                  <div className="flex justify-between items-start mb-2 md:mb-3">
                     {/* Buy Price */}
                     <div>
-                      <div className="text-lg font-bold text-gray-800">
+                      <div className="text-sm md:text-base lg:text-lg font-bold text-gray-800">
                         ₹{product.price.toLocaleString()}
                       </div>
-                      <div className="text-xs text-gray-500">Buy Price</div>
+                      <div className="text-[9px] md:text-xs text-gray-500">Buy Price</div>
                     </div>
 
                     {/* Rent Price */}
                     {product.rentPrice && (
                       <div className="text-right">
-                        <div className="text-base font-semibold text-gray-800">
+                        <div className="text-xs md:text-sm lg:text-base font-semibold text-gray-800">
                           ₹{product.rentPrice.toLocaleString()}
                         </div>
-                        <div className="text-xs text-gray-500">per week</div>
+                        <div className="text-[9px] md:text-xs text-gray-500">per week</div>
                       </div>
                     )}
                   </div>
@@ -335,10 +335,11 @@ export default function FavoritesPage() {
                   {/* Action Button */}
                   <button
                     onClick={() => handleProductClick(product)}
-                    className="w-full px-6 py-2.5 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-2"
+                    className="w-full px-3 py-2 md:px-4 md:py-2.5 lg:px-6 lg:py-2.5 bg-[#2053db] text-white rounded-full font-semibold border-2 md:border-[3px] border-black shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] md:hover:translate-x-[2px] md:hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000] active:translate-x-[2px] active:translate-y-[2px] md:active:translate-x-[3px] md:active:translate-y-[3px] active:shadow-none md:active:shadow-[1px_1px_0_#000] transition-all duration-150 flex items-center justify-center gap-1 md:gap-2 text-[10px] md:text-sm lg:text-base"
                   >
-                    <ShoppingBag className="w-4 h-4" />
-                    View Details
+                    <ShoppingBag className="w-3 h-3 md:w-4 md:h-4" />
+                    <span className="hidden sm:inline">View Details</span>
+                    <span className="sm:hidden">View</span>
                   </button>
                 </div>
               </div>
@@ -346,17 +347,17 @@ export default function FavoritesPage() {
           </div>
         ) : (
           /* Empty State */
-          <div className="text-center py-16">
-            <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <Heart className="w-12 h-12 text-gray-400" />
+          <div className="text-center py-12 md:py-16">
+            <div className="w-16 h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6">
+              <Heart className="w-8 h-8 md:w-10 md:h-10 lg:w-12 lg:h-12 text-gray-400" />
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">No favorites yet</h2>
-            <p className="text-gray-600 mb-8">
+            <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">No favorites yet</h2>
+            <p className="text-sm md:text-base text-gray-600 mb-6 md:mb-8 px-4">
               Start adding laptops to your wishlist by clicking the heart icon
             </p>
             <button
               onClick={() => router.push("/")}
-              className="px-8 py-3 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] active:translate-x-[3px] active:translate-y-[3px] active:shadow-[1px_1px_0_#000] transition-all duration-150"
+              className="px-6 py-2.5 md:px-8 md:py-3 bg-[#2053db] text-white rounded-full font-semibold border-2 md:border-[3px] border-black shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] md:hover:translate-x-[2px] md:hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000] active:translate-x-[2px] active:translate-y-[2px] md:active:translate-x-[3px] md:active:translate-y-[3px] active:shadow-none md:active:shadow-[1px_1px_0_#000] transition-all duration-150 text-sm md:text-base"
             >
               Browse Laptops
             </button>
@@ -366,10 +367,10 @@ export default function FavoritesPage() {
 
       {/* Toast Notification */}
       {showToast && (
-        <div className="fixed bottom-8 left-8 z-50 animate-slideInLeft">
-          <div className="bg-white border-[3px] border-black rounded-2xl px-6 py-4 shadow-[4px_4px_0_#000] flex items-center gap-3">
+        <div className="fixed bottom-4 left-4 md:bottom-8 md:left-8 z-50 animate-slideInLeft">
+          <div className="bg-white border-2 md:border-[3px] border-black rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] flex items-center gap-2 md:gap-3">
             <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-            <span className="font-semibold text-gray-900">{toastMessage}</span>
+            <span className="font-semibold text-gray-900 text-sm md:text-base">{toastMessage}</span>
           </div>
         </div>
       )}

@@ -5,10 +5,12 @@ import ProductSection from "@/components/ProductSection";
 import HeroSection from "@/components/HeroSection";
 import Services from "@/components/Services";
 import LatestDeals from "@/components/Latest-deals";
+import SocialConnectPopup from "@/components/SocialConnectPopup";
 
 export default function Home() {
   return (
     <div className="font-sans min-h-screen flex flex-col">
+      <SocialConnectPopup />
       <main className="flex flex-col items-center flex-1 w-full">
         <section id="hero" className="w-full">
           <HeroSection/>

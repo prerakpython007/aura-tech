@@ -18,7 +18,7 @@ const AboutUs = () => (
       </div>
 
       {/* Laptop Image Container */}
-      <div className="relative w-[90%] h-[250px] md:h-[600px] lg:h-[800px] mx-auto z-0 mt-1 md:mt-0">
+      <div className="relative w-[90%] h-[260px] md:h-[600px] lg:h-[800px] mx-auto z-0 mt-24 md:mt-0">
         <Image
           src="/main-laptop2.png"
           alt="Laptop blank screen"
@@ -32,13 +32,13 @@ const AboutUs = () => (
 
       {/* Zigzag Overlay - Dark Blue */}
       <div
-        className="relative md:absolute md:bottom-[25%] left-0 right-0 h-auto md:h-[35%] bg-[#2053db] flex items-center justify-center z-10 -mt-20 md:mt-0"
+        className="relative md:absolute md:bottom-[25%] left-0 right-0 min-h-[450px] md:h-[35%] bg-[#2053db] flex items-center justify-center z-10 -mt-10 md:mt-0"
         style={{
           clipPath:
             "polygon(0 10%, 2% 8%, 4% 10%, 6% 8%, 8% 10%, 10% 6%, 12% 10%, 14% 8%, 16% 10%, 18% 7%, 20% 10%, 22% 8%, 24% 10%, 26% 6%, 28% 10%, 30% 8%, 32% 10%, 34% 7%, 36% 10%, 38% 8%, 40% 10%, 42% 6%, 44% 10%, 46% 8%, 48% 10%, 50% 7%, 52% 10%, 54% 8%, 56% 10%, 58% 6%, 60% 10%, 62% 8%, 64% 10%, 66% 7%, 68% 10%, 70% 8%, 72% 10%, 74% 6%, 76% 10%, 78% 8%, 80% 10%, 82% 7%, 84% 10%, 86% 8%, 88% 10%, 90% 6%, 92% 10%, 94% 8%, 96% 10%, 98% 7%, 100% 10%, 100% 100%, 0 100%)",
         }}
       >
-        <div className="w-full px-2 md:px-4 max-w-7xl mx-auto py-6 md:py-0 md:-mt-16">
+        <div className="w-full px-2 md:px-4 max-w-7xl mx-auto py-8 md:py-0 md:-mt-16">
           {/* Main Grid Container */}
           <div className="grid grid-cols-3 md:grid-cols-7 gap-0 border-2 border-white/30">
             {/* Left Side - 3 Logos */}
@@ -78,9 +78,9 @@ const AboutUs = () => (
                 ].map((company, index) => (
                   <div
                     key={index}
-                    className={`flex items-center justify-center h-20 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
+                    className={`flex items-center justify-center h-24 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
                   >
-                    <div className="relative w-12 h-6 md:w-20 md:h-10 brightness-0 invert opacity-90">
+                    <div className="relative w-14 h-7 md:w-20 md:h-10 brightness-0 invert opacity-90">
                       <Image
                         src={company.logo}
                         alt={company.name}
@@ -94,7 +94,7 @@ const AboutUs = () => (
               </div>
 
               {/* Center Text - Scrolling Ticker */}
-              <div className="relative flex items-center justify-center h-20 md:h-32 border border-white/30 col-span-3 md:col-span-5 overflow-hidden">
+              <div className="relative flex items-center justify-center h-24 md:h-32 border border-white/30 col-span-3 md:col-span-5 overflow-hidden">
                 {/* Left Fade */}
                 <div className="absolute left-0 top-0 w-20 h-full bg-gradient-to-r from-[#2053db] to-transparent z-10" />
 
@@ -103,7 +103,7 @@ const AboutUs = () => (
                   {[...Array(8)].map((_, i) => (
                     <h3
                       key={i}
-                      className={`text-lg md:text-4xl font-bold px-4 md:px-8 whitespace-nowrap ${
+                      className={`text-xl md:text-4xl font-bold px-4 md:px-8 whitespace-nowrap ${
                         i % 2 === 0
                           ? 'text-white'
                           : 'text-transparent [-webkit-text-stroke:1px_white] md:[-webkit-text-stroke:2px_white] [text-stroke:1px_white] md:[text-stroke:2px_white]'
@@ -129,9 +129,9 @@ const AboutUs = () => (
                 ].map((company, index) => (
                   <div
                     key={index}
-                    className={`flex items-center justify-center h-20 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
+                    className={`flex items-center justify-center h-24 md:h-32 border border-white/30 hover:bg-white/10 transition-all duration-300 ${index >= 3 ? 'hidden md:flex' : ''}`}
                   >
-                    <div className={`relative brightness-0 invert opacity-90 ${company.name === "Samsung" || company.name === "Razer" ? "w-16 h-8 md:w-28 md:h-14" : "w-12 h-6 md:w-20 md:h-10"}`}>
+                    <div className={`relative brightness-0 invert opacity-90 ${company.name === "Samsung" || company.name === "Razer" ? "w-16 h-8 md:w-28 md:h-14" : "w-14 h-7 md:w-20 md:h-10"}`}>
                       <Image
                         src={company.logo}
                         alt={company.name}
@@ -173,7 +173,7 @@ const AboutUs = () => (
       </div>
 
       <div
-        className="relative md:absolute md:bottom-0 left-0 right-0 h-auto md:h-[37%] bg-blue-200 flex items-center justify-center z-10"
+        className="relative md:absolute md:bottom-0 left-0 right-0 h-auto md:h-[37%] bg-blue-200 flex items-center justify-center z-10 -mt-20 md:mt-0"
         style={{
           clipPath:
             "polygon(0 10%, 2% 8%, 4% 10%, 6% 8%, 8% 10%, 10% 6%, 12% 10%, 14% 8%, 16% 10%, 18% 7%, 20% 10%, 22% 8%, 24% 10%, 26% 6%, 28% 10%, 30% 8%, 32% 10%, 34% 7%, 36% 10%, 38% 8%, 40% 10%, 42% 6%, 44% 10%, 46% 8%, 48% 10%, 50% 7%, 52% 10%, 54% 8%, 56% 10%, 58% 6%, 60% 10%, 62% 8%, 64% 10%, 66% 7%, 68% 10%, 70% 8%, 72% 10%, 74% 6%, 76% 10%, 78% 8%, 80% 10%, 82% 7%, 84% 10%, 86% 8%, 88% 10%, 90% 6%, 92% 10%, 94% 8%, 96% 10%, 98% 7%, 100% 10%, 100% 100%, 0 100%)",

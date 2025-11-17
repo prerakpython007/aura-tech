@@ -65,7 +65,7 @@ const ContactPage = () => {
             <h3 className="text-lg font-bold text-gray-900 mb-1">Call Us</h3>
             <p className="text-sm text-gray-500 mb-3">Mon-Sat from 9am to 8pm</p>
             <a href="tel:+919967917846" className="text-[#2053db] font-semibold hover:underline text-sm">
-              +91 99679 17846
+              +91 83698 81746
             </a>
           </div>
 
@@ -150,7 +150,7 @@ const ContactPage = () => {
                     value={formData.phone}
                     onChange={handleChange}
                     className="w-full px-4 py-3 border-b-2 border-gray-300 rounded-none focus:outline-none focus:border-[#2053db] transition-all bg-transparent"
-                    placeholder="+91 99679 17846"
+                    placeholder="+91 83698 81746"
                   />
                 </div>
               </div>

@@ -92,7 +92,7 @@ const TermsAndConditions = () => {
                   </div>
                   <div className="bg-green-100 rounded-lg p-2">
                     <div className="text-xs font-semibold text-gray-600">Call</div>
-                    <div className="text-xs text-black font-medium">+91 99679 17846</div>
+                    <div className="text-xs text-black font-medium">+91 83698 81746</div>
                   </div>
                 </div>
               </div>

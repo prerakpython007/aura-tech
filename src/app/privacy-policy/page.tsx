@@ -345,7 +345,7 @@ const PrivacyPolicy = () => {
                   <div className="grid md:grid-cols-2 gap-6 text-center">
                     <div>
                       <Phone className="w-6 h-6 text-green-400 mx-auto mb-2" />
-                      <div className="text-green-400 font-semibold">+91 99679 17846</div>
+                      <div className="text-green-400 font-semibold">+91 83698 81746</div>
                       <div className="text-purple-300 text-sm">Call us anytime</div>
                     </div>
                     <div>

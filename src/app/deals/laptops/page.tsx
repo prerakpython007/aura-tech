@@ -29,6 +29,8 @@ export default function DealsLaptopsPage() {
   const [selectedBrands, setSelectedBrands] = useState<Set<string>>(new Set());
   const [toastMessage, setToastMessage] = useState<string>("");
   const [showToast, setShowToast] = useState(false);
+  const [showMobileFilters, setShowMobileFilters] = useState<boolean>(false);
+  const [isFilterDrawerClosing, setIsFilterDrawerClosing] = useState<boolean>(false);
 
   const brands = ["Dell", "Apple", "Lenovo", "HP", "Asus", "Acer", "MSI", "Samsung"];
 
@@ -156,6 +158,27 @@ export default function DealsLaptopsPage() {
     setLoading(false);
   }, []);
 
+  // Scroll lock when mobile filters are open
+  useEffect(() => {
+    if (showMobileFilters) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [showMobileFilters]);
+
+  // Function to close mobile filters with animation
+  const closeMobileFilters = () => {
+    setIsFilterDrawerClosing(true);
+    setTimeout(() => {
+      setShowMobileFilters(false);
+      setIsFilterDrawerClosing(false);
+    }, 300);
+  };
+
   const toggleFavorite = (laptopId: string) => {
     setFavorites(prev => {
       const newFavorites = new Set(prev);
@@ -229,9 +252,27 @@ export default function DealsLaptopsPage() {
               <p className="text-gray-600 text-lg max-w-2xl mx-auto">Reasonable refurbished laptops at unbeatable prices</p>
             </div>
 
+            {/* Mobile Filter Button */}
+            <div className="lg:hidden mb-4">
+              <button
+                onClick={() => setShowMobileFilters(true)}
+                className="w-full px-4 py-3 bg-white rounded-xl border-2 border-gray-300 font-semibold text-sm flex items-center justify-between hover:border-[#2053db] transition-colors duration-200"
+              >
+                <span className="flex items-center gap-2">
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                  </svg>
+                  Filters
+                </span>
+                {(selectedBrands.size > 0 || selectedRating > 0 || priceRange[1] < 200000) && (
+                  <span className="px-2 py-0.5 bg-[#2053db] text-white rounded-full text-xs">Active</span>
+                )}
+              </button>
+            </div>
+
             <div className="flex flex-col lg:flex-row gap-6">
               {/* Filters Sidebar */}
-              <div className="lg:w-72 flex-shrink-0">
+              <div className="hidden lg:block lg:w-72 flex-shrink-0">
                 <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
                   <h3 className="text-lg font-bold text-gray-900 mb-4">Filters</h3>
 
@@ -312,14 +353,14 @@ export default function DealsLaptopsPage() {
               {/* Products Grid */}
               <div className="flex-1">
                 {filteredLaptops.length > 0 ? (
-                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                  <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
                     {filteredLaptops.map((laptop) => (
                       <div
                         key={laptop.id}
                         onClick={() => router.push(`/laptop/${laptop.id}`)}
-                        className="bg-white rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
+                        className="bg-white rounded-2xl md:rounded-3xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-all duration-300 cursor-pointer"
                       >
-                        <div className="relative h-72 bg-gray-100">
+                        <div className="relative h-40 md:h-72 bg-gray-100">
                           <Image
                             src={laptop.image}
                             alt={laptop.name}
@@ -333,10 +374,10 @@ export default function DealsLaptopsPage() {
                               e.stopPropagation();
                               toggleFavorite(laptop.id);
                             }}
-                            className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
+                            className="absolute top-2 right-2 md:top-4 md:right-4 p-1.5 md:p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                           >
                             <svg
-                              className={`w-6 h-6 transition-colors duration-200 ${
+                              className={`w-4 h-4 md:w-6 md:h-6 transition-colors duration-200 ${
                                 favorites.has(laptop.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
                               }`}
                               fill={favorites.has(laptop.id) ? "currentColor" : "none"}
@@ -348,48 +389,48 @@ export default function DealsLaptopsPage() {
                           </button>
 
                           {laptop.discount && (
-                            <div className="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                            <div className="absolute top-2 left-2 md:top-4 md:left-4 bg-red-500 text-white px-2 py-0.5 md:px-3 md:py-1 rounded-full text-[10px] md:text-sm font-semibold">
                               {laptop.discount}
                             </div>
                           )}
                         </div>
 
-                        <div className="p-6">
-                          <h3 className="font-semibold text-gray-800 text-base mb-1 line-clamp-1">
+                        <div className="p-3 md:p-6">
+                          <h3 className="font-semibold text-gray-800 text-xs md:text-base mb-0.5 md:mb-1 line-clamp-1">
                             {laptop.name}
                           </h3>
-                          <div className="text-xs text-gray-500 mb-2">{laptop.brand}</div>
+                          <div className="text-[10px] md:text-xs text-gray-500 mb-1 md:mb-2">{laptop.brand}</div>
 
                           {laptop.rating && (
-                            <div className="flex items-center gap-2 mb-3">
+                            <div className="flex items-center gap-1 md:gap-2 mb-2 md:mb-3">
                               <div className="flex items-center gap-0.5">
                                 {[1, 2, 3, 4, 5].map((star) => (
                                   <div
                                     key={star}
-                                    className={`w-1.5 h-1.5 rounded-full ${
+                                    className={`w-1 h-1 md:w-1.5 md:h-1.5 rounded-full ${
                                       star <= (laptop.rating || 0) ? "bg-[#2053db]" : "bg-gray-300"
                                     }`}
                                   />
                                 ))}
                               </div>
-                              <span className="text-xs text-gray-500">({laptop.reviews || 0})</span>
+                              <span className="text-[9px] md:text-xs text-gray-500">({laptop.reviews || 0})</span>
                             </div>
                           )}
 
-                          <div className="h-[1px] bg-gray-200 mb-3"></div>
+                          <div className="h-[1px] bg-gray-200 mb-2 md:mb-3"></div>
 
-                          <div className="flex justify-between items-start mb-3">
+                          <div className="flex justify-between items-start mb-2 md:mb-3">
                             <div>
-                              <div className="text-lg font-bold text-gray-800">
+                              <div className="text-sm md:text-lg font-bold text-gray-800">
                                 ₹{laptop.price.toLocaleString()}
                               </div>
-                              <div className="text-xs text-gray-500">Buy Price</div>
+                              <div className="text-[9px] md:text-xs text-gray-500">Buy Price</div>
                             </div>
                             <div className="text-right">
-                              <div className="text-base font-semibold text-gray-800">
+                              <div className="text-xs md:text-base font-semibold text-gray-800">
                                 ₹{laptop.rentPrice.toLocaleString()}
                               </div>
-                              <div className="text-xs text-gray-500">per week</div>
+                              <div className="text-[9px] md:text-xs text-gray-500">per week</div>
                             </div>
                           </div>
 
@@ -398,7 +439,7 @@ export default function DealsLaptopsPage() {
                               e.stopPropagation();
                               router.push(`/laptop/${laptop.id}`);
                             }}
-                            className="w-full px-6 py-2.5 bg-[#2053db] text-white rounded-full font-semibold border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all duration-150"
+                            className="w-full px-3 py-2 md:px-6 md:py-2.5 bg-[#2053db] text-white rounded-full font-semibold border-2 md:border-[3px] border-black shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] hover:translate-x-[1px] hover:translate-y-[1px] md:hover:translate-x-[2px] md:hover:translate-y-[2px] hover:shadow-[1px_1px_0_#000] md:hover:shadow-[2px_2px_0_#000] transition-all duration-150 text-[10px] md:text-base"
                           >
                             View Details
                           </button>
@@ -418,6 +459,118 @@ export default function DealsLaptopsPage() {
       </main>
 
       <FooterSection />
+
+      {/* Mobile Filter Drawer */}
+      {showMobileFilters && (
+        <>
+          {/* Backdrop */}
+          <div
+            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${
+              isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
+            }`}
+            onClick={closeMobileFilters}
+          />
+
+          {/* Drawer */}
+          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${
+            isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
+          }`}>
+            {/* Header */}
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between rounded-t-3xl">
+              <h3 className="text-lg font-bold text-gray-900">Filters</h3>
+              <button
+                onClick={closeMobileFilters}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Filter Content */}
+            <div className="px-6 py-4">
+              {/* Price Filter */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-gray-700 mb-3">Price Range</h4>
+                <div className="space-y-2">
+                  <input
+                    type="range"
+                    min="0"
+                    max="200000"
+                    step="1000"
+                    value={priceRange[1]}
+                    onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                    className="w-full slider"
+                  />
+                  <div className="flex justify-between text-sm text-gray-600">
+                    <span>₹{priceRange[0].toLocaleString()}</span>
+                    <span>₹{priceRange[1].toLocaleString()}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Rating Filter */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-gray-700 mb-3">Minimum Rating</h4>
+                <div className="flex flex-wrap gap-2">
+                  {[1, 2, 3, 4, 5].map((rating) => (
+                    <button
+                      key={rating}
+                      onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
+                      className={`flex-1 px-3 py-2 rounded-full text-sm font-medium transition ${
+                        selectedRating === rating
+                          ? "bg-[#2053db] text-white"
+                          : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      }`}
+                    >
+                      {rating}★
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Brand Filter */}
+              <div className="mb-6">
+                <h4 className="font-semibold text-gray-700 mb-3">Brand</h4>
+                <div className="grid grid-cols-2 gap-2 max-h-48 overflow-y-auto">
+                  {brands.map((brand) => (
+                    <label key={brand} className="flex items-center gap-2 p-2 rounded-lg bg-gray-50 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedBrands.has(brand)}
+                        onChange={() => toggleBrand(brand)}
+                        className="w-4 h-4 text-[#2053db] rounded"
+                      />
+                      <span className="text-sm text-gray-700">{brand}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Buttons */}
+            <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex gap-3">
+              <button
+                onClick={() => {
+                  setSelectedBrands(new Set());
+                  setSelectedRating(0);
+                  setPriceRange([0, 200000]);
+                }}
+                className="flex-1 px-4 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold hover:bg-gray-200 transition-colors"
+              >
+                Clear All
+              </button>
+              <button
+                onClick={closeMobileFilters}
+                className="flex-1 px-4 py-3 bg-[#2053db] text-white rounded-xl font-semibold hover:bg-[#1a4bc7] transition-colors"
+              >
+                Apply Filters
+              </button>
+            </div>
+          </div>
+        </>
+      )}
 
       {/* Toast Notification */}
       {showToast && (
@@ -460,6 +613,62 @@ export default function DealsLaptopsPage() {
 
         .animate-slideInLeft {
           animation: slideInLeft 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        @keyframes slideDown {
+          from {
+            transform: translateY(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes fadeOut {
+          from {
+            opacity: 1;
+          }
+          to {
+            opacity: 0;
+          }
+        }
+
+        .animate-slideUp {
+          animation: slideUp 0.3s ease-out;
+        }
+
+        .animate-slideDown {
+          animation: slideDown 0.3s ease-in;
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out;
+        }
+
+        .animate-fadeOut {
+          animation: fadeOut 0.3s ease-in;
         }
       `}</style>
     </div>

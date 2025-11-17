@@ -117,6 +117,7 @@ const LaptopGrid = () => {
   const [showAllLaptops, setShowAllLaptops] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
+  const [isFilterDrawerClosing, setIsFilterDrawerClosing] = useState(false);
 
   // Load laptops from localStorage and combine with static new laptops
   useEffect(() => {
@@ -158,6 +159,28 @@ const LaptopGrid = () => {
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Lock body scroll when mobile filters are open
+  useEffect(() => {
+    if (showFilters) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [showFilters]);
+
+  // Handle closing mobile filter drawer with animation
+  const closeMobileFilters = () => {
+    setIsFilterDrawerClosing(true);
+    setTimeout(() => {
+      setShowFilters(false);
+      setIsFilterDrawerClosing(false);
+    }, 300);
+  };
 
   // Load favorites from localStorage on component mount
   useEffect(() => {
@@ -260,23 +283,28 @@ const LaptopGrid = () => {
         </div>
 
         {/* Mobile Filter Button */}
-        <div className="md:hidden mb-4 px-4">
+        <div className="lg:hidden mb-4">
           <button
-            onClick={() => setShowFilters(!showFilters)}
-            className="w-full px-4 py-2 bg-white border-2 border-gray-300 rounded-lg flex items-center justify-center gap-2 text-sm font-medium"
+            onClick={() => setShowFilters(true)}
+            className="w-full px-4 py-3 bg-white rounded-xl border-2 border-gray-300 font-semibold text-sm flex items-center justify-between hover:border-[#2053db] transition-colors duration-200"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
-            </svg>
-            Filters
+            <span className="flex items-center gap-2">
+              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+              Filters
+            </span>
+            {(selectedCondition !== 'All' || showOnlyRentable || selectedRating > 0) && (
+              <span className="px-2 py-0.5 bg-[#2053db] text-white rounded-full text-xs">Active</span>
+            )}
           </button>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-6">
 
-          {/* Floating Dock - Filters Sidebar */}
-          <div className={`${showFilters ? 'block' : 'hidden'} md:block lg:w-72 flex-shrink-0`}>
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 md:sticky md:top-6">
+          {/* Desktop Filters Sidebar */}
+          <div className="hidden lg:block lg:w-72 flex-shrink-0">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
 
               {/* Condition Filter */}
               <div className="mb-6">
@@ -521,6 +549,141 @@ const LaptopGrid = () => {
         </div>
       </div>
 
+      {/* Mobile Filter Drawer */}
+      {showFilters && (
+        <>
+          {/* Backdrop */}
+          <div
+            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${
+              isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
+            }`}
+            onClick={closeMobileFilters}
+          />
+
+          {/* Drawer */}
+          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${
+            isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
+          }`}>
+            {/* Header */}
+            <div className="sticky top-0 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between rounded-t-3xl">
+              <h2 className="text-lg font-bold text-gray-900">Filters</h2>
+              <button
+                onClick={closeMobileFilters}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            {/* Filter Content */}
+            <div className="p-4 space-y-6">
+              {/* Condition Filter */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Condition</h3>
+                <div className="flex gap-2">
+                  {(['All', 'New', 'Refurbished'] as const).map(condition => (
+                    <button
+                      key={condition}
+                      onClick={() => setSelectedCondition(condition)}
+                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                        selectedCondition === condition
+                          ? 'bg-[#2053db] text-white'
+                          : 'bg-gray-100 text-gray-700'
+                      }`}
+                    >
+                      {condition}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Available for Rent */}
+              <div>
+                <label className="flex items-center gap-3 p-3 rounded-lg bg-gray-50 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={showOnlyRentable}
+                    onChange={(e) => setShowOnlyRentable(e.target.checked)}
+                    className="w-5 h-5 text-[#2053db] border-gray-300 rounded focus:ring-[#2053db]"
+                  />
+                  <span className="text-sm font-medium text-gray-700">Available for Rent</span>
+                </label>
+              </div>
+
+              {/* Price Range */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Price Range</h3>
+                <input
+                  type="range"
+                  min="0"
+                  max="200000"
+                  value={priceRange[1]}
+                  onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
+                  className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
+                />
+                <div className="flex justify-between text-sm text-gray-600 mt-2">
+                  <span>₹{priceRange[0].toLocaleString()}</span>
+                  <span>₹{priceRange[1].toLocaleString()}</span>
+                </div>
+              </div>
+
+              {/* Rating */}
+              <div>
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Rating</h3>
+                <div className="space-y-2">
+                  {[4, 3, 2, 1].map(rating => (
+                    <button
+                      key={rating}
+                      onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
+                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'
+                      }`}
+                    >
+                      <div className="flex items-center gap-0.5">
+                        {[1, 2, 3, 4, 5].map(star => (
+                          <Star
+                            key={star}
+                            className={`w-4 h-4 ${
+                              star <= rating
+                                ? 'fill-[#2053db] text-[#2053db]'
+                                : 'fill-gray-300 text-gray-300'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-500 font-medium">& above</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Apply and Clear Buttons */}
+              <div className="flex gap-3 pt-4 border-t border-gray-200">
+                <button
+                  onClick={() => {
+                    setPriceRange([0, 200000]);
+                    setSelectedRating(0);
+                    setSelectedCondition('All');
+                    setShowOnlyRentable(false);
+                  }}
+                  className="flex-1 px-4 py-3 bg-gray-100 text-gray-700 rounded-xl font-semibold text-sm hover:bg-gray-200 transition-colors"
+                >
+                  Clear All
+                </button>
+                <button
+                  onClick={closeMobileFilters}
+                  className="flex-1 px-4 py-3 bg-[#2053db] text-white rounded-xl font-semibold text-sm hover:bg-[#1a45c4] transition-colors"
+                >
+                  Apply Filters
+                </button>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+
       {/* Toast Notification */}
       {showToast && (
         <div className="fixed bottom-8 left-8 z-50 animate-slideInLeft">
@@ -576,6 +739,62 @@ const LaptopGrid = () => {
 
         .animate-slideInLeft {
           animation: slideInLeft 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        .animate-fadeIn {
+          animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+          from {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-slideUp {
+          animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+          from {
+            transform: translateY(0);
+            opacity: 1;
+          }
+          to {
+            transform: translateY(100%);
+            opacity: 0;
+          }
+        }
+
+        .animate-slideDown {
+          animation: slideDown 0.3s ease-in;
+        }
+
+        @keyframes fadeOut {
+          from {
+            opacity: 1;
+          }
+          to {
+            opacity: 0;
+          }
+        }
+
+        .animate-fadeOut {
+          animation: fadeOut 0.3s ease-out;
         }
       `}</style>
     </section>
