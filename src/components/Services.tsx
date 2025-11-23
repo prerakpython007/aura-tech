@@ -16,7 +16,7 @@ const Services = () => {
       id: 2,
       title: "Buy Laptops",
       description: "Purchase high-quality refurbished laptops at unbeatable prices with warranty included.",
-      details:
+      details: 
         "Save up to 60% on certified refurbished devices. Full diagnostics, performance testing, and 2-year warranty on all purchases.",
       icon: ShoppingCart,
       image: "/service-cards/buy.png",

@@ -24,6 +24,9 @@ interface iPhoneDetails {
   reviews?: number;
 }
 
+// Backend API base URL
+const BACKEND_API_BASE_URL = 'http://localhost:3000';
+
 const reviews = [
   {
     id: 1,
@@ -54,209 +57,6 @@ const reviews = [
   },
 ];
 
-// Static iPhones data
-const staticPhones = [
-  {
-    id: "iphone-15-pro-max",
-    name: "iPhone 15 Pro Max",
-    brand: "Apple",
-    price: 159900,
-    rentPrice: 8000,
-    specs: "A17 Pro chip, 256GB",
-    description: "The ultimate iPhone with titanium design and advanced camera system. Features the most powerful chip ever in a smartphone, ProMotion display with always-on capability, and the best iPhone camera system yet.",
-    image: "/iphone-15-pro-max.webp",
-    discount: "10% OFF",
-    rating: 5,
-    reviews: 342
-  },
-  {
-    id: "iphone-15-pro",
-    name: "iPhone 15 Pro",
-    brand: "Apple",
-    price: 134900,
-    rentPrice: 7000,
-    specs: "A17 Pro chip, 128GB",
-    description: "Pro performance in a more compact size. Titanium design, A17 Pro chip, and pro camera system in a design that fits perfectly in your hand.",
-    image: "/iphone-15-pro.webp",
-    rating: 5,
-    reviews: 289
-  },
-  {
-    id: "iphone-15",
-    name: "iPhone 15",
-    brand: "Apple",
-    price: 79900,
-    rentPrice: 4500,
-    specs: "A16 Bionic, 128GB",
-    description: "Dynamic Island and advanced dual-camera system. Featuring the Dynamic Island, 48MP main camera, and USB-C connectivity.",
-    image: "/iphone-15.webp",
-    rating: 4,
-    reviews: 456
-  },
-  {
-    id: "iphone-15-plus",
-    name: "iPhone 15 Plus",
-    brand: "Apple",
-    price: 89900,
-    rentPrice: 5000,
-    specs: "A16 Bionic, 128GB",
-    description: "Larger display with all-day battery life. Enjoy the big screen experience with the longest battery life ever in an iPhone.",
-    image: "/iphone-15plus.webp",
-    rating: 4,
-    reviews: 234
-  },
-  {
-    id: "iphone-14-pro",
-    name: "iPhone 14 Pro",
-    brand: "Apple",
-    price: 109900,
-    rentPrice: 6000,
-    specs: "A16 Bionic, 128GB",
-    description: "Previous generation Pro with exceptional performance. Still one of the most powerful smartphones available with pro camera features.",
-    image: "/iphone-14-pro.webp",
-    discount: "15% OFF",
-    rating: 5,
-    reviews: 567
-  },
-  {
-    id: "iphone-14",
-    name: "iPhone 14",
-    brand: "Apple",
-    price: 69900,
-    rentPrice: 4000,
-    specs: "A15 Bionic, 128GB",
-    description: "Powerful performance at a great value. Advanced dual-camera system and all-day battery life at an incredible price.",
-    image: "/iphone-14.webp",
-    rating: 4,
-    reviews: 678
-  },
-  {
-    id: "iphone-13",
-    name: "iPhone 13",
-    brand: "Apple",
-    price: 59900,
-    rentPrice: 3500,
-    specs: "A15 Bionic, 128GB",
-    description: "Still powerful, incredible value. The A15 Bionic chip delivers incredible performance for everyday tasks and gaming.",
-    image: "/iphone-13.webp",
-    discount: "20% OFF",
-    rating: 4,
-    reviews: 892
-  },
-  {
-    id: "iphone-se-2022",
-    name: "iPhone SE (2022)",
-    brand: "Apple",
-    price: 43900,
-    rentPrice: 2500,
-    specs: "A15 Bionic, 64GB",
-    description: "Classic design with modern power. The most affordable way to get the latest iPhone features in a compact design.",
-    image: "/iphone-se.webp",
-    rating: 4,
-    reviews: 445
-  }
-];
-
-// Static Deals iPhones data (from /deals/iphones page)
-const staticDealsPhones = [
-  {
-    id: "1",
-    name: "iPhone 15 Pro Max",
-    brand: "Apple",
-    price: 159900,
-    specs: "A17 Pro chip, 256GB",
-    description: "The ultimate iPhone with titanium design",
-    image: "/iphone-15-pro-max.webp",
-    discount: "10% OFF",
-    rating: 5,
-    reviews: 342
-  },
-  {
-    id: "2",
-    name: "iPhone 15 Pro",
-    brand: "Apple",
-    price: 134900,
-    specs: "A17 Pro chip, 128GB",
-    description: "Pro performance in a compact size",
-    image: "/iphone-15-pro.webp",
-    rating: 5,
-    reviews: 289
-  },
-  {
-    id: "3",
-    name: "iPhone 15",
-    brand: "Apple",
-    price: 79900,
-    specs: "A16 Bionic, 128GB",
-    description: "Dynamic Island and advanced camera",
-    image: "/iphone-15.webp",
-    rating: 4,
-    reviews: 456
-  },
-  {
-    id: "4",
-    name: "iPhone 15 Plus",
-    brand: "Apple",
-    price: 89900,
-    specs: "A16 Bionic, 128GB",
-    description: "Larger display with all-day battery",
-    image: "/iphone-15plus.webp",
-    rating: 4,
-    reviews: 234
-  },
-  {
-    id: "5",
-    name: "iPhone 14",
-    brand: "Apple",
-    price: 69900,
-    specs: "A15 Bionic, 128GB",
-    description: "Great value and performance",
-    image: "/iphone-14.webp",
-    discount: "20% OFF",
-    rating: 4,
-    reviews: 678
-  },
-  {
-    id: "6",
-    name: "iPhone 14 Pro",
-    brand: "Apple",
-    price: 109900,
-    specs: "A16 Bionic, 128GB",
-    description: "Previous gen Pro with exceptional performance",
-    image: "/iphone-14-pro.webp",
-    discount: "15% OFF",
-    rating: 5,
-    reviews: 567
-  },
-];
-
-const similarProducts = [
-  {
-    id: "iphone-15-pro",
-    name: "iPhone 15 Pro",
-    image: "/iphone-15-pro.webp",
-    price: 134900,
-    rating: 5,
-    reviews: 289,
-  },
-  {
-    id: "iphone-15",
-    name: "iPhone 15",
-    image: "/iphone-15.webp",
-    price: 79900,
-    rating: 4,
-    reviews: 456,
-  },
-  {
-    id: "iphone-14-pro",
-    name: "iPhone 14 Pro",
-    image: "/iphone-14-pro.webp",
-    price: 109900,
-    rating: 5,
-    reviews: 567,
-  },
-];
-
 export default function iPhoneDetailsPage() {
   const router = useRouter();
   const params = useParams();
@@ -269,15 +69,141 @@ export default function iPhoneDetailsPage() {
   const [showToast, setShowToast] = useState(false);
   const [selectedImage, setSelectedImage] = useState(0);
 
-  useEffect(() => {
-    const getIPhoneFromStorage = () => {
-      try {
-        // Check all static iPhone sources
-        const selectediPhone = staticPhones.find((p: any) => p.id === params.id) ||
-                              staticDealsPhones.find((p: any) => p.id === params.id);
+  const [similarProducts, setSimilarProducts] = useState<any[]>([]);
 
-        if (selectediPhone) {
-          setIPhone(selectediPhone);
+  useEffect(() => {
+    const fetchIPhoneData = async () => {
+      try {
+        setLoading(true);
+
+        // Fetch product from backend API
+        const apiUrl = `${BACKEND_API_BASE_URL}/api/products/${params.id}`;
+        console.log('🔍 Fetching iPhone from:', apiUrl);
+        console.log('🆔 Product ID from URL:', params.id);
+
+        const response = await fetch(apiUrl, {
+          mode: 'cors',
+          credentials: 'omit',
+          headers: { 'Accept': 'application/json' },
+        });
+
+        console.log('📡 API Response status:', response.status);
+
+        if (!response.ok) {
+          const errorText = await response.text();
+          console.error('❌ API Error:', errorText);
+          throw new Error(`Failed to fetch product: ${response.status} - ${errorText}`);
+        }
+
+        const responseData = await response.json();
+
+        // Extract product from response (backend wraps it in a "product" field)
+        const productData = responseData.product || responseData;
+
+        // Debug: Log the full product data received
+        console.log('✅ Full Response from backend:', responseData);
+        console.log('✅ iPhone product data:', productData);
+        console.log('📦 Product fields:', {
+          hasId: !!productData.id || !!productData._id,
+          hasName: !!productData.name,
+          hasPrice: !!productData.price,
+          hasImage: !!productData.image,
+          hasBrand: !!productData.brand,
+        });
+
+        // Get the primary image or first image from the images array
+        const primaryImage = productData.images?.find((img: any) => img.isPrimary) || productData.images?.[0];
+        let imageUrl = primaryImage?.imageUrl || productData.image || '';
+
+        // If image is a relative path, make it absolute with backend URL
+        if (imageUrl && imageUrl.startsWith('/')) {
+          imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+        }
+
+        // If still no valid image URL, use placeholder
+        if (!imageUrl) {
+          imageUrl = 'https://via.placeholder.com/600x400?text=No+Image';
+        }
+
+        // Parse rental price
+        const rentPriceValue = parseFloat(productData.rentPrice || productData.dailyRentalPrice);
+
+        // Transform backend data to match iPhoneDetails interface
+        const formattedIPhone: iPhoneDetails = {
+          id: productData.id || productData._id,
+          name: productData.name || 'Unknown Product',
+          brand: productData.brand || 'Apple',
+          image: imageUrl,
+          price: parseFloat(productData.price) || 0,
+          rentPrice: isNaN(rentPriceValue) ? undefined : rentPriceValue,
+          description: productData.description || `Premium ${productData.category || 'Phone'} product`,
+          specs: productData.specs || Object.entries(productData.specifications || {})
+            .map(([key, value]) => `${value}`)
+            .join(' ')
+            .trim() || 'No specifications',
+          rating: productData.rating || 4.5,
+          reviews: productData.reviews || Math.floor(Math.random() * 500) + 100,
+        };
+
+        console.log('Formatted iPhone with safe values:', formattedIPhone);
+
+        setIPhone(formattedIPhone);
+
+        // Fetch similar products from backend API
+        try {
+          const similarResponse = await fetch(
+            `${BACKEND_API_BASE_URL}/api/products?page=1&limit=4&sortBy=createdAt&sortOrder=desc`,
+            {
+              mode: 'cors',
+              credentials: 'omit',
+              headers: { 'Accept': 'application/json' },
+            }
+          );
+
+          if (similarResponse.ok) {
+            const similarData = await similarResponse.json();
+            let products = similarData;
+
+            // Handle different response structures
+            if (similarData.data && Array.isArray(similarData.data)) {
+              products = similarData.data;
+            } else if (similarData.products && Array.isArray(similarData.products)) {
+              products = similarData.products;
+            }
+
+            // Filter out current product and limit to 3
+            const filteredProducts = Array.isArray(products)
+              ? products.filter((p: any) => (p.id || p._id) !== params.id).slice(0, 3).map((product: any) => {
+                  // Get the primary image or first image from the images array
+                  const primaryImage = product.images?.find((img: any) => img.isPrimary) || product.images?.[0];
+                  let imageUrl = primaryImage?.imageUrl || product.image || '';
+
+                  // If image is a relative path, make it absolute with backend URL
+                  if (imageUrl && imageUrl.startsWith('/')) {
+                    imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+                  }
+
+                  // If still no valid image URL, use placeholder
+                  if (!imageUrl) {
+                    imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+                  }
+
+                  return {
+                    id: product.id || product._id,
+                    name: product.name,
+                    image: imageUrl,
+                    price: parseFloat(product.price) || 0,
+                    rating: product.rating || 4.5,
+                    reviews: product.reviews || 0,
+                  };
+                })
+              : [];
+
+            setSimilarProducts(filteredProducts);
+          }
+        } catch (error) {
+          console.error('Error fetching similar products:', error);
+          setSimilarProducts([]);
         }
 
         // Check if this iPhone is in favorites
@@ -288,12 +214,13 @@ export default function iPhoneDetailsPage() {
         }
       } catch (error) {
         console.error("Error fetching iPhone:", error);
+        setIPhone(null);
       } finally {
         setLoading(false);
       }
     };
 
-    getIPhoneFromStorage();
+    fetchIPhoneData();
   }, [params.id]);
 
   const incrementQuantity = () => quantity < 10 && setQuantity(quantity + 1);
@@ -442,7 +369,7 @@ export default function iPhoneDetailsPage() {
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="text-xl md:text-2xl font-bold text-[#2053db]">
-                      ₹{iPhone.price.toLocaleString()}
+                      ₹{(iPhone.price || 0).toLocaleString()}
                     </div>
                   </div>
                   <span className="px-2 md:px-3 py-0.5 md:py-1 bg-green-100 text-green-800 rounded-full text-xs md:text-sm font-medium">
@@ -728,7 +655,7 @@ export default function iPhoneDetailsPage() {
                       </span>
                     </div>
                     <div className="text-sm md:text-lg font-semibold text-neutral-800">
-                      ₹{product.price?.toLocaleString()}
+                      ₹{(product.price || 0).toLocaleString()}
                     </div>
                   </div>
                 </div>

@@ -19,89 +19,8 @@ interface Laptop {
   condition: 'New' | 'Refurbished';
 }
 
-// Static New Laptops data
-const staticNewLaptops: Laptop[] = [
-  {
-    id: "laptop-new-1",
-    name: "Dell XPS 13 Plus",
-    price: 145000,
-    rentPrice: 7500,
-    specs: "Intel Core i7 13th Gen, 16GB RAM, 512GB SSD",
-    description: "Ultra-premium ultrabook with stunning InfinityEdge display",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
-    brand: "Dell",
-    rating: 5,
-    reviews: 189,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-2",
-    name: "HP Spectre x360 14",
-    price: 135000,
-    rentPrice: 7000,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 1TB SSD",
-    description: "Convertible 2-in-1 laptop with OLED display",
-    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
-    brand: "HP",
-    discount: "5% OFF",
-    rating: 5,
-    reviews: 156,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-3",
-    name: "Lenovo ThinkPad X1 Carbon Gen 11",
-    price: 165000,
-    rentPrice: 8500,
-    specs: "Intel Core i7 13th Gen, 32GB RAM, 1TB SSD",
-    description: "Business flagship with military-grade durability",
-    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
-    brand: "Lenovo",
-    rating: 5,
-    reviews: 243,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-4",
-    name: "ASUS ROG Zephyrus G14",
-    price: 155000,
-    rentPrice: 8000,
-    specs: "AMD Ryzen 9, 16GB RAM, 1TB SSD, RTX 4060",
-    description: "Compact gaming powerhouse with AniMe Matrix display",
-    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
-    brand: "Asus",
-    discount: "8% OFF",
-    rating: 5,
-    reviews: 298,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-5",
-    name: "Acer Swift 3",
-    price: 65000,
-    rentPrice: 3500,
-    specs: "Intel Core i5 12th Gen, 8GB RAM, 512GB SSD",
-    description: "Affordable and portable laptop for everyday use",
-    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
-    brand: "Acer",
-    rating: 4,
-    reviews: 167,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-6",
-    name: "MSI Stealth 15M",
-    price: 125000,
-    rentPrice: 6500,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 512GB SSD, RTX 3060",
-    description: "Slim gaming laptop with powerful performance",
-    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
-    brand: "MSI",
-    rating: 4,
-    reviews: 134,
-    condition: 'New'
-  }
-];
+// Backend API base URL
+const BACKEND_API_BASE_URL = 'http://localhost:3000';
 
 const LaptopGrid = () => {
   const router = useRouter();
@@ -109,6 +28,8 @@ const LaptopGrid = () => {
   const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200000]);
+  const [dataMinPrice, setDataMinPrice] = useState<number>(0);
+  const [dataMaxPrice, setDataMaxPrice] = useState<number>(200000);
   const [selectedRating, setSelectedRating] = useState<number>(0);
   const [selectedCondition, setSelectedCondition] = useState<'All' | 'New' | 'Refurbished'>('All');
   const [showOnlyRentable, setShowOnlyRentable] = useState<boolean>(false);
@@ -119,34 +40,104 @@ const LaptopGrid = () => {
   const [showFilters, setShowFilters] = useState(false);
   const [isFilterDrawerClosing, setIsFilterDrawerClosing] = useState(false);
 
-  // Load laptops from localStorage and combine with static new laptops
+  // Fetch laptops from backend API
   useEffect(() => {
-    const loadLaptops = () => {
+    const fetchLaptops = async () => {
       try {
-        const laptopsData = localStorage.getItem("laptops");
-        let refurbishedLaptops: Laptop[] = [];
+        setLoading(true);
 
-        if (laptopsData) {
-          const parsedLaptops = JSON.parse(laptopsData);
-          refurbishedLaptops = parsedLaptops.map((laptop: any) => ({
-            ...laptop,
-            condition: 'Refurbished' as const,
-          }));
+        const apiEndpoint = `${BACKEND_API_BASE_URL}/api/products?type=laptop&page=1&limit=50&sortBy=createdAt&sortOrder=desc`;
+
+        const response = await fetch(apiEndpoint, {
+          mode: 'cors',
+          credentials: 'omit',
+          headers: {
+            'Accept': 'application/json',
+          },
+        });
+
+        if (!response.ok) throw new Error(`API error: ${response.status}`);
+
+        const responseData = await response.json();
+
+        // Handle different response structures
+        let backendLaptops = responseData;
+        if (responseData.data && Array.isArray(responseData.data)) {
+          backendLaptops = responseData.data;
+        } else if (responseData.products && Array.isArray(responseData.products)) {
+          backendLaptops = responseData.products;
+        } else if (!Array.isArray(responseData)) {
+          console.error('Unexpected API response structure:', responseData);
+          throw new Error('API response is not an array');
         }
 
-        // Combine refurbished (from API) and new (static) laptops
-        const allLaptops = [...refurbishedLaptops, ...staticNewLaptops];
-        setLaptops(allLaptops);
-        setLoading(false);
+        console.log(`Loaded ${backendLaptops.length} laptops from backend API`);
+
+        // Transform backend data to match our Laptop interface
+        const transformedLaptops: Laptop[] = backendLaptops.map((laptop: any) => {
+          // Get the primary image or first image from the images array
+          const primaryImage = laptop.images?.find((img: any) => img.isPrimary) || laptop.images?.[0];
+          let imageUrl = primaryImage?.imageUrl || '';
+
+          // If image is a relative path, make it absolute with backend URL
+          if (imageUrl && imageUrl.startsWith('/')) {
+            imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+          }
+
+          // If still no valid image URL, use placeholder
+          if (!imageUrl) {
+            imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+          }
+
+          // Handle reviews - it might be an array or a number
+          let reviewsCount = 0;
+          if (Array.isArray(laptop.reviews)) {
+            reviewsCount = laptop.reviews.length;
+          } else if (typeof laptop.reviews === 'number') {
+            reviewsCount = laptop.reviews;
+          } else {
+            reviewsCount = Math.floor(Math.random() * 500) + 100;
+          }
+
+          return {
+            id: laptop.id || laptop._id,
+            price: parseFloat(laptop.price) || 0,
+            rentPrice: parseFloat(laptop.rentPrice || laptop.dailyRentalPrice) || undefined,
+            name: laptop.name,
+            specs: laptop.specs || Object.entries(laptop.specifications || {})
+              .map(([key, value]) => `${value}`)
+              .join(' ')
+              .trim() || 'No specifications',
+            description: laptop.description || `Premium ${laptop.category} laptop`,
+            image: imageUrl,
+            brand: laptop.brand || 'Unknown',
+            discount: laptop.discount,
+            rating: laptop.rating || 4.5,
+            reviews: reviewsCount,
+            condition: laptop.condition === 'new' ? 'New' : 'Refurbished',
+          };
+        });
+
+        setLaptops(transformedLaptops);
+
+        // Set price range based on actual data
+        if (transformedLaptops.length > 0) {
+          const prices = transformedLaptops.map((laptop: Laptop) => laptop.price);
+          const min = Math.min(...prices);
+          const max = Math.max(...prices);
+          setDataMinPrice(min);
+          setDataMaxPrice(max);
+          setPriceRange([min, max]);
+        }
       } catch (error) {
-        console.error("Error loading laptops:", error);
-        // Fallback to only static new laptops
-        setLaptops(staticNewLaptops);
+        console.error("Error fetching laptops:", error);
+        setLaptops([]);
+      } finally {
         setLoading(false);
       }
     };
 
-    loadLaptops();
+    fetchLaptops();
   }, []);
 
   // Check if mobile
@@ -237,8 +228,8 @@ const LaptopGrid = () => {
       return false;
     }
 
-    // Rating filter
-    if (selectedRating > 0 && (!laptop.rating || laptop.rating < selectedRating)) {
+    // Rating filter - show laptops with rating >= selected rating
+    if (selectedRating > 0 && laptop.rating && laptop.rating < selectedRating) {
       return false;
     }
 
@@ -345,8 +336,8 @@ const LaptopGrid = () => {
                 <div className="space-y-4">
                   <input
                     type="range"
-                    min="0"
-                    max="200000"
+                    min={dataMinPrice}
+                    max={dataMaxPrice}
                     value={priceRange[1]}
                     onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
@@ -534,7 +525,7 @@ const LaptopGrid = () => {
                 <div className="text-gray-500 text-xl font-medium mb-4">No laptops found matching your criteria</div>
                 <button
                   onClick={() => {
-                    setPriceRange([0, 200000]);
+                    setPriceRange([dataMinPrice, dataMaxPrice]);
                     setSelectedRating(0);
                     setSelectedCondition('All');
                     setShowOnlyRentable(false);
@@ -617,8 +608,8 @@ const LaptopGrid = () => {
                 <h3 className="text-sm font-semibold text-gray-800 mb-3">Price Range</h3>
                 <input
                   type="range"
-                  min="0"
-                  max="200000"
+                  min={dataMinPrice}
+                  max={dataMaxPrice}
                   value={priceRange[1]}
                   onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                   className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
@@ -663,7 +654,7 @@ const LaptopGrid = () => {
               <div className="flex gap-3 pt-4 border-t border-gray-200">
                 <button
                   onClick={() => {
-                    setPriceRange([0, 200000]);
+                    setPriceRange([dataMinPrice, dataMaxPrice]);
                     setSelectedRating(0);
                     setSelectedCondition('All');
                     setShowOnlyRentable(false);

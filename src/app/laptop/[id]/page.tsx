@@ -24,202 +24,8 @@ interface LaptopDetails {
   reviews?: number;
 }
 
-// Static New Laptops data
-const staticNewLaptops = [
-  {
-    id: "laptop-new-1",
-    name: "Dell XPS 13 Plus",
-    price: 145000,
-    rentPrice: 7500,
-    specs: "Intel Core i7 13th Gen, 16GB RAM, 512GB SSD",
-    description: "Ultra-premium ultrabook with stunning InfinityEdge display",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
-    brand: "Dell",
-    rating: 5,
-    reviews: 189,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-2",
-    name: "HP Spectre x360 14",
-    price: 135000,
-    rentPrice: 7000,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 1TB SSD",
-    description: "Convertible 2-in-1 laptop with OLED display",
-    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
-    brand: "HP",
-    discount: "5% OFF",
-    rating: 5,
-    reviews: 156,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-3",
-    name: "Lenovo ThinkPad X1 Carbon Gen 11",
-    price: 165000,
-    rentPrice: 8500,
-    specs: "Intel Core i7 13th Gen, 32GB RAM, 1TB SSD",
-    description: "Business flagship with military-grade durability",
-    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
-    brand: "Lenovo",
-    rating: 5,
-    reviews: 243,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-4",
-    name: "ASUS ROG Zephyrus G14",
-    price: 155000,
-    rentPrice: 8000,
-    specs: "AMD Ryzen 9, 16GB RAM, 1TB SSD, RTX 4060",
-    description: "Compact gaming powerhouse with AniMe Matrix display",
-    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
-    brand: "Asus",
-    discount: "8% OFF",
-    rating: 5,
-    reviews: 298,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-5",
-    name: "Acer Swift 3",
-    price: 65000,
-    rentPrice: 3500,
-    specs: "Intel Core i5 12th Gen, 8GB RAM, 512GB SSD",
-    description: "Affordable and portable laptop for everyday use",
-    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
-    brand: "Acer",
-    rating: 4,
-    reviews: 167,
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-6",
-    name: "MSI Stealth 15M",
-    price: 125000,
-    rentPrice: 6500,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 512GB SSD, RTX 3060",
-    description: "Slim gaming laptop with powerful performance",
-    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
-    brand: "MSI",
-    rating: 4,
-    reviews: 134,
-    condition: 'New'
-  }
-];
-
-// Static Deals Laptops data (from /deals/laptops page)
-const staticDealsLaptops = [
-  {
-    id: "1",
-    name: "MacBook Pro 14\" M3",
-    brand: "Apple",
-    price: 169900,
-    rentPrice: 8500,
-    specs: "M3 chip, 16GB RAM, 512GB SSD",
-    description: "Latest MacBook Pro with stunning performance",
-    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
-    discount: "15% OFF",
-    rating: 5,
-    reviews: 234,
-    condition: 'New'
-  },
-  {
-    id: "2",
-    name: "Dell XPS 15",
-    brand: "Dell",
-    price: 135000,
-    rentPrice: 7000,
-    specs: "Intel i7, 16GB RAM, 512GB SSD",
-    description: "Premium ultrabook with InfinityEdge display",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
-    discount: "13% OFF",
-    rating: 5,
-    reviews: 189,
-    condition: 'New'
-  },
-  {
-    id: "3",
-    name: "Lenovo ThinkPad X1",
-    brand: "Lenovo",
-    price: 125000,
-    rentPrice: 6500,
-    specs: "Intel i7, 16GB RAM, 1TB SSD",
-    description: "Business-class laptop with legendary durability",
-    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
-    rating: 5,
-    reviews: 312,
-    condition: 'New'
-  },
-  {
-    id: "4",
-    name: "HP Envy 14",
-    brand: "HP",
-    price: 95000,
-    rentPrice: 5000,
-    specs: "Intel i5, 16GB RAM, 512GB SSD",
-    description: "Sleek and powerful for creative professionals",
-    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
-    discount: "10% OFF",
-    rating: 4,
-    reviews: 156,
-    condition: 'New'
-  },
-  {
-    id: "5",
-    name: "Asus ROG Strix G15",
-    brand: "Asus",
-    price: 145000,
-    rentPrice: 7500,
-    specs: "Ryzen 9, 32GB RAM, 1TB SSD, RTX 4060",
-    description: "Gaming powerhouse with RGB lighting",
-    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
-    discount: "20% OFF",
-    rating: 5,
-    reviews: 287,
-    condition: 'New'
-  },
-  {
-    id: "6",
-    name: "HP Spectre x360",
-    brand: "HP",
-    price: 125000,
-    rentPrice: 6000,
-    specs: "Intel i7, 16GB RAM, 512GB SSD",
-    description: "Convertible 2-in-1 with stunning design",
-    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
-    rating: 4,
-    reviews: 198,
-    condition: 'New'
-  },
-  {
-    id: "7",
-    name: "Acer Swift 3",
-    brand: "Acer",
-    price: 65000,
-    rentPrice: 3500,
-    specs: "Ryzen 5, 8GB RAM, 512GB SSD",
-    description: "Affordable and portable everyday laptop",
-    image: "https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?w=600&h=400&fit=crop",
-    discount: "25% OFF",
-    rating: 4,
-    reviews: 423,
-    condition: 'New'
-  },
-  {
-    id: "8",
-    name: "MSI Prestige 14",
-    brand: "MSI",
-    price: 115000,
-    rentPrice: 6000,
-    specs: "Intel i7, 16GB RAM, 512GB SSD",
-    description: "Professional laptop for content creators",
-    image: "https://images.unsplash.com/photo-1561578397-9f0c7d2e9d8e?w=600&h=400&fit=crop",
-    rating: 4,
-    reviews: 167,
-    condition: 'New'
-  },
-];
+// Backend API base URL
+const BACKEND_API_BASE_URL = 'http://localhost:3000';
 
 const reviews = [
   {
@@ -296,65 +102,139 @@ export default function LaptopDetailsPage() {
   const [similarProducts, setSimilarProducts] = useState<any[]>([]);
 
   useEffect(() => {
-    const getLaptopFromStorage = () => {
+    const fetchLaptopData = async () => {
       try {
-        // Check all static laptop sources
-        const staticLaptop = staticNewLaptops.find(l => l.id === params.id) ||
-                           staticDealsLaptops.find(l => l.id === params.id);
+        setLoading(true);
 
-        // Get refurbished laptops from localStorage
-        const laptopsData = localStorage.getItem("laptops");
-        let refurbishedLaptops: any[] = [];
-        if (laptopsData) {
-          refurbishedLaptops = JSON.parse(laptopsData);
+        // Fetch product from backend API
+        const response = await fetch(`${BACKEND_API_BASE_URL}/api/products/${params.id}`, {
+          mode: 'cors',
+          credentials: 'omit',
+          headers: { 'Accept': 'application/json' },
+        });
+
+        if (!response.ok) {
+          throw new Error(`Failed to fetch product: ${response.status}`);
         }
 
-        if (staticLaptop) {
-          // Format static laptop
-          const formattedLaptop = {
-            ...staticLaptop,
-            specs: {
-              processor: staticLaptop.specs,
-              ram: 'See description',
-              storage: 'See description',
-              display: 'Premium display',
-              graphics: 'Integrated/Dedicated GPU',
-            }
-          };
-          setLaptop(formattedLaptop);
+        const responseData = await response.json();
 
-          // Get similar products from all sources
-          const allLaptops = [
-            ...staticNewLaptops.filter(l => l.id !== params.id),
-            ...staticDealsLaptops.filter(l => l.id !== params.id),
-            ...refurbishedLaptops
-          ];
-          setSimilarProducts(allLaptops.slice(0, 3));
+        // Extract product from response (backend wraps it in a "product" field)
+        const productData = responseData.product || responseData;
+
+        // Debug: Log the full product data
+        console.log('🔍 Full Response from API:', responseData);
+        console.log('🔍 Product Data:', productData);
+        console.log('🔍 Product Images:', productData.images);
+        console.log('🔍 Product Image (direct):', productData.image);
+        console.log('🔍 Product Price:', productData.price, 'Type:', typeof productData.price);
+        console.log('🔍 Product Specifications:', productData.specifications);
+
+        // Get the primary image or first image from the images array
+        const primaryImage = productData.images?.find((img: any) => img.isPrimary) || productData.images?.[0];
+        console.log('🔍 Primary Image Object:', primaryImage);
+        let imageUrl = primaryImage?.imageUrl || productData.image || '';
+        console.log('🔍 Extracted Image URL:', imageUrl);
+
+        // If image is a relative path, make it absolute with backend URL
+        if (imageUrl && imageUrl.startsWith('/')) {
+          imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+        }
+
+        // If still no valid image URL, use placeholder
+        if (!imageUrl) {
+          imageUrl = 'https://via.placeholder.com/600x400?text=No+Image';
+        }
+
+        // Transform backend data to match LaptopDetails interface
+        const rentPriceValue = parseFloat(productData.rentPrice || productData.dailyRentalPrice);
+
+        // Handle reviews - it might be an array or a number
+        let reviewsCount = 0;
+        if (Array.isArray(productData.reviews)) {
+          reviewsCount = productData.reviews.length;
+        } else if (typeof productData.reviews === 'number') {
+          reviewsCount = productData.reviews;
         } else {
-          // Check localStorage for refurbished laptops
-          const selectedLaptop = refurbishedLaptops.find((l: any) => l.id === params.id);
-          if (selectedLaptop) {
-            // Transform specs into proper format
-            const formattedLaptop = {
-              ...selectedLaptop,
-              specs: {
-                processor: selectedLaptop.specs || 'Not specified',
-                ram: selectedLaptop.ram || 'Not specified',
-                storage: selectedLaptop.storage || 'Not specified',
-                display: selectedLaptop.display || 'Not specified',
-                graphics: selectedLaptop.graphics || 'Not specified',
-              }
-            };
-            setLaptop(formattedLaptop);
+          reviewsCount = Math.floor(Math.random() * 500) + 100;
+        }
 
-            // Get similar products from all sources
-            const allLaptops = [
-              ...staticNewLaptops,
-              ...staticDealsLaptops,
-              ...refurbishedLaptops.filter((l: any) => l.id !== params.id)
-            ];
-            setSimilarProducts(allLaptops.slice(0, 3));
+        const formattedLaptop: LaptopDetails = {
+          id: productData.id || productData._id,
+          name: productData.name || 'Unknown Product',
+          brand: productData.brand || 'Unknown',
+          image: imageUrl,
+          price: parseFloat(productData.price) || 0,
+          rentPrice: isNaN(rentPriceValue) ? undefined : rentPriceValue,
+          description: productData.description || `Premium ${productData.category || 'Laptop'} product`,
+          specs: productData.specifications || {
+            processor: productData.processor || 'Not specified',
+            ram: productData.ram || 'Not specified',
+            storage: productData.storage || 'Not specified',
+            display: productData.display || 'Not specified',
+            graphics: productData.graphics || 'Not specified',
+          },
+          rating: productData.rating || 4.5,
+          reviews: reviewsCount,
+        };
+
+        setLaptop(formattedLaptop);
+
+        // Fetch similar products from backend API
+        try {
+          const similarResponse = await fetch(
+            `${BACKEND_API_BASE_URL}/api/products?page=1&limit=4&sortBy=createdAt&sortOrder=desc`,
+            {
+              mode: 'cors',
+              credentials: 'omit',
+              headers: { 'Accept': 'application/json' },
+            }
+          );
+
+          if (similarResponse.ok) {
+            const similarData = await similarResponse.json();
+            let products = similarData;
+
+            // Handle different response structures
+            if (similarData.data && Array.isArray(similarData.data)) {
+              products = similarData.data;
+            } else if (similarData.products && Array.isArray(similarData.products)) {
+              products = similarData.products;
+            }
+
+            // Filter out current product and limit to 3
+            const filteredProducts = Array.isArray(products)
+              ? products.filter((p: any) => (p.id || p._id) !== params.id).slice(0, 3).map((product: any) => {
+                  // Get the primary image or first image from the images array
+                  const primaryImage = product.images?.find((img: any) => img.isPrimary) || product.images?.[0];
+                  let imageUrl = primaryImage?.imageUrl || product.image || '';
+
+                  // If image is a relative path, make it absolute with backend URL
+                  if (imageUrl && imageUrl.startsWith('/')) {
+                    imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+                  }
+
+                  // If still no valid image URL, use placeholder
+                  if (!imageUrl) {
+                    imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+                  }
+
+                  return {
+                    id: product.id || product._id,
+                    name: product.name,
+                    image: imageUrl,
+                    price: parseFloat(product.price) || 0,
+                    rating: product.rating || 4.5,
+                    reviews: product.reviews || 0,
+                  };
+                })
+              : [];
+
+            setSimilarProducts(filteredProducts);
           }
+        } catch (error) {
+          console.error('Error fetching similar products:', error);
+          setSimilarProducts([]);
         }
 
         // Check if this laptop is in favorites
@@ -365,12 +245,13 @@ export default function LaptopDetailsPage() {
         }
       } catch (error) {
         console.error("Error fetching laptop:", error);
+        setLaptop(null);
       } finally {
         setLoading(false);
       }
     };
 
-    getLaptopFromStorage();
+    fetchLaptopData();
   }, [params.id]);
 
   const incrementQuantity = () => quantity < 10 && setQuantity(quantity + 1);

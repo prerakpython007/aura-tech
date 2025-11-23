@@ -194,17 +194,17 @@ const HeroSection = () => {
         </p>
 
         {/* Center blob with buttons - Made smaller */}
-        <div className="w-[41%] sm:w-[200px] lg:w-[250px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
+        <div className="w-[85%] sm:w-[200px] lg:w-[250px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
           <button
             onClick={handleBuyNow}
-            className="group relative px-3 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs md:text-xs lg:text-sm"
+            className="group relative px-10 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs md:text-xs lg:text-sm"
           >
             <span className="relative z-10">Buy Now</span>
           </button>
 
           <button
             onClick={handleRentNow}
-            className="group relative px-3 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white hover:bg-[#165cff] text-black font-bold rounded-full transition-all duration-300 shadow-lg text-xs md:text-xs lg:text-sm"
+            className="group relative px-10 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white hover:bg-[#165cff] text-black font-bold rounded-full transition-all duration-300 shadow-lg text-xs md:text-xs lg:text-sm"
           >
             <span className="relative z-10 group-hover:text-white transition-colors duration-500">Rent Now</span>
           </button>

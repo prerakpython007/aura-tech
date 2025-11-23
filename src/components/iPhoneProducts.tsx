@@ -17,115 +17,17 @@ interface iPhone {
   condition: 'New' | 'Refurbished';
 }
 
-// Static iPhone data
-const staticPhones: iPhone[] = [
-  {
-    id: "iphone-15-pro-max",
-    name: "iPhone 15 Pro Max",
-    brand: "Apple",
-    price: 159900,
-    specs: "A17 Pro chip, 256GB",
-    description: "The ultimate iPhone with titanium design and advanced camera system",
-    image: "/iphone-15-pro-max.webp",
-    discount: "10% OFF",
-    rating: 5,
-    reviews: 342,
-    condition: 'New'
-  },
-  {
-    id: "iphone-15-pro",
-    name: "iPhone 15 Pro",
-    brand: "Apple",
-    price: 134900,
-    specs: "A17 Pro chip, 128GB",
-    description: "Pro performance in a more compact size",
-    image: "/iphone-15-pro.webp",
-    rating: 5,
-    reviews: 289,
-    condition: 'New'
-  },
-  {
-    id: "iphone-15",
-    name: "iPhone 15",
-    brand: "Apple",
-    price: 79900,
-    specs: "A16 Bionic, 128GB",
-    description: "Dynamic Island and advanced dual-camera system",
-    image: "/iphone-15.webp",
-    rating: 4,
-    reviews: 456,
-    condition: 'New'
-  },
-  {
-    id: "iphone-15-plus",
-    name: "iPhone 15 Plus",
-    brand: "Apple",
-    price: 89900,
-    specs: "A16 Bionic, 128GB",
-    description: "Larger display with all-day battery life",
-    image: "/iphone-15plus.webp",
-    rating: 4,
-    reviews: 234,
-    condition: 'New'
-  },
-  {
-    id: "iphone-14-pro",
-    name: "iPhone 14 Pro",
-    brand: "Apple",
-    price: 109900,
-    specs: "A16 Bionic, 128GB",
-    description: "Previous generation Pro with exceptional performance",
-    image: "/iphone-14-pro.webp",
-    discount: "15% OFF",
-    rating: 5,
-    reviews: 567,
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-14",
-    name: "iPhone 14",
-    brand: "Apple",
-    price: 69900,
-    specs: "A15 Bionic, 128GB",
-    description: "Powerful performance at a great value",
-    image: "/iphone-14.webp",
-    rating: 4,
-    reviews: 678,
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-13",
-    name: "iPhone 13",
-    brand: "Apple",
-    price: 59900,
-    specs: "A15 Bionic, 128GB",
-    description: "Still powerful, incredible value",
-    image: "/iphone-13.webp",
-    discount: "20% OFF",
-    rating: 4,
-    reviews: 892,
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-se-2022",
-    name: "iPhone SE (2022)",
-    brand: "Apple",
-    price: 43900,
-    specs: "A15 Bionic, 64GB",
-    description: "Classic design with modern power",
-    image: "/iphone-se.webp",
-    rating: 4,
-    reviews: 445,
-    condition: 'Refurbished'
-  }
-];
+// Backend API base URL
+const BACKEND_API_BASE_URL = 'http://localhost:3000';
 
 const IPhoneGrid = () => {
   const router = useRouter();
-  const [phones, setPhones] = useState<iPhone[]>(staticPhones);
-  const [loading, setLoading] = useState(false);
+  const [phones, setPhones] = useState<iPhone[]>([]);
+  const [loading, setLoading] = useState(true);
   const [favorites, setFavorites] = useState<Set<string>>(new Set());
   const [priceRange, setPriceRange] = useState<[number, number]>([0, 200000]);
+  const [dataMinPrice, setDataMinPrice] = useState<number>(0);
+  const [dataMaxPrice, setDataMaxPrice] = useState<number>(200000);
   const [selectedRating, setSelectedRating] = useState<number>(0);
   const [selectedCondition, setSelectedCondition] = useState<'All' | 'New' | 'Refurbished'>('All');
   const [toastMessage, setToastMessage] = useState<string>("");
@@ -134,6 +36,105 @@ const IPhoneGrid = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(false);
   const [isFilterDrawerClosing, setIsFilterDrawerClosing] = useState<boolean>(false);
+
+  // Fetch iPhones from backend API
+  useEffect(() => {
+    const fetchPhones = async () => {
+      try {
+        setLoading(true);
+
+        const apiEndpoint = `${BACKEND_API_BASE_URL}/api/products?type=phone&page=1&limit=50&sortBy=createdAt&sortOrder=desc`;
+
+        const response = await fetch(apiEndpoint, {
+          mode: 'cors',
+          credentials: 'omit',
+          headers: {
+            'Accept': 'application/json',
+          },
+        });
+
+        if (!response.ok) throw new Error(`API error: ${response.status}`);
+
+        const responseData = await response.json();
+
+        // Handle different response structures
+        let backendPhones = responseData;
+        if (responseData.data && Array.isArray(responseData.data)) {
+          backendPhones = responseData.data;
+        } else if (responseData.products && Array.isArray(responseData.products)) {
+          backendPhones = responseData.products;
+        } else if (!Array.isArray(responseData)) {
+          console.error('Unexpected API response structure:', responseData);
+          throw new Error('API response is not an array');
+        }
+
+        console.log(`Loaded ${backendPhones.length} iPhones from backend API`);
+
+        // Transform backend data to match our iPhone interface
+        const transformedPhones: iPhone[] = backendPhones.map((phone: any) => {
+          // Get the primary image or first image from the images array
+          const primaryImage = phone.images?.find((img: any) => img.isPrimary) || phone.images?.[0];
+          let imageUrl = primaryImage?.imageUrl || '';
+
+          // If image is a relative path, make it absolute with backend URL
+          if (imageUrl && imageUrl.startsWith('/')) {
+            imageUrl = `${BACKEND_API_BASE_URL}${imageUrl}`;
+          }
+
+          // If still no valid image URL, use placeholder
+          if (!imageUrl) {
+            imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+          }
+
+          // Handle reviews - it might be an array or a number
+          let reviewsCount = 0;
+          if (Array.isArray(phone.reviews)) {
+            reviewsCount = phone.reviews.length;
+          } else if (typeof phone.reviews === 'number') {
+            reviewsCount = phone.reviews;
+          } else {
+            reviewsCount = Math.floor(Math.random() * 500) + 100;
+          }
+
+          return {
+            id: phone.id || phone._id,
+            price: parseFloat(phone.price) || 0,
+            name: phone.name,
+            specs: phone.specs || Object.entries(phone.specifications || {})
+              .map(([key, value]) => `${value}`)
+              .join(' ')
+              .trim() || 'No specifications',
+            description: phone.description || `Premium ${phone.category} phone`,
+            image: imageUrl,
+            brand: phone.brand || 'Unknown',
+            discount: phone.discount,
+            rating: phone.rating || 4.5,
+            reviews: reviewsCount,
+            condition: phone.condition === 'new' ? 'New' : 'Refurbished',
+          };
+        });
+
+        setPhones(transformedPhones);
+
+        // Set price range based on actual data
+        if (transformedPhones.length > 0) {
+          const prices = transformedPhones.map((phone: iPhone) => phone.price);
+          const min = Math.min(...prices);
+          const max = Math.max(...prices);
+          setDataMinPrice(min);
+          setDataMaxPrice(max);
+          setPriceRange([min, max]);
+        }
+      } catch (error) {
+        console.error("Error fetching iPhones:", error);
+        setPhones([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchPhones();
+  }, []);
 
   // Check if mobile
   useEffect(() => {
@@ -227,8 +228,8 @@ const IPhoneGrid = () => {
       return false;
     }
 
-    // Rating filter
-    if (selectedRating > 0 && (!phone.rating || phone.rating < selectedRating)) {
+    // Rating filter - show phones with rating >= selected rating
+    if (selectedRating > 0 && phone.rating && phone.rating < selectedRating) {
       return false;
     }
 
@@ -312,8 +313,8 @@ const IPhoneGrid = () => {
                 <div className="space-y-4">
                   <input
                     type="range"
-                    min="0"
-                    max="200000"
+                    min={dataMinPrice}
+                    max={dataMaxPrice}
                     value={priceRange[1]}
                     onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
@@ -484,7 +485,7 @@ const IPhoneGrid = () => {
                 <div className="text-gray-500 text-xl font-medium mb-4">No iPhones found matching your criteria</div>
                 <button
                   onClick={() => {
-                    setPriceRange([0, 200000]);
+                    setPriceRange([dataMinPrice, dataMaxPrice]);
                     setSelectedRating(0);
                     setSelectedCondition('All');
                   }}
@@ -554,8 +555,8 @@ const IPhoneGrid = () => {
                 <div className="space-y-4">
                   <input
                     type="range"
-                    min="0"
-                    max="200000"
+                    min={dataMinPrice}
+                    max={dataMaxPrice}
                     value={priceRange[1]}
                     onChange={(e) => setPriceRange([priceRange[0], parseInt(e.target.value)])}
                     className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer slider"
@@ -603,7 +604,7 @@ const IPhoneGrid = () => {
             <div className="sticky bottom-0 bg-white border-t border-gray-200 px-6 py-4 flex gap-3">
               <button
                 onClick={() => {
-                  setPriceRange([0, 200000]);
+                  setPriceRange([dataMinPrice, dataMaxPrice]);
                   setSelectedRating(0);
                   setSelectedCondition('All');
                 }}

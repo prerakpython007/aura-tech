@@ -20,207 +20,6 @@ interface Product {
   condition: 'New' | 'Refurbished';
 }
 
-// Static New Laptops data
-const staticNewLaptops: Product[] = [
-  {
-    id: "laptop-new-1",
-    name: "Dell XPS 13 Plus",
-    price: 145000,
-    rentPrice: 7500,
-    specs: "Intel Core i7 13th Gen, 16GB RAM, 512GB SSD",
-    description: "Ultra-premium ultrabook with stunning InfinityEdge display",
-    image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600&h=400&fit=crop",
-    brand: "Dell",
-    rating: 5,
-    reviews: 189,
-    category: 'Laptop',
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-2",
-    name: "HP Spectre x360 14",
-    price: 135000,
-    rentPrice: 7000,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 1TB SSD",
-    description: "Convertible 2-in-1 laptop with OLED display",
-    image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=400&fit=crop",
-    brand: "HP",
-    discount: "5% OFF",
-    rating: 5,
-    reviews: 156,
-    category: 'Laptop',
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-3",
-    name: "Lenovo ThinkPad X1 Carbon Gen 11",
-    price: 165000,
-    rentPrice: 8500,
-    specs: "Intel Core i7 13th Gen, 32GB RAM, 1TB SSD",
-    description: "Business flagship with military-grade durability",
-    image: "https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=600&h=400&fit=crop",
-    brand: "Lenovo",
-    rating: 5,
-    reviews: 243,
-    category: 'Laptop',
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-4",
-    name: "ASUS ROG Zephyrus G14",
-    price: 155000,
-    rentPrice: 8000,
-    specs: "AMD Ryzen 9, 16GB RAM, 1TB SSD, RTX 4060",
-    description: "Compact gaming powerhouse with AniMe Matrix display",
-    image: "https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=600&h=400&fit=crop",
-    brand: "Asus",
-    discount: "8% OFF",
-    rating: 5,
-    reviews: 298,
-    category: 'Laptop',
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-5",
-    name: "Acer Swift 3",
-    price: 65000,
-    rentPrice: 3500,
-    specs: "Intel Core i5 12th Gen, 8GB RAM, 512GB SSD",
-    description: "Affordable and portable laptop for everyday use",
-    image: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=600&h=400&fit=crop",
-    brand: "Acer",
-    rating: 4,
-    reviews: 167,
-    category: 'Laptop',
-    condition: 'New'
-  },
-  {
-    id: "laptop-new-6",
-    name: "MSI Stealth 15M",
-    price: 125000,
-    rentPrice: 6500,
-    specs: "Intel Core i7 12th Gen, 16GB RAM, 512GB SSD, RTX 3060",
-    description: "Slim gaming laptop with powerful performance",
-    image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=600&h=400&fit=crop",
-    brand: "MSI",
-    rating: 4,
-    reviews: 134,
-    category: 'Laptop',
-    condition: 'New'
-  }
-];
-
-// Static iPhone data
-const staticIPhones: Product[] = [
-  {
-    id: "iphone-15-pro-max",
-    name: "iPhone 15 Pro Max",
-    brand: "Apple",
-    price: 159900,
-    specs: "A17 Pro chip, 256GB",
-    description: "The ultimate iPhone with titanium design and advanced camera system",
-    image: "/iphone-15-pro-max.webp",
-    discount: "10% OFF",
-    rating: 5,
-    reviews: 342,
-    category: 'iPhone',
-    condition: 'New'
-  },
-  {
-    id: "iphone-15-pro",
-    name: "iPhone 15 Pro",
-    brand: "Apple",
-    price: 134900,
-    specs: "A17 Pro chip, 128GB",
-    description: "Pro performance in a more compact size",
-    image: "/iphone-15-pro.webp",
-    rating: 5,
-    reviews: 289,
-    category: 'iPhone',
-    condition: 'New'
-  },
-  {
-    id: "iphone-15",
-    name: "iPhone 15",
-    brand: "Apple",
-    price: 79900,
-    specs: "A16 Bionic, 128GB",
-    description: "Dynamic Island and advanced dual-camera system",
-    image: "/iphone-15.webp",
-    rating: 4,
-    reviews: 456,
-    category: 'iPhone',
-    condition: 'New'
-  },
-  {
-    id: "iphone-15-plus",
-    name: "iPhone 15 Plus",
-    brand: "Apple",
-    price: 89900,
-    specs: "A16 Bionic, 128GB",
-    description: "Larger display with all-day battery life",
-    image: "/iphone-15plus.webp",
-    rating: 4,
-    reviews: 234,
-    category: 'iPhone',
-    condition: 'New'
-  },
-  {
-    id: "iphone-14-pro",
-    name: "iPhone 14 Pro",
-    brand: "Apple",
-    price: 109900,
-    specs: "A16 Bionic, 128GB",
-    description: "Previous generation Pro with exceptional performance",
-    image: "/iphone-14-pro.webp",
-    discount: "15% OFF",
-    rating: 5,
-    reviews: 567,
-    category: 'iPhone',
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-14",
-    name: "iPhone 14",
-    brand: "Apple",
-    price: 69900,
-    specs: "A15 Bionic, 128GB",
-    description: "Powerful performance at a great value",
-    image: "/iphone-14.webp",
-    rating: 4,
-    reviews: 678,
-    category: 'iPhone',
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-13",
-    name: "iPhone 13",
-    brand: "Apple",
-    price: 59900,
-    specs: "A15 Bionic, 128GB",
-    description: "Still powerful, incredible value",
-    image: "/iphone-13.webp",
-    discount: "20% OFF",
-    rating: 4,
-    reviews: 892,
-    category: 'iPhone',
-    condition: 'Refurbished'
-  },
-  {
-    id: "iphone-se-2022",
-    name: "iPhone SE (2022)",
-    brand: "Apple",
-    price: 43900,
-    specs: "A15 Bionic, 64GB",
-    description: "Classic design with modern power",
-    image: "/iphone-se.webp",
-    rating: 4,
-    reviews: 445,
-    category: 'iPhone',
-    condition: 'Refurbished'
-  }
-];
-
 const ProductGrid = () => {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>([]);
@@ -317,35 +116,23 @@ const ProductGrid = () => {
   // Available brands for filter
   const brands = ["Dell", "Apple", "Lenovo", "HP", "Asus", "Acer", "MSI", "Samsung"];
 
-  // Fetch laptops from backend API and combine with iPhones
+  // Fetch all products from backend API
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         setLoading(true);
 
-        // Validate cached data has new fields, clear if outdated
-        let cachedLaptops = localStorage.getItem('laptops');
-        if (cachedLaptops) {
-          try {
-            const laptopsData = JSON.parse(cachedLaptops);
-            if (laptopsData.length > 0 && (!laptopsData[0].category || !laptopsData[0].condition)) {
-              console.log("Clearing outdated cache...");
-              localStorage.removeItem('laptops');
-              cachedLaptops = null; // Clear the reference
-            }
-          } catch (e) {
-            localStorage.removeItem('laptops');
-            cachedLaptops = null;
-          }
-        }
+        // Check for cached products
+        let cachedProducts = localStorage.getItem('products');
 
-        const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://api.auratechservices.in';
+        const baseUrl = 'http://localhost:3000';
+        const apiEndpoint = `${baseUrl}/api/products?page=1&limit=20&sortBy=createdAt&sortOrder=desc`;
 
-        // Try to fetch with timeout and better error handling
+        // Try to fetch with timeout
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 second timeout
 
-        const response = await fetch(`${baseUrl}/api/laptops`, {
+        const response = await fetch(apiEndpoint, {
           signal: controller.signal,
           mode: 'cors',
           credentials: 'omit',
@@ -354,25 +141,17 @@ const ProductGrid = () => {
           },
         }).catch(error => {
           // If fetch fails and we have cached data, use it silently
-          if (cachedLaptops) {
-            const laptopsData = JSON.parse(cachedLaptops);
-            // Ensure cached laptops have category and condition properties
-            const normalizedLaptops = laptopsData.map((laptop: any) => ({
-              ...laptop,
-              category: laptop.category || 'Laptop',
-              condition: laptop.condition || 'Refurbished'
-            }));
-            const allProducts = [...normalizedLaptops, ...staticNewLaptops, ...staticIPhones];
-            setProducts(allProducts);
-            if (allProducts.length > 0) {
-              const prices = allProducts.map((product: Product) => product.price);
+          if (cachedProducts) {
+            const productsData = JSON.parse(cachedProducts);
+            setProducts(productsData);
+            if (productsData.length > 0) {
+              const prices = productsData.map((product: Product) => product.price);
               setPriceRange([Math.min(...prices), Math.max(...prices)]);
             }
-            console.log("Using cached laptop data");
+            console.log("Using cached products data");
             return null;
           }
-          // Only log error if we don't have fallback
-          console.warn("Network error, using fallback data:", error.message);
+          console.warn("Network error:", error.message);
           throw error;
         });
 
@@ -384,148 +163,101 @@ const ProductGrid = () => {
 
         if (!response.ok) throw new Error(`API error: ${response.status}`);
 
-        const backendLaptops = await response.json();
+        const responseData = await response.json();
+
+        // Debug: Log the raw response
+        console.log('🔍 Raw API Response:', responseData);
+        console.log('🔍 Response type:', typeof responseData);
+        console.log('🔍 Is Array?:', Array.isArray(responseData));
+
+        // Handle different response structures
+        // The API might return { data: [...] }, { products: [...] }, or just [...]
+        let backendProducts = responseData;
+        if (responseData.data && Array.isArray(responseData.data)) {
+          backendProducts = responseData.data;
+          console.log('✅ Using responseData.data');
+        } else if (responseData.products && Array.isArray(responseData.products)) {
+          backendProducts = responseData.products;
+          console.log('✅ Using responseData.products');
+        } else if (!Array.isArray(responseData)) {
+          console.error('❌ Unexpected API response structure:', responseData);
+          throw new Error('API response is not an array');
+        }
+
+        console.log('📦 Backend Products Count:', backendProducts.length);
+        console.log('📦 First Product from Backend:', backendProducts[0]);
 
         // Transform backend data to match our Product interface
-        const transformedLaptops: Product[] = backendLaptops.map((laptop: any) => ({
-          id: laptop.id || laptop._id,
-          price: laptop.price,
-          rentPrice: laptop.rentPrice,
-          name: laptop.name,
-          specs: `${laptop.processor || ''} ${laptop.ram || ''} ${laptop.storage || ''}`.trim(),
-          description: laptop.description || `${laptop.category || 'Premium'} laptop with ${laptop.display || 'high-quality display'}`,
-          image: laptop.image,
-          brand: laptop.brand || 'Unknown',
-          discount: laptop.discount,
-          rating: laptop.rating || 4.5,
-          reviews: laptop.reviews || Math.floor(Math.random() * 500) + 100,
-          category: 'Laptop' as const,
-          condition: 'Refurbished' as const,
-          // Additional fields from backend
-          ram: laptop.ram,
-          storage: laptop.storage,
-          graphics: laptop.graphic,
-          display: laptop.display,
-          processor: laptop.processor,
-        }));
+      // Transform backend data to match our Product interface
+const transformedProducts: Product[] = backendProducts.map((product: any) => {
+  // Get the primary image or first image from the images array
+  const primaryImage = product.images?.find((img: any) => img.isPrimary) || product.images?.[0];
+  let imageUrl = primaryImage?.imageUrl || '';
 
-        // Store ONLY the backend laptops (6 laptops)
-        localStorage.setItem('laptops', JSON.stringify(transformedLaptops));
+  // Debug: Log what we're getting from backend
+  if (!imageUrl) {
+    console.warn('Product has no image:', product.name, product);
+  }
 
-        // Combine refurbished laptops from API, new static laptops, and iPhones
-        const allProducts = [...transformedLaptops, ...staticNewLaptops, ...staticIPhones];
-        console.log(`Loaded ${transformedLaptops.length} refurbished laptops (API), ${staticNewLaptops.length} new laptops (static), and ${staticIPhones.length} iPhones`);
-        console.log('Sample API laptop:', transformedLaptops[0]);
-        console.log('Sample new laptop:', staticNewLaptops[0]);
-        console.log('Sample iPhone:', staticIPhones[0]);
-        setProducts(allProducts);
+  // If image is a relative path, make it absolute with backend URL
+  if (imageUrl && imageUrl.startsWith('/')) {
+    imageUrl = `${baseUrl}${imageUrl}`;
+  }
+
+  // If still no valid image URL, use placeholder
+  if (!imageUrl) {
+    imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+  }
+
+  // Handle reviews - it might be an array or a number
+  let reviewsCount = 0;
+  if (Array.isArray(product.reviews)) {
+    reviewsCount = product.reviews.length;
+  } else if (typeof product.reviews === 'number') {
+    reviewsCount = product.reviews;
+  } else {
+    reviewsCount = Math.floor(Math.random() * 500) + 100;
+  }
+
+  return {
+    id: product.id || product._id,
+    price: parseFloat(product.price) || 0,
+    rentPrice: parseFloat(product.rentPrice || product.dailyRentalPrice) || undefined, // Also check dailyRentalPrice
+    name: product.name,
+    specs: product.specs || Object.entries(product.specifications || {})
+      .map(([key, value]) => `${value}`)
+      .join(' ')
+      .trim() || 'No specifications',
+    description: product.description || `Premium ${product.category} product`,
+    image: imageUrl,
+    brand: product.brand || 'Unknown',
+    discount: product.discount,
+    rating: product.rating || 4.5,
+    reviews: reviewsCount,
+    category: product.type === 'laptop' ? 'Laptop' : 'iPhone', // Map 'phone' to 'iPhone'
+    condition: product.condition === 'new' ? 'New' : 'Refurbished',
+  };
+});
+
+        // Store products in localStorage
+        localStorage.setItem('products', JSON.stringify(transformedProducts));
+
+        console.log(`Loaded ${transformedProducts.length} products from backend API`);
+        console.log('Sample product with image URL:', transformedProducts[0]);
+        console.log('First 3 product images:', transformedProducts.slice(0, 3).map(p => ({ name: p.name, image: p.image })));
+        setProducts(transformedProducts);
 
         // Set price range based on actual data
-        if (allProducts.length > 0) {
-          const prices = allProducts.map((product: Product) => product.price);
+        if (transformedProducts.length > 0) {
+          const prices = transformedProducts.map((product: Product) => product.price);
           const minPrice = Math.min(...prices);
           const maxPrice = Math.max(...prices);
           setPriceRange([minPrice, maxPrice]);
         }
       } catch (error) {
-        // Silently use fallback data - no need to alarm the user
-        console.log("Using fallback product data");
-
-        // Fallback to the 6 laptops we know exist in the backend
-        const fallbackLaptops: Product[] = [
-          {
-            id: "68f280cba2b837a56b8db3db",
-            name: "MacBook Pro A2141",
-            price: 39999,
-            rentPrice: 3999,
-            specs: "i9 9Th Gen 16GB 1TB SSD",
-            description: "Premium laptop with 16 inch Retina display",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/5fdbf04c-9bb6-439d-823e-b4b2fce586fa-macA2141.png",
-            brand: "Apple",
-            rating: 4.8,
-            reviews: 250,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          },
-          {
-            id: "68c70fe7336b2b58e6f60127",
-            name: "Lenovo ThinkPad T490",
-            price: 18500,
-            specs: "I7 16GB 256GB SSD",
-            description: "Premium laptop with 14-inch TouchScreen",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/ad73582c-cca4-477a-9524-e91c8749133c-fe0e57aa-f914-4782-9b36-b6e715147395.jpeg",
-            brand: "Lenovo",
-            rating: 4.5,
-            reviews: 180,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          },
-          {
-            id: "687fc53177762cf03c7697a1",
-            name: "Refurbished HP EliteBook 840 G8",
-            price: 28000,
-            rentPrice: 2800,
-            specs: "Core i5 11th Gen",
-            description: "Business/Enterprise laptop",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/02aee89b-a17e-4f90-95f3-adbd9269e3a1-EliteBook%20840%20G8%20Notebook.jpg",
-            brand: "HP",
-            rating: 4.6,
-            reviews: 210,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          },
-          {
-            id: "687fc53177762cf03c7697a2",
-            name: "Refurbished Dell Latitude 7310",
-            price: 22000,
-            specs: "Intel i5 8GB RAM 256GB SSD",
-            description: "Premium business laptop",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/d6dbe694-80ee-420b-aa29-4cc521927b50-7310.jpg",
-            brand: "Dell",
-            rating: 4.4,
-            reviews: 150,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          },
-          {
-            id: "687fc53177762cf03c7697a3",
-            name: "Refurbished Dell Latitude 7310",
-            price: 21500,
-            specs: "Intel i5 8GB RAM 256GB SSD",
-            description: "Premium business laptop",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/c7d141f5-4836-41c4-a19c-1fbaa075e9ef-7310.jpg",
-            brand: "Dell",
-            rating: 4.4,
-            reviews: 145,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          },
-          {
-            id: "687fc53177762cf03c7697a4",
-            name: "MacBook Air M1",
-            price: 37999,
-            rentPrice: 3500,
-            specs: "M1 Chip 8GB RAM 256GB SSD",
-            description: "Ultra-portable laptop with incredible performance",
-            image: "https://slide-images-aura.s3.ap-south-1.amazonaws.com/fe99c5cf-15f0-4ec9-b377-2a7915866ce5-Apple%20MacBook%20Air%20M1.jpg",
-            brand: "Apple",
-            rating: 4.9,
-            reviews: 320,
-            category: 'Laptop',
-            condition: 'Refurbished'
-          }
-        ];
-
-        // Combine fallback refurbished laptops, new static laptops, and iPhones
-        const allProducts = [...fallbackLaptops, ...staticNewLaptops, ...staticIPhones];
-        console.log(`Using fallback: ${fallbackLaptops.length} refurbished laptops, ${staticNewLaptops.length} new laptops, and ${staticIPhones.length} iPhones`);
-        console.log('Sample fallback laptop:', fallbackLaptops[0]);
-        console.log('Sample new laptop:', staticNewLaptops[0]);
-        localStorage.setItem('laptops', JSON.stringify(fallbackLaptops));
-        setProducts(allProducts);
-
-        const prices = allProducts.map((product: Product) => product.price);
-        setPriceRange([Math.min(...prices), Math.max(...prices)]);
+        console.error("Error fetching products:", error);
+        // Set empty products array on error
+        setProducts([]);
       } finally {
         setLoading(false);
       }
@@ -833,7 +565,7 @@ const ProductGrid = () => {
                   {/* Image with Heart Icon */}
                   <div className="relative h-56 md:h-72 bg-gray-100">
                     <Image
-                      src={product.image}
+                      src={product.image || 'https://via.placeholder.com/400x300?text=No+Image'}
                       alt={product.name}
                       fill
                       className={product.category === 'iPhone' ? 'object-cover' : 'object-contain p-4'}
