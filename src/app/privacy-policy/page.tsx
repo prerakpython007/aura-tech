@@ -23,38 +23,26 @@ const PrivacyPolicy = () => {
     {
       icon: User,
       title: "Personal Information",
-      items: ["Name", "Email", "Phone", "Address"],
-      color: "blue"
+      items: ["Name", "Email", "Phone", "Address"]
     },
     {
       icon: FileText,
       title: "Rental Information",
-      items: ["ID Proof", "Rental History", "Payment Details"],
-      color: "green"
+      items: ["ID Proof", "Rental History", "Payment Details"]
     },
     {
       icon: Database,
       title: "Device Information",
-      items: ["Device Type", "Serial Numbers", "Repair History"],
-      color: "purple"
+      items: ["Device Type", "Serial Numbers", "Repair History"]
     },
     {
       icon: Server,
       title: "Technical Data",
-      items: ["IP Address", "Browser Type", "Usage Analytics"],
-      color: "orange"
+      items: ["IP Address", "Browser Type", "Usage Analytics"]
     }
   ];
 
-  const getColorClasses = (color: string) => {
-    const colors = {
-      blue: "from-[#2053db] to-[#5688fb]",
-      green: "from-[#2053db] to-[#5688fb]",
-      purple: "from-[#2053db] to-[#5688fb]",
-      orange: "from-[#2053db] to-[#5688fb]"
-    };
-    return colors[color as keyof typeof colors] || colors.blue;
-  };
+
 
   return (
     <main className="min-h-screen bg-gray-100 pt-28 pb-16 px-4">
@@ -159,21 +147,23 @@ const PrivacyPolicy = () => {
                   <h2 className="text-3xl font-bold text-gray-900">Information We Collect</h2>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-6 mb-8">
+                <div className="space-y-4 mb-8">
                   {dataTypes.map((type, index) => (
-                    <div key={index} className="bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md transition-shadow duration-300">
-                      <div className={`w-12 h-12 ${getColorClasses(type.color)} rounded-xl flex items-center justify-center mb-4`}>
-                        <type.icon className="w-6 h-6 text-white" />
+                    <div key={index} className="group bg-white rounded-2xl p-6 border border-gray-200 shadow-sm hover:shadow-md hover:border-blue-200 transition-all duration-300 flex flex-col md:flex-row gap-6 items-start md:items-center">
+                      <div className="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center flex-shrink-0 group-hover:bg-[#2053db] transition-colors duration-300">
+                        <type.icon className="w-7 h-7 text-[#2053db] group-hover:text-white transition-colors duration-300" />
                       </div>
-                      <h3 className="font-semibold text-gray-900 mb-3">{type.title}</h3>
-                      <ul className="space-y-2">
-                        {type.items.map((item, itemIndex) => (
-                          <li key={itemIndex} className="flex items-center gap-2 text-sm text-gray-600">
-                            <div className={`w-1.5 h-1.5 rounded-full bg-[#2053db]`}></div>
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
+
+                      <div className="flex-1">
+                        <h3 className="font-bold text-lg text-gray-900 mb-3 group-hover:text-[#2053db] transition-colors duration-300">{type.title}</h3>
+                        <div className="flex flex-wrap gap-2">
+                          {type.items.map((item, itemIndex) => (
+                            <span key={itemIndex} className="px-3 py-1 bg-gray-50 text-gray-600 text-sm rounded-full border border-gray-100 group-hover:bg-blue-50 group-hover:text-[#2053db] group-hover:border-blue-100 transition-all duration-300">
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
                     </div>
                   ))}
                 </div>
