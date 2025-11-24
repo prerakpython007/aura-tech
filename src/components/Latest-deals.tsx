@@ -54,11 +54,11 @@ const LatestDeals = () => {
         {/* Section Header */}
         <div className="text-center mb-6 md:mb-10">
           <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
-            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
-            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
               Latest <span className="text-[#2053db]">Deals</span>
             </h2>
-            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
           </div>
           <p className="text-xs md:text-sm lg:text-base text-gray-600">
             Grab the hottest deals on laptops and iPhones
@@ -73,9 +73,8 @@ const LatestDeals = () => {
               <button
                 onClick={handlePrevious}
                 disabled={currentIndex === 0}
-                className={`absolute left-0 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-4 z-10 p-2 md:p-3 bg-white rounded-full hover:bg-gray-100 transition-all ${
-                  currentIndex === 0 ? "opacity-40 cursor-not-allowed" : "shadow-lg"
-                }`}
+                className={`absolute left-0 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-4 z-10 p-2 md:p-3 bg-white rounded-full hover:bg-gray-100 transition-all ${currentIndex === 0 ? "opacity-40 cursor-not-allowed" : "shadow-lg"
+                  }`}
               >
                 <ChevronLeft className="w-4 h-4 md:w-6 md:h-6 text-gray-700" />
               </button>
@@ -83,11 +82,10 @@ const LatestDeals = () => {
               <button
                 onClick={handleNext}
                 disabled={currentIndex >= dealBanners.length - 1}
-                className={`absolute right-0 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-4 z-10 p-2 md:p-3 bg-white rounded-full hover:bg-gray-100 transition-all ${
-                  currentIndex >= dealBanners.length - 1
+                className={`absolute right-0 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-4 z-10 p-2 md:p-3 bg-white rounded-full hover:bg-gray-100 transition-all ${currentIndex >= dealBanners.length - 1
                     ? "opacity-40 cursor-not-allowed"
                     : "shadow-lg"
-                }`}
+                  }`}
               >
                 <ChevronRight className="w-4 h-4 md:w-6 md:h-6 text-gray-700" />
               </button>
@@ -132,11 +130,10 @@ const LatestDeals = () => {
                 <button
                   key={index}
                   onClick={() => setCurrentIndex(index)}
-                  className={`h-1.5 md:h-2 rounded-full transition-all ${
-                    currentIndex === index
+                  className={`h-1.5 md:h-2 rounded-full transition-all ${currentIndex === index
                       ? "w-5 md:w-6 bg-[#2053db]"
                       : "w-1.5 md:w-2 bg-gray-400 hover:bg-gray-500"
-                  }`}
+                    }`}
                   aria-label={`Go to slide ${index + 1}`}
                 />
               ))}

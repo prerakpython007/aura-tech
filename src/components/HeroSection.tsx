@@ -8,41 +8,41 @@ const HeroSection = () => {
   const [isExiting, setIsExiting] = useState(false);
 
   const images = [
-    { 
-      src: "/heroiphone2.png", 
-      alt: "iPhone", 
-      size: "max-w-xs lg:max-w-md", 
-      position: "pt-32 lg:pt-40" 
+    {
+      src: "/heroiphone2.png",
+      alt: "iPhone",
+      size: "max-w-xs lg:max-w-md",
+      position: "pt-32 lg:pt-40"
     },
-    { 
-      src: "/heroLaptop.png", 
-      alt: "Laptop", 
-      size: "max-w-lg lg:max-w-2xl", 
-      position: "pt-28 lg:pt-36" 
+    {
+      src: "/heroLaptop.png",
+      alt: "Laptop",
+      size: "max-w-lg lg:max-w-2xl",
+      position: "pt-28 lg:pt-36"
     },
-    { 
-      src: "/herogaminglaptop.png", 
-      alt: "Gaming Laptop", 
-      size: "max-w-xl lg:max-w-4xl", 
-      position: "pt-24 lg:pt-32" 
+    {
+      src: "/herogaminglaptop.png",
+      alt: "Gaming Laptop",
+      size: "max-w-xl lg:max-w-4xl",
+      position: "pt-24 lg:pt-32"
     },
-     { 
-      src: "/heroiphonesall.png", 
-      alt: "Gaming Laptop", 
-      size: "max-w-xl lg:max-w-4xl", 
-      position: "pt-24 lg:pt-32" 
+    {
+      src: "/heroiphonesall.png",
+      alt: "Gaming Laptop",
+      size: "max-w-xl lg:max-w-4xl",
+      position: "pt-24 lg:pt-32"
     },
-     { 
-      src: "/herolaptop2.png", 
-      alt: "Gaming Laptop", 
-      size: "max-w-xl lg:max-w-4xl", 
-      position: "pt-24 lg:pt-32" 
+    {
+      src: "/herolaptop2.png",
+      alt: "Gaming Laptop",
+      size: "max-w-xl lg:max-w-4xl",
+      position: "pt-24 lg:pt-32"
     },
-     { 
-      src: "/heroiphonecenter.png", 
-      alt: "Gaming Laptop", 
-      size: "max-w-xl lg:max-w-4xl", 
-      position: "pt-24 lg:pt-32" 
+    {
+      src: "/heroiphonecenter.png",
+      alt: "Gaming Laptop",
+      size: "max-w-xl lg:max-w-4xl",
+      position: "pt-24 lg:pt-32"
     },
   ];
 
@@ -118,7 +118,7 @@ const HeroSection = () => {
               <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
             </linearGradient>
           </defs>
-          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1)" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1)" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {/* Second arrow head with fade */}
         <svg className="w-[1200px] h-[600px] lg:w-[2400px] lg:h-[1200px] -mt-[500px] lg:-mt-[1000px]" viewBox="0 0 200 100" fill="none">
@@ -129,7 +129,7 @@ const HeroSection = () => {
               <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
             </linearGradient>
           </defs>
-          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2)" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2)" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
 
@@ -194,20 +194,15 @@ const HeroSection = () => {
         </p>
 
         {/* Center blob with buttons - Made smaller */}
-        <div className="w-[85%] sm:w-[200px] lg:w-[250px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
+        <div className="w-[85%] sm:w-[200px] lg:w-[230px] h-10 md:h-10 lg:h-12 bg-[#5688fb] rounded-full absolute left-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center gap-2 md:gap-2 lg:gap-3 px-2 sm:px-0">
           <button
             onClick={handleBuyNow}
-            className="group relative px-10 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs md:text-xs lg:text-sm"
+            className="group relative px-10 md:px-3 lg:px-16 py-1.5 md:py-1 lg:py-2 bg-white/55 hover:bg-[#165cff] font-bold text-black hover:text-white transition-all duration-300 shadow-lg border border-white rounded-full text-xs md:text-xs lg:text-sm"
           >
-            <span className="relative z-10">Buy Now</span>
+            <span className="relative z-10">Explore Now</span>
           </button>
 
-          <button
-            onClick={handleRentNow}
-            className="group relative px-10 md:px-3 lg:px-6 py-1.5 md:py-1 lg:py-2 bg-white hover:bg-[#165cff] text-black font-bold rounded-full transition-all duration-300 shadow-lg text-xs md:text-xs lg:text-sm"
-          >
-            <span className="relative z-10 group-hover:text-white transition-colors duration-500">Rent Now</span>
-          </button>
+
         </div>
 
         <p className="text-white font-medium text-[8px] md:text-xs whitespace-nowrap hidden sm:block">

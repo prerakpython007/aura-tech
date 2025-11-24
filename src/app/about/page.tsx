@@ -136,8 +136,8 @@ const AboutPage = () => {
         <div className="absolute inset-0 pointer-events-none">
           {/* Floating Circles */}
           <div className="absolute top-10 md:top-20 left-5 md:left-10 w-40 h-40 md:w-72 md:h-72 bg-blue-400/10 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-10 md:bottom-20 right-5 md:right-10 w-52 h-52 md:w-96 md:h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-          <div className="absolute top-1/2 left-1/3 w-32 h-32 md:w-64 md:h-64 bg-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+          <div className="absolute bottom-10 md:bottom-20 right-5 md:right-10 w-52 h-52 md:w-96 md:h-96 bg-blue-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+          <div className="absolute top-1/2 left-1/3 w-32 h-32 md:w-64 md:h-64 bg-cyan-400/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }}></div>
         </div>
 
         <div className="relative z-10 grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-20 items-center">
@@ -328,9 +328,13 @@ const AboutPage = () => {
       {/* Stats Section */}
       <section ref={statsRef} className="bg-gray-50 py-12 md:py-16 lg:py-20 mb-16 md:mb-24 lg:mb-32">
         <div className="max-w-6xl mx-auto px-3 md:px-4 text-center">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-4 md:mb-6">
-            Our Impact in <span className="text-[#2053db]">Numbers</span>
-          </h2>
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-4 md:mb-6">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+              Our Impact in <span className="text-[#2053db]">Numbers</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-base md:text-lg lg:text-xl text-gray-600 mb-10 md:mb-12 lg:mb-16 max-w-3xl mx-auto">
             Join thousands of satisfied customers who have found their perfect device with Aura Tech
           </p>
@@ -361,9 +365,13 @@ const AboutPage = () => {
       {/* Our Story Timeline */}
       <section ref={timelineRef} className="max-w-7xl mx-auto px-3 md:px-4 mb-16 md:mb-24 lg:mb-32">
         <div className="text-center mb-12 md:mb-16 lg:mb-20">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-            Our <span className="text-[#2053db]">Story</span>
-          </h2>
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+              Our <span className="text-[#2053db]">Story</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-base md:text-lg lg:text-xl text-gray-600">The journey that shaped Aura Tech</p>
         </div>
 
@@ -384,9 +392,8 @@ const AboutPage = () => {
             {timeline.map((item, index) => (
               <div
                 key={index}
-                className={`relative flex flex-col md:flex-row items-center gap-6 md:gap-8 ${
-                  index % 2 === 0 ? "md:flex-row-reverse" : ""
-                }`}
+                className={`relative flex flex-col md:flex-row items-center gap-6 md:gap-8 ${index % 2 === 0 ? "md:flex-row-reverse" : ""
+                  }`}
               >
                 {/* Year Badge */}
                 <div className="absolute left-6 md:left-8 lg:left-1/2 transform lg:-translate-x-1/2 -translate-y-1/2 z-10">
@@ -423,9 +430,13 @@ const AboutPage = () => {
       <section className="bg-gray-50 py-12 md:py-16 lg:py-20 mb-16 md:mb-24 lg:mb-32">
         <div className="max-w-7xl mx-auto px-3 md:px-4">
           <div className="text-center mb-10 md:mb-12 lg:mb-16">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-              Our <span className="text-[#2053db]">Values</span>
-            </h2>
+            <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+              <div className="w-12 h-0.5 bg-[#2053db]"></div>
+              <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+                Our <span className="text-[#2053db]">Values</span>
+              </h2>
+              <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            </div>
             <p className="text-base md:text-lg lg:text-xl text-gray-600">What makes us different</p>
           </div>
 
@@ -457,9 +468,13 @@ const AboutPage = () => {
       <section className="w-full bg-white py-12 md:py-16 lg:py-20 mb-16 md:mb-24 lg:mb-32">
         <div className="max-w-7xl mx-auto px-3 md:px-4">
           <div className="text-center mb-10 md:mb-12 lg:mb-16">
-            <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-              What Our <span className="text-[#2053db]">Customers</span> Say
-            </h2>
+            <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+              <div className="w-12 h-0.5 bg-[#2053db]"></div>
+              <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+                What Our <span className="text-[#2053db]">Customers</span> Say
+              </h2>
+              <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            </div>
             <p className="text-base md:text-lg lg:text-xl text-gray-600">Real experiences from our amazing community</p>
           </div>
 
@@ -612,9 +627,13 @@ const AboutPage = () => {
       {/* FAQ Section */}
       <section className="max-w-4xl mx-auto px-3 md:px-4 py-12 md:py-16 lg:py-20 mb-16 md:mb-24 lg:mb-32">
         <div className="text-center mb-10 md:mb-12 lg:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-            Frequently Asked <span className="text-[#2053db]">Questions</span>
-          </h2>
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+              Frequently Asked <span className="text-[#2053db]">Questions</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-base md:text-lg lg:text-xl text-gray-600">Everything you need to know about Aura Tech</p>
         </div>
 
@@ -653,9 +672,13 @@ const AboutPage = () => {
       {/* Why Choose Us Grid */}
       <section className="max-w-6xl mx-auto px-3 md:px-4 py-12 md:py-16 lg:py-20 mb-16 md:mb-24 lg:mb-32">
         <div className="text-center mb-10 md:mb-12 lg:mb-16">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-gray-900 mb-3 md:mb-4">
-            Why Choose <span className="text-[#2053db]">Aura Tech</span>
-          </h2>
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+              Why Choose <span className="text-[#2053db]">Aura Tech</span>
+            </h2>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-base md:text-lg lg:text-xl text-gray-600">The advantages that set us apart</p>
         </div>
 
@@ -692,7 +715,7 @@ const AboutPage = () => {
                 <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
               </linearGradient>
             </defs>
-            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1-about)" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1-about)" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
           {/* Second arrow head with fade */}
           <svg className="w-[800px] md:w-[1200px] lg:w-[1600px] h-[400px] md:h-[600px] lg:h-[800px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -mt-[325px] md:-mt-[450px] lg:-mt-[650px]" viewBox="0 0 200 100" fill="none">
@@ -703,7 +726,7 @@ const AboutPage = () => {
                 <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.5 }} />
               </linearGradient>
             </defs>
-            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2-about)" strokeLinecap="round" strokeLinejoin="round"/>
+            <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2-about)" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </div>
 

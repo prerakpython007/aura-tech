@@ -125,7 +125,7 @@ const ProductGrid = () => {
         // Check for cached products
         let cachedProducts = localStorage.getItem('products');
 
-        const baseUrl = 'http://localhost:3000';
+        const baseUrl = process.env.NEXT_PUBLIC_API_URL;
         const apiEndpoint = `${baseUrl}/api/products?page=1&limit=20&sortBy=createdAt&sortOrder=desc`;
 
         // Try to fetch with timeout
@@ -188,56 +188,56 @@ const ProductGrid = () => {
         console.log('📦 First Product from Backend:', backendProducts[0]);
 
         // Transform backend data to match our Product interface
-      // Transform backend data to match our Product interface
-const transformedProducts: Product[] = backendProducts.map((product: any) => {
-  // Get the primary image or first image from the images array
-  const primaryImage = product.images?.find((img: any) => img.isPrimary) || product.images?.[0];
-  let imageUrl = primaryImage?.imageUrl || '';
+        // Transform backend data to match our Product interface
+        const transformedProducts: Product[] = backendProducts.map((product: any) => {
+          // Get the primary image or first image from the images array
+          const primaryImage = product.images?.find((img: any) => img.isPrimary) || product.images?.[0];
+          let imageUrl = primaryImage?.imageUrl || '';
 
-  // Debug: Log what we're getting from backend
-  if (!imageUrl) {
-    console.warn('Product has no image:', product.name, product);
-  }
+          // Debug: Log what we're getting from backend
+          if (!imageUrl) {
+            console.warn('Product has no image:', product.name, product);
+          }
 
-  // If image is a relative path, make it absolute with backend URL
-  if (imageUrl && imageUrl.startsWith('/')) {
-    imageUrl = `${baseUrl}${imageUrl}`;
-  }
+          // If image is a relative path, make it absolute with backend URL
+          if (imageUrl && imageUrl.startsWith('/')) {
+            imageUrl = `${baseUrl}${imageUrl}`;
+          }
 
-  // If still no valid image URL, use placeholder
-  if (!imageUrl) {
-    imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
-  }
+          // If still no valid image URL, use placeholder
+          if (!imageUrl) {
+            imageUrl = 'https://via.placeholder.com/400x300?text=No+Image';
+          }
 
-  // Handle reviews - it might be an array or a number
-  let reviewsCount = 0;
-  if (Array.isArray(product.reviews)) {
-    reviewsCount = product.reviews.length;
-  } else if (typeof product.reviews === 'number') {
-    reviewsCount = product.reviews;
-  } else {
-    reviewsCount = Math.floor(Math.random() * 500) + 100;
-  }
+          // Handle reviews - it might be an array or a number
+          let reviewsCount = 0;
+          if (Array.isArray(product.reviews)) {
+            reviewsCount = product.reviews.length;
+          } else if (typeof product.reviews === 'number') {
+            reviewsCount = product.reviews;
+          } else {
+            reviewsCount = Math.floor(Math.random() * 500) + 100;
+          }
 
-  return {
-    id: product.id || product._id,
-    price: parseFloat(product.price) || 0,
-    rentPrice: parseFloat(product.rentPrice || product.dailyRentalPrice) || undefined, // Also check dailyRentalPrice
-    name: product.name,
-    specs: product.specs || Object.entries(product.specifications || {})
-      .map(([key, value]) => `${value}`)
-      .join(' ')
-      .trim() || 'No specifications',
-    description: product.description || `Premium ${product.category} product`,
-    image: imageUrl,
-    brand: product.brand || 'Unknown',
-    discount: product.discount,
-    rating: product.rating || 4.5,
-    reviews: reviewsCount,
-    category: product.type === 'laptop' ? 'Laptop' : 'iPhone', // Map 'phone' to 'iPhone'
-    condition: product.condition === 'new' ? 'New' : 'Refurbished',
-  };
-});
+          return {
+            id: product.id || product._id,
+            price: parseFloat(product.price) || 0,
+            rentPrice: parseFloat(product.rentPrice || product.dailyRentalPrice) || undefined, // Also check dailyRentalPrice
+            name: product.name,
+            specs: product.specs || Object.entries(product.specifications || {})
+              .map(([key, value]) => `${value}`)
+              .join(' ')
+              .trim() || 'No specifications',
+            description: product.description || `Premium ${product.category} product`,
+            image: imageUrl,
+            brand: product.brand || 'Unknown',
+            discount: product.discount,
+            rating: product.rating || 4.5,
+            reviews: reviewsCount,
+            category: product.type === 'laptop' ? 'Laptop' : 'iPhone', // Map 'phone' to 'iPhone'
+            condition: product.condition === 'new' ? 'New' : 'Refurbished',
+          };
+        });
 
         // Store products in localStorage
         localStorage.setItem('products', JSON.stringify(transformedProducts));
@@ -396,11 +396,12 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
         {/* Section Header */}
         <div className="text-center mb-6 md:mb-12">
           <div className="flex items-center justify-center gap-2 md:gap-4 mb-3 md:mb-4">
-            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
             <h2 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
               Our <span className="text-[#2053db]">Products</span>
             </h2>
-            <div className="w-6 md:w-12 h-0.5 bg-[#2053db]"></div>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
           </div>
           <p className="text-gray-600 text-xs md:text-base lg:text-lg max-w-2xl mx-auto px-4">Discover our wide range of premium laptops and iPhones</p>
         </div>
@@ -429,6 +430,38 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
           <div className="hidden lg:block lg:w-72 flex-shrink-0">
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
 
+              {/* Search Bar */}
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Search</h3>
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Search products..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#2053db] focus:ring-1 focus:ring-[#2053db] transition-all duration-200"
+                  />
+                  <svg
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              </div>
+
               {/* Category Filter */}
               <div className="mb-6">
                 <h3 className="text-sm font-semibold text-gray-800 mb-3">Category</h3>
@@ -437,11 +470,10 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={category}
                       onClick={() => setSelectedCategory(category)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCategory === category
-                          ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
-                          : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
-                      }`}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCategory === category
+                        ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
+                        : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
+                        }`}
                     >
                       {category}
                     </button>
@@ -457,11 +489,10 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={condition}
                       onClick={() => setSelectedCondition(condition)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCondition === condition
-                          ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
-                          : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
-                      }`}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCondition === condition
+                        ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
+                        : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
+                        }`}
                     >
                       {condition}
                     </button>
@@ -509,20 +540,18 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={rating}
                       onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
-                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
-                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
-                      }`}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
+                        }`}
                     >
                       {/* Star Ratings */}
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map(star => (
                           <Star
                             key={star}
-                            className={`w-4 h-4 ${
-                              star <= rating
-                                ? 'fill-[#2053db] text-[#2053db]'
-                                : 'fill-gray-300 text-gray-300'
-                            }`}
+                            className={`w-4 h-4 ${star <= rating
+                              ? 'fill-[#2053db] text-[#2053db]'
+                              : 'fill-gray-300 text-gray-300'
+                              }`}
                           />
                         ))}
                       </div>
@@ -583,9 +612,8 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                       className="absolute top-4 right-4 p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                     >
                       <svg
-                        className={`w-6 h-6 transition-colors duration-200 ${
-                          favorites.has(product.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
-                        }`}
+                        className={`w-6 h-6 transition-colors duration-200 ${favorites.has(product.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
+                          }`}
                         fill={favorites.has(product.id) ? "currentColor" : "none"}
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -626,11 +654,10 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                           {[1, 2, 3, 4, 5].map(star => (
                             <Star
                               key={star}
-                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${
-                                star <= (product.rating || 0)
-                                  ? 'fill-[#2053db] text-[#2053db]'
-                                  : 'fill-gray-300 text-gray-300'
-                              }`}
+                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${star <= (product.rating || 0)
+                                ? 'fill-[#2053db] text-[#2053db]'
+                                : 'fill-gray-300 text-gray-300'
+                                }`}
                             />
                           ))}
                         </div>
@@ -666,9 +693,8 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
 
                     {/* Stock Status */}
                     <div>
-                      <span className={`inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${
-                        true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                      }`}>
+                      <span className={`inline-flex items-center px-2 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        }`}>
                         {true ? 'In Stock' : 'Out of Stock'}
                       </span>
                     </div>
@@ -735,16 +761,14 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
         <>
           {/* Backdrop */}
           <div
-            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${
-              isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
-            }`}
+            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
+              }`}
             onClick={closeMobileFilters}
           />
 
           {/* Drawer */}
-          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${
-            isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
-          }`}>
+          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
+            }`}>
             {/* Header */}
             <div className="sticky top-0 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between rounded-t-3xl">
               <h2 className="text-lg font-bold text-gray-900">Filters</h2>
@@ -768,11 +792,10 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={category}
                       onClick={() => setSelectedCategory(category)}
-                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCategory === category
-                          ? 'bg-[#2053db] text-white'
-                          : 'bg-gray-100 text-gray-700'
-                      }`}
+                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCategory === category
+                        ? 'bg-[#2053db] text-white'
+                        : 'bg-gray-100 text-gray-700'
+                        }`}
                     >
                       {category}
                     </button>
@@ -788,11 +811,10 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={condition}
                       onClick={() => setSelectedCondition(condition)}
-                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCondition === condition
-                          ? 'bg-[#2053db] text-white'
-                          : 'bg-gray-100 text-gray-700'
-                      }`}
+                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCondition === condition
+                        ? 'bg-[#2053db] text-white'
+                        : 'bg-gray-100 text-gray-700'
+                        }`}
                     >
                       {condition}
                     </button>
@@ -838,19 +860,17 @@ const transformedProducts: Product[] = backendProducts.map((product: any) => {
                     <button
                       key={rating}
                       onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
-                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
-                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'
-                      }`}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'
+                        }`}
                     >
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map(star => (
                           <Star
                             key={star}
-                            className={`w-4 h-4 ${
-                              star <= rating
-                                ? 'fill-[#2053db] text-[#2053db]'
-                                : 'fill-gray-300 text-gray-300'
-                            }`}
+                            className={`w-4 h-4 ${star <= rating
+                              ? 'fill-[#2053db] text-[#2053db]'
+                              : 'fill-gray-300 text-gray-300'
+                              }`}
                           />
                         ))}
                       </div>

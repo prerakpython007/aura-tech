@@ -108,21 +108,21 @@ const ShippingPolicy = () => {
 
   const getColorClasses = (color: string) => {
     const colors = {
-      blue: "bg-blue-100 text-blue-600 border-blue-200",
-      green: "bg-green-100 text-green-600 border-green-200",
-      purple: "bg-purple-100 text-purple-600 border-purple-200",
-      red: "bg-red-100 text-red-600 border-red-200",
-      orange: "bg-orange-100 text-orange-600 border-orange-200"
+      blue: "bg-blue-100 text-[#2053db] border-blue-200",
+      green: "bg-blue-100 text-[#2053db] border-blue-200",
+      purple: "bg-blue-100 text-[#5688fb] border-blue-200",
+      red: "bg-gray-100 text-gray-600 border-gray-200",
+      orange: "bg-blue-100 text-[#2053db] border-blue-200"
     };
     return colors[color as keyof typeof colors] || colors.blue;
   };
 
   return (
-    <main className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/20 to-cyan-50/20 pt-28 pb-16 px-4">
+    <main className="min-h-screen bg-gray-100 pt-28 pb-16 px-4">
       {/* Background Elements */}
       <div className="fixed inset-0 pointer-events-none">
         <div className="absolute top-20 left-10 w-72 h-72 bg-blue-200/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-200/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-blue-200/10 rounded-full blur-3xl"></div>
       </div>
 
       <div className="max-w-6xl mx-auto relative">
@@ -134,28 +134,32 @@ const ShippingPolicy = () => {
             </div>
             <span className="text-gray-700 font-semibold">Fast & Reliable Shipping</span>
           </div>
-          
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 mb-6 leading-tight">
-            Shipping <span className="text-transparent bg-gradient-to-r from-blue-600 to-cyan-600 bg-clip-text">Policy</span>
-          </h1>
-          
+
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-6">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000] leading-tight">
+              Shipping <span className="text-[#2053db]">Policy</span>
+            </h1>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
+
           <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
-            We deliver laptops and iPhones across India with care and precision. 
+            We deliver laptops and iPhones across India with care and precision.
             Your devices are handled with the utmost security and delivered right to your doorstep.
           </p>
 
           {/* Quick Stats */}
           <div className="flex flex-wrap justify-center gap-8 mt-8">
             <div className="text-center">
-              <div className="text-2xl font-bold text-blue-600">Pan India</div>
+              <div className="text-2xl font-bold text-[#2053db]">Pan India</div>
               <div className="text-sm text-gray-500">Delivery Coverage</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-green-600">1-7 Days</div>
+              <div className="text-2xl font-bold text-[#5688fb]">1-7 Days</div>
               <div className="text-sm text-gray-500">Delivery Timeline</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-purple-600">Free*</div>
+              <div className="text-2xl font-bold text-[#2053db]">Free*</div>
               <div className="text-sm text-gray-500">Above ₹5000</div>
             </div>
           </div>
@@ -174,7 +178,7 @@ const ShippingPolicy = () => {
                   <button
                     key={item.id}
                     onClick={() => scrollToSection(item.id)}
-                    className="w-full text-left px-3 py-2 rounded-lg text-gray-600 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 flex items-center gap-2 group"
+                    className="w-full text-left px-3 py-2 rounded-lg text-gray-600 hover:text-[#2053db] hover:bg-blue-50 transition-all duration-200 flex items-center gap-2 group"
                   >
                     <item.icon className="w-4 h-4" />
                     <span className="flex-1 text-sm">{item.title}</span>
@@ -185,12 +189,12 @@ const ShippingPolicy = () => {
 
               {/* Shipping Alert */}
               <div className="mt-6 pt-6 border-t border-gray-200">
-                <div className="bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl p-4 border border-green-200">
+                <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-xl p-4 border border-blue-200">
                   <div className="flex items-center gap-2 mb-2">
-                    <Truck className="w-4 h-4 text-green-600" />
-                    <span className="font-semibold text-green-800 text-sm">Live Tracking</span>
+                    <Truck className="w-4 h-4 text-[#2053db]" />
+                    <span className="font-semibold text-[#2053db] text-sm">Live Tracking</span>
                   </div>
-                  <p className="text-green-700 text-xs">
+                  <p className="text-gray-700 text-xs">
                     All shipments include real-time tracking and delivery updates.
                   </p>
                 </div>
@@ -209,10 +213,10 @@ const ShippingPolicy = () => {
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">Shipping Overview</h2>
                 </div>
-                <div className="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-6 border border-blue-100">
+                <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
                   <p className="text-gray-700 leading-relaxed text-lg">
-                    At <strong className="text-blue-600">Auratech</strong>, we understand that timely and secure delivery is crucial when it comes to 
-                    laptops and iPhones. Our shipping policy is designed to ensure your devices reach you 
+                    At <strong className="text-blue-600">Auratech</strong>, we understand that timely and secure delivery is crucial when it comes to
+                    laptops and iPhones. Our shipping policy is designed to ensure your devices reach you
                     safely and on time, every time.
                   </p>
                 </div>
@@ -225,12 +229,12 @@ const ShippingPolicy = () => {
                     <p className="text-gray-600 text-sm">Anti-static and shock-absorbent materials</p>
                   </div>
                   <div className="text-center p-6 bg-white rounded-2xl border border-gray-200 shadow-sm">
-                    <CheckCircle className="w-8 h-8 text-green-500 mx-auto mb-3" />
+                    <CheckCircle className="w-8 h-8 text-[#2053db] mx-auto mb-3" />
                     <h3 className="font-semibold text-gray-900 mb-2">Quality Checked</h3>
                     <p className="text-gray-600 text-sm">Every device tested before dispatch</p>
                   </div>
                   <div className="text-center p-6 bg-white rounded-2xl border border-gray-200 shadow-sm">
-                    <Phone className="w-8 h-8 text-purple-500 mx-auto mb-3" />
+                    <Phone className="w-8 h-8 text-[#5688fb] mx-auto mb-3" />
                     <h3 className="font-semibold text-gray-900 mb-2">SMS Updates</h3>
                     <p className="text-gray-600 text-sm">Real-time delivery notifications</p>
                   </div>
@@ -240,7 +244,7 @@ const ShippingPolicy = () => {
               {/* Delivery Areas */}
               <section id="delivery-areas" className="mb-16 scroll-mt-32">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#2053db] to-[#5688fb] rounded-2xl flex items-center justify-center">
                     <span className="text-white font-bold text-lg">2</span>
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">Delivery Areas & Zones</h2>
@@ -275,7 +279,7 @@ const ShippingPolicy = () => {
                     <div>
                       <h4 className="font-semibold text-yellow-800 mb-2">Remote Area Delivery</h4>
                       <p className="text-yellow-700 text-sm">
-                        For delivery to remote or hard-to-reach areas, additional delivery time of 2-3 days may be required. 
+                        For delivery to remote or hard-to-reach areas, additional delivery time of 2-3 days may be required.
                         Our customer support team will contact you if your location falls under this category.
                       </p>
                     </div>
@@ -286,7 +290,7 @@ const ShippingPolicy = () => {
               {/* Shipping Options */}
               <section id="shipping-options" className="mb-16 scroll-mt-32">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#5688fb] to-[#2053db] rounded-2xl flex items-center justify-center">
                     <span className="text-white font-bold text-lg">3</span>
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">Shipping Options</h2>
@@ -307,7 +311,7 @@ const ShippingPolicy = () => {
                       <ul className="space-y-2">
                         {option.features.map((feature, featureIndex) => (
                           <li key={featureIndex} className="flex items-center gap-2 text-sm text-gray-600">
-                            <CheckCircle className="w-4 h-4 text-green-500" />
+                            <CheckCircle className="w-4 h-4 text-[#2053db]" />
                             {feature}
                           </li>
                         ))}
@@ -320,7 +324,7 @@ const ShippingPolicy = () => {
               {/* Delivery Timeline */}
               <section id="delivery-timeline" className="mb-16 scroll-mt-32">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#2053db] to-[#5688fb] rounded-2xl flex items-center justify-center">
                     <span className="text-white font-bold text-lg">4</span>
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">Delivery Timeline</h2>
@@ -330,11 +334,10 @@ const ShippingPolicy = () => {
                   <div className="space-y-6">
                     {timelineSteps.map((step, index) => (
                       <div key={index} className="flex items-start gap-4">
-                        <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${
-                          step.status === 'completed' ? 'bg-green-100 text-green-600' :
-                          step.status === 'current' ? 'bg-blue-100 text-blue-600' :
-                          'bg-gray-100 text-gray-400'
-                        }`}>
+                        <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 ${step.status === 'completed' ? 'bg-blue-100 text-[#2053db]' :
+                          step.status === 'current' ? 'bg-blue-100 text-[#5688fb]' :
+                            'bg-gray-100 text-gray-400'
+                          }`}>
                           {step.status === 'completed' ? (
                             <CheckCircle className="w-5 h-5" />
                           ) : (
@@ -357,27 +360,27 @@ const ShippingPolicy = () => {
               {/* Shipping Costs */}
               <section id="shipping-costs" className="mb-16 scroll-mt-32">
                 <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center">
+                  <div className="w-12 h-12 bg-gradient-to-br from-[#5688fb] to-[#2053db] rounded-2xl flex items-center justify-center">
                     <span className="text-white font-bold text-lg">5</span>
                   </div>
                   <h2 className="text-3xl font-bold text-gray-900">Shipping Costs</h2>
                 </div>
 
-                <div className="bg-gradient-to-r from-red-50 to-pink-50 rounded-2xl p-6 border border-red-100">
+                <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
                   <div className="grid md:grid-cols-2 gap-8">
                     <div>
                       <h3 className="font-semibold text-gray-900 mb-4">Free Shipping Eligibility</h3>
                       <ul className="space-y-3 text-gray-700">
                         <li className="flex items-start gap-3">
-                          <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-[#2053db] mt-1 flex-shrink-0" />
                           <span>All orders above ₹5000</span>
                         </li>
                         <li className="flex items-start gap-3">
-                          <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-[#2053db] mt-1 flex-shrink-0" />
                           <span>Corporate bulk orders</span>
                         </li>
                         <li className="flex items-start gap-3">
-                          <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                          <CheckCircle className="w-5 h-5 text-[#2053db] mt-1 flex-shrink-0" />
                           <span>Repeat customers (3+ orders)</span>
                         </li>
                       </ul>
@@ -405,28 +408,28 @@ const ShippingPolicy = () => {
 
               {/* Contact Support */}
               <section id="contact" className="scroll-mt-32">
-                <div className="bg-gradient-to-r from-blue-900 to-cyan-900 text-white rounded-2xl p-8">
+                <div className="bg-gradient-to-r from-gray-900 to-[#2053db] text-white rounded-2xl p-8">
                   <div className="text-center mb-6">
-                    <Truck className="w-12 h-12 text-cyan-300 mx-auto mb-4" />
+                    <Truck className="w-12 h-12 text-blue-300 mx-auto mb-4" />
                     <h3 className="text-2xl font-bold mb-2">Shipping Questions?</h3>
-                    <p className="text-cyan-200">Our logistics team is here to ensure smooth delivery of your order.</p>
+                    <p className="text-blue-200">Our logistics team is here to ensure smooth delivery of your order.</p>
                   </div>
-                  
+
                   <div className="grid md:grid-cols-3 gap-6 text-center">
                     <div>
-                      <Phone className="w-6 h-6 text-green-400 mx-auto mb-2" />
-                      <div className="text-green-400 font-semibold">+91 83698 81746</div>
-                      <div className="text-cyan-300 text-sm">Call for delivery updates</div>
+                      <Phone className="w-6 h-6 text-blue-400 mx-auto mb-2" />
+                      <div className="text-blue-400 font-semibold">+91 83698 81746</div>
+                      <div className="text-blue-300 text-sm">Call for delivery updates</div>
                     </div>
                     <div>
-                      <Mail className="w-6 h-6 text-blue-400 mx-auto mb-2" />
-                      <div className="text-blue-400 font-semibold">support@auratechservices.in</div>
-                      <div className="text-cyan-300 text-sm">Email for tracking issues</div>
+                      <Mail className="w-6 h-6 text-[#5688fb] mx-auto mb-2" />
+                      <div className="text-[#5688fb] font-semibold">support@auratechservices.in</div>
+                      <div className="text-blue-300 text-sm">Email for tracking issues</div>
                     </div>
                     <div>
-                      <Clock className="w-6 h-6 text-purple-400 mx-auto mb-2" />
-                      <div className="text-purple-400 font-semibold">8 AM - 8 PM</div>
-                      <div className="text-cyan-300 text-sm">Delivery support hours</div>
+                      <Clock className="w-6 h-6 text-blue-400 mx-auto mb-2" />
+                      <div className="text-blue-400 font-semibold">8 AM - 8 PM</div>
+                      <div className="text-blue-300 text-sm">Delivery support hours</div>
                     </div>
                   </div>
                 </div>

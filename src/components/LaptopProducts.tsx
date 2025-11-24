@@ -20,7 +20,7 @@ interface Laptop {
 }
 
 // Backend API base URL
-const BACKEND_API_BASE_URL = 'http://localhost:3000';
+const BACKEND_API_BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 const LaptopGrid = () => {
   const router = useRouter();
@@ -39,6 +39,7 @@ const LaptopGrid = () => {
   const [isMobile, setIsMobile] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [isFilterDrawerClosing, setIsFilterDrawerClosing] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
 
   // Fetch laptops from backend API
   useEffect(() => {
@@ -243,6 +244,19 @@ const LaptopGrid = () => {
       return false;
     }
 
+    // Search query filter
+    if (searchQuery.trim() !== '') {
+      const query = searchQuery.toLowerCase();
+      const matchesName = laptop.name.toLowerCase().includes(query);
+      const matchesBrand = laptop.brand.toLowerCase().includes(query);
+      const matchesSpecs = laptop.specs.toLowerCase().includes(query);
+      const matchesDescription = laptop.description.toLowerCase().includes(query);
+
+      if (!matchesName && !matchesBrand && !matchesSpecs && !matchesDescription) {
+        return false;
+      }
+    }
+
     return true;
   });
 
@@ -297,6 +311,38 @@ const LaptopGrid = () => {
           <div className="hidden lg:block lg:w-72 flex-shrink-0">
             <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sticky top-6">
 
+              {/* Search Bar */}
+              <div className="mb-6">
+                <h3 className="text-sm font-semibold text-gray-800 mb-3">Search</h3>
+                <div className="relative">
+                  <input
+                    type="text"
+                    placeholder="Search laptops..."
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-200 rounded-lg text-sm focus:outline-none focus:border-[#2053db] focus:ring-1 focus:ring-[#2053db] transition-all duration-200"
+                  />
+                  <svg
+                    className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                  </svg>
+                  {searchQuery && (
+                    <button
+                      onClick={() => setSearchQuery('')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
+                    >
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </button>
+                  )}
+                </div>
+              </div>
+
               {/* Condition Filter */}
               <div className="mb-6">
                 <h3 className="text-sm font-semibold text-gray-800 mb-3">Condition</h3>
@@ -305,11 +351,10 @@ const LaptopGrid = () => {
                     <button
                       key={condition}
                       onClick={() => setSelectedCondition(condition)}
-                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCondition === condition
-                          ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
-                          : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
-                      }`}
+                      className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCondition === condition
+                        ? 'bg-[#2053db] text-white border-2 border-[#2053db]'
+                        : 'bg-gray-100 text-gray-700 border-2 border-transparent hover:border-gray-300'
+                        }`}
                     >
                       {condition}
                     </button>
@@ -357,20 +402,18 @@ const LaptopGrid = () => {
                     <button
                       key={rating}
                       onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
-                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
-                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
-                      }`}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'hover:bg-gray-50'
+                        }`}
                     >
                       {/* Star Ratings */}
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map(star => (
                           <Star
                             key={star}
-                            className={`w-4 h-4 ${
-                              star <= rating
-                                ? 'fill-[#2053db] text-[#2053db]'
-                                : 'fill-gray-300 text-gray-300'
-                            }`}
+                            className={`w-4 h-4 ${star <= rating
+                              ? 'fill-[#2053db] text-[#2053db]'
+                              : 'fill-gray-300 text-gray-300'
+                              }`}
                           />
                         ))}
                       </div>
@@ -413,9 +456,8 @@ const LaptopGrid = () => {
                       className="absolute top-2 right-2 md:top-4 md:right-4 p-1.5 md:p-2 bg-white/90 rounded-full backdrop-blur-sm hover:bg-white transition-colors duration-200 shadow-lg"
                     >
                       <svg
-                        className={`w-4 h-4 md:w-6 md:h-6 transition-colors duration-200 ${
-                          favorites.has(laptop.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
-                        }`}
+                        className={`w-4 h-4 md:w-6 md:h-6 transition-colors duration-200 ${favorites.has(laptop.id) ? 'text-red-500 fill-current' : 'text-gray-400 hover:text-red-500'
+                          }`}
                         fill={favorites.has(laptop.id) ? "currentColor" : "none"}
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -456,11 +498,10 @@ const LaptopGrid = () => {
                           {[1, 2, 3, 4, 5].map(star => (
                             <Star
                               key={star}
-                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${
-                                star <= (laptop.rating || 0)
-                                  ? 'fill-[#2053db] text-[#2053db]'
-                                  : 'fill-gray-300 text-gray-300'
-                              }`}
+                              className={`w-2.5 h-2.5 md:w-3.5 md:h-3.5 ${star <= (laptop.rating || 0)
+                                ? 'fill-[#2053db] text-[#2053db]'
+                                : 'fill-gray-300 text-gray-300'
+                                }`}
                             />
                           ))}
                         </div>
@@ -496,9 +537,8 @@ const LaptopGrid = () => {
 
                     {/* Stock Status */}
                     <div>
-                      <span className={`inline-flex items-center px-1.5 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${
-                        true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                      }`}>
+                      <span className={`inline-flex items-center px-1.5 md:px-2.5 py-0.5 rounded-full text-[9px] md:text-xs font-medium ${true ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        }`}>
                         {true ? 'In Stock' : 'Out of Stock'}
                       </span>
                     </div>
@@ -545,16 +585,14 @@ const LaptopGrid = () => {
         <>
           {/* Backdrop */}
           <div
-            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${
-              isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
-            }`}
+            className={`fixed inset-0 bg-black/50 backdrop-blur-sm z-[60] lg:hidden transition-opacity duration-300 ${isFilterDrawerClosing ? 'animate-fadeOut' : 'animate-fadeIn'
+              }`}
             onClick={closeMobileFilters}
           />
 
           {/* Drawer */}
-          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${
-            isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
-          }`}>
+          <div className={`fixed bottom-0 left-0 right-0 bg-white rounded-t-3xl z-[70] lg:hidden max-h-[85vh] overflow-y-auto ${isFilterDrawerClosing ? 'animate-slideDown' : 'animate-slideUp'
+            }`}>
             {/* Header */}
             <div className="sticky top-0 bg-white border-b border-gray-200 px-4 py-4 flex items-center justify-between rounded-t-3xl">
               <h2 className="text-lg font-bold text-gray-900">Filters</h2>
@@ -578,11 +616,10 @@ const LaptopGrid = () => {
                     <button
                       key={condition}
                       onClick={() => setSelectedCondition(condition)}
-                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                        selectedCondition === condition
-                          ? 'bg-[#2053db] text-white'
-                          : 'bg-gray-100 text-gray-700'
-                      }`}
+                      className={`flex-1 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${selectedCondition === condition
+                        ? 'bg-[#2053db] text-white'
+                        : 'bg-gray-100 text-gray-700'
+                        }`}
                     >
                       {condition}
                     </button>
@@ -628,19 +665,17 @@ const LaptopGrid = () => {
                     <button
                       key={rating}
                       onClick={() => setSelectedRating(rating === selectedRating ? 0 : rating)}
-                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${
-                        selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'
-                      }`}
+                      className={`flex items-center gap-3 w-full p-3 rounded-lg transition-all duration-200 ${selectedRating === rating ? 'bg-blue-50 border border-blue-200' : 'bg-gray-50'
+                        }`}
                     >
                       <div className="flex items-center gap-0.5">
                         {[1, 2, 3, 4, 5].map(star => (
                           <Star
                             key={star}
-                            className={`w-4 h-4 ${
-                              star <= rating
-                                ? 'fill-[#2053db] text-[#2053db]'
-                                : 'fill-gray-300 text-gray-300'
-                            }`}
+                            className={`w-4 h-4 ${star <= rating
+                              ? 'fill-[#2053db] text-[#2053db]'
+                              : 'fill-gray-300 text-gray-300'
+                              }`}
                           />
                         ))}
                       </div>

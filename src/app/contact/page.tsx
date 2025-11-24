@@ -48,9 +48,13 @@ const ContactPage = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-5xl md:text-6xl font-bold text-gray-900 mb-4">
-            Get in <span className="text-[#2053db]">Touch</span>
-          </h1>
+          <div className="flex items-center justify-center gap-2 md:gap-4 mb-4">
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+            <h1 className="text-2xl md:text-4xl lg:text-5xl xl:text-6xl font-bold text-[#000000]">
+              Get in <span className="text-[#2053db]">Touch</span>
+            </h1>
+            <div className="w-12 h-0.5 bg-[#2053db]"></div>
+          </div>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
             Have a question or need assistance? We're here to help! Reach out to us and we'll get back to you as soon as possible.
           </p>

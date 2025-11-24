@@ -78,8 +78,8 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { name: "Laptops", href: "/buy" },
-    { name: "Iphones", href: "/rent" },
+    { name: "Laptops", href: "/laptops" },
+    { name: "Iphones", href: "/iphones" },
     { name: "About Us", href: "/about" },
     { name: "Contact Us", href: "/contact" },
   ];
@@ -115,9 +115,8 @@ const Header = () => {
         className="fixed top-2 md:top-4 left-1/2 -translate-x-1/2 z-50 w-full px-2 md:px-0 hidden lg:block"
       >
         <nav
-          className={`bg-white border-2 border-black backdrop-blur-md rounded-full py-1 mx-auto ${
-            showExpanded ? "px-3 md:px-6" : "px-2 md:px-4"
-          }`}
+          className={`bg-white border-2 border-black backdrop-blur-md rounded-full py-1 mx-auto ${showExpanded ? "px-3 md:px-6" : "px-2 md:px-4"
+            }`}
           style={{
             width: showExpanded ? "min(95vw, 1100px)" : "min(90vw, 550px)",
             maxWidth: showExpanded ? "990px" : "550px",
@@ -183,11 +182,10 @@ const Header = () => {
                     <Link
                       href={link.href}
                       onClick={() => handleLinkClick(link.name)}
-                      className={`px-3 py-1.5 text-black font-medium text-sm rounded-full transition-all duration-300 ${
-                        activeLink === link.name 
-                          ? "border-2 border-black bg-gray-100 shadow-sm" 
+                      className={`px-3 py-1.5 text-black font-medium text-sm rounded-full transition-all duration-300 ${activeLink === link.name
+                          ? "border-2 border-black bg-gray-100 shadow-sm"
                           : "border-2 border-transparent hover:border-gray-300 hover:bg-black  hover:text-white"
-                      }`}
+                        }`}
                     >
                       {link.name}
                     </Link>
@@ -206,10 +204,10 @@ const Header = () => {
                   className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer group relative"
                   aria-label="Favorites"
                 >
-                  <Heart 
-                    size={18} 
-                    className="text-red-500 md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
-                    strokeWidth={2} 
+                  <Heart
+                    size={18}
+                    className="text-red-500 md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300"
+                    strokeWidth={2}
                   />
                 </Link>
 
@@ -219,10 +217,10 @@ const Header = () => {
                   className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer relative group"
                   aria-label="Cart"
                 >
-                  <ShoppingCart 
-                    size={18} 
-                    className="text-black md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
-                    strokeWidth={2} 
+                  <ShoppingCart
+                    size={18}
+                    className="text-black md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300"
+                    strokeWidth={2}
                   />
                   {cartCount > 0 && (
                     <span className="absolute -top-1 -right-1 bg-[#2053db] text-white text-xs font-bold rounded-full w-4 h-4 md:w-5 md:h-5 flex items-center justify-center border-2 border-white group-hover:scale-110 transition-transform duration-300">
@@ -239,18 +237,18 @@ const Header = () => {
                 >
                   {user ? (
                     <>
-                      <User 
-                        size={18} 
-                        className="text-[#2053db] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
-                        strokeWidth={2} 
+                      <User
+                        size={18}
+                        className="text-[#2053db] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300"
+                        strokeWidth={2}
                       />
                       <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-500 rounded-full group-hover:scale-110 transition-transform duration-300"></div>
                     </>
                   ) : (
-                    <LogIn 
-                      size={18} 
-                      className="text-[#25a9ff] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300" 
-                      strokeWidth={2} 
+                    <LogIn
+                      size={18}
+                      className="text-[#25a9ff] md:w-5 md:h-5 group-hover:scale-110 transition-transform duration-300"
+                      strokeWidth={2}
                     />
                   )}
                 </Link>
