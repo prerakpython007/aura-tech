@@ -183,8 +183,8 @@ const Header = () => {
                       href={link.href}
                       onClick={() => handleLinkClick(link.name)}
                       className={`px-3 py-1.5 text-black font-medium text-sm rounded-full transition-all duration-300 ${activeLink === link.name
-                          ? "border-2 border-black bg-gray-100 shadow-sm"
-                          : "border-2 border-transparent hover:border-gray-300 hover:bg-black  hover:text-white"
+                        ? "border-2 border-black bg-gray-100 shadow-sm"
+                        : "border-2 border-transparent hover:border-gray-300 hover:bg-black  hover:text-white"
                         }`}
                     >
                       {link.name}
@@ -200,7 +200,7 @@ const Header = () => {
               <div className="flex items-center rounded-full bg-gray-100 px-1 md:px-2 gap-1 md:gap-4">
                 {/* Favorites */}
                 <Link
-                  href="/favorites"
+                  href={user ? "/favorites" : "/auth/login"}
                   className="p-1.5 md:p-2 rounded-full hover:bg-gray-200 transition-all duration-300 cursor-pointer group relative"
                   aria-label="Favorites"
                 >
