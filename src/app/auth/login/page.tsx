@@ -14,6 +14,11 @@ const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [toastMessage, setToastMessage] = useState("");
+  const [showToast, setShowToast] = useState(false);
+  const [showForgotModal, setShowForgotModal] = useState(false);
+  const [resetEmail, setResetEmail] = useState("");
+  const [isResetting, setIsResetting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,6 +46,25 @@ const LoginPage = () => {
     }
   };
 
+  const handleForgotPassword = () => {
+    setShowForgotModal(true);
+  };
+
+  const handleResetSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsResetting(true);
+
+    // Simulate API call
+    setTimeout(() => {
+      setIsResetting(false);
+      setShowForgotModal(false);
+      setResetEmail("");
+      setToastMessage(`Password reset link sent to ${resetEmail}`);
+      setShowToast(true);
+      setTimeout(() => setShowToast(false), 3000);
+    }, 1500);
+  };
+
   return (
     <main className="relative w-full min-h-screen bg-gradient-to-br from-blue-100 via-indigo-50 to-sky-100 flex items-center justify-center px-3 md:px-4 py-12 md:py-16 overflow-hidden">
       {/* Arrow Background Pattern */}
@@ -54,7 +78,7 @@ const LoginPage = () => {
               <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.25 }} />
             </linearGradient>
           </defs>
-          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1-login)" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient1-login)" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         {/* Second arrow head with fade */}
         <svg className="w-[800px] md:w-[1200px] lg:w-[1600px] h-[400px] md:h-[600px] lg:h-[800px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -mt-[325px] md:-mt-[450px] lg:-mt-[650px]" viewBox="0 0 200 100" fill="none">
@@ -65,7 +89,7 @@ const LoginPage = () => {
               <stop offset="100%" style={{ stopColor: '#5578d8', stopOpacity: 0.25 }} />
             </linearGradient>
           </defs>
-          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2-login)" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M 40 80 L 100 20 L 160 80 Z" fill="url(#arrowGradient2-login)" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       </div>
 
@@ -160,9 +184,13 @@ const LoginPage = () => {
                 <input type="checkbox" className="w-3.5 h-3.5 md:w-4 md:h-4 text-[#2053db] rounded border-gray-300" />
                 <span className="text-xs md:text-sm text-gray-600">Remember me</span>
               </label>
-              <Link href="/auth/forgot-password" className="text-xs md:text-sm text-[#2053db] hover:underline">
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="text-xs md:text-sm text-[#2053db] hover:underline bg-transparent border-none p-0 cursor-pointer"
+              >
                 Forgot Password?
-              </Link>
+              </button>
             </div>
 
             {/* Login Button */}
@@ -225,6 +253,106 @@ const LoginPage = () => {
           </p>
         </div>
       </div>
+
+      {/* Forgot Password Modal */}
+      {showForgotModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm animate-fadeIn">
+          <div className="bg-white rounded-2xl w-full max-w-md p-6 md:p-8 shadow-2xl border border-gray-100 animate-scaleIn">
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">Reset Password</h2>
+            <p className="text-gray-600 mb-6">Enter your email address and we'll send you a link to reset your password.</p>
+
+            <form onSubmit={handleResetSubmit}>
+              <div className="mb-6">
+                <label className="block text-sm font-semibold text-gray-700 mb-2">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+                  <input
+                    type="email"
+                    value={resetEmail}
+                    onChange={(e) => setResetEmail(e.target.value)}
+                    className="w-full px-12 py-3 border-2 border-gray-200 rounded-xl focus:border-[#2053db] outline-none transition-colors"
+                    placeholder="john@example.com"
+                    required
+                    autoFocus
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3 justify-end">
+                <button
+                  type="button"
+                  onClick={() => setShowForgotModal(false)}
+                  className="px-5 py-2.5 text-gray-600 font-semibold hover:bg-gray-100 rounded-lg transition-colors"
+                  disabled={isResetting}
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={isResetting}
+                  className="px-6 py-2.5 bg-[#2053db] text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2 disabled:opacity-70"
+                >
+                  {isResetting ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      Sending...
+                    </>
+                  ) : (
+                    "Send Reset Link"
+                  )}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Toast Notification */}
+      {showToast && (
+        <div className="fixed bottom-4 left-4 md:bottom-8 md:left-8 z-50 animate-slideInLeft">
+          <div className="bg-white border-2 md:border-[3px] border-black rounded-xl md:rounded-2xl px-4 py-3 md:px-6 md:py-4 shadow-[2px_2px_0_#000] md:shadow-[4px_4px_0_#000] flex items-center gap-2 md:gap-3">
+            <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+            <span className="font-semibold text-gray-900 text-sm md:text-base">{toastMessage}</span>
+          </div>
+        </div>
+      )}
+
+      <style jsx>{`
+        @keyframes slideInLeft {
+          from {
+            transform: translateX(-100%);
+            opacity: 0;
+          }
+          to {
+            transform: translateX(0);
+            opacity: 1;
+          }
+        }
+
+        .animate-slideInLeft {
+          animation: slideInLeft 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+          from { opacity: 0; }
+          to { opacity: 1; }
+        }
+        
+        .animate-fadeIn {
+          animation: fadeIn 0.2s ease-out;
+        }
+        
+        @keyframes scaleIn {
+          from { transform: scale(0.95); opacity: 0; }
+          to { transform: scale(1); opacity: 1; }
+        }
+        
+        .animate-scaleIn {
+          animation: scaleIn 0.2s ease-out;
+        }
+      `}</style>
     </main>
   );
 };
