@@ -63,7 +63,7 @@ const ContactPage = () => {
         <div className="grid lg:grid-cols-3 gap-6 mb-16">
           {/* Contact Information Cards */}
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#2053db] to-[#25a9ff] rounded-lg flex items-center justify-center mb-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#2053db] to-[#5688fb] rounded-lg flex items-center justify-center mb-4">
               <Phone className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-1">Call Us</h3>
@@ -74,7 +74,7 @@ const ContactPage = () => {
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#10b981] to-[#34d399] rounded-lg flex items-center justify-center mb-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#5688fb] to-[#2053db] rounded-lg flex items-center justify-center mb-4">
               <Mail className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-1">Email Us</h3>
@@ -85,7 +85,7 @@ const ContactPage = () => {
           </div>
 
           <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition-shadow duration-300 border border-gray-100">
-            <div className="w-12 h-12 bg-gradient-to-br from-[#ef4444] to-[#f87171] rounded-lg flex items-center justify-center mb-4">
+            <div className="w-12 h-12 bg-gradient-to-br from-[#2053db] to-[#5688fb] rounded-lg flex items-center justify-center mb-4">
               <MapPin className="w-5 h-5 text-white" />
             </div>
             <h3 className="text-lg font-bold text-gray-900 mb-1">Visit Us</h3>
@@ -100,7 +100,7 @@ const ContactPage = () => {
           {/* Contact Form */}
           <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 bg-gradient-to-br from-[#25a9ff] to-[#2053db] rounded-lg flex items-center justify-center">
+              <div className="w-12 h-12 bg-gradient-to-br from-[#5688fb] to-[#2053db] rounded-lg flex items-center justify-center">
                 <MessageSquare className="w-5 h-5 text-white" />
               </div>
               <div>
@@ -199,9 +199,9 @@ const ContactPage = () => {
               </div>
 
               {submitStatus === "success" && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 flex items-center gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0" />
-                  <p className="text-green-700 font-medium text-sm">
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 flex items-center gap-3">
+                  <CheckCircle className="w-5 h-5 text-[#2053db] flex-shrink-0" />
+                  <p className="text-[#2053db] font-medium text-sm">
                     Message sent successfully! We'll get back to you soon.
                   </p>
                 </div>
@@ -232,10 +232,10 @@ const ContactPage = () => {
             {/* Business Hours */}
             <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
               <div className="flex items-center gap-3 mb-6">
-                <div className="w-12 h-12 bg-[#f59e0b] rounded-full flex items-center justify-center">
+                <div className="w-12 h-12 bg-[#2053db] rounded-full flex items-center justify-center">
                   <Clock className="w-6 h-6 text-white" />
                 </div>
-                <h2 className="text-2xl font-bold text-gray-900">Business Hours</h2>
+                <h2 className="text-2xl font-bold text-gray-900">Support Hours</h2>
               </div>
 
               <div className="space-y-3">
@@ -249,47 +249,8 @@ const ContactPage = () => {
                 </div>
                 <div className="flex justify-between items-center py-2">
                   <span className="font-semibold text-gray-900">Sunday</span>
-                  <span className="text-red-600 font-semibold">Closed</span>
+                  <span className="text-gray-500 font-semibold">Closed</span>
                 </div>
-              </div>
-            </div>
-
-            {/* Map Placeholder */}
-            <div className="bg-white rounded-2xl overflow-hidden shadow-lg border border-gray-100">
-              <div className="bg-gray-100 h-[300px] flex items-center justify-center relative">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#2053db]/10 to-[#25a9ff]/10"></div>
-                <div className="relative z-10 text-center p-6">
-                  <MapPin className="w-16 h-16 text-[#2053db] mx-auto mb-4" />
-                  <h3 className="text-xl font-bold text-gray-900 mb-2">Find Us Here</h3>
-                  <p className="text-gray-600 mb-4">Visit our store for personalized assistance</p>
-                  <a
-                    href="https://maps.google.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block px-6 py-3 bg-[#2053db] text-white font-semibold rounded-full border-[3px] border-black shadow-[4px_4px_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_#000] transition-all duration-150"
-                  >
-                    Open in Maps
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            {/* FAQ Quick Links */}
-            <div className="bg-blue-50 rounded-2xl p-6 border border-blue-100">
-              <h3 className="text-lg font-bold text-gray-900 mb-3">Quick Links</h3>
-              <div className="space-y-2">
-                <a href="#" className="block text-[#2053db] font-semibold hover:underline">
-                  📖 FAQs
-                </a>
-                <a href="#" className="block text-[#2053db] font-semibold hover:underline">
-                  📦 Shipping & Returns
-                </a>
-                <a href="#" className="block text-[#2053db] font-semibold hover:underline">
-                  🔧 Repair Services
-                </a>
-                <a href="#" className="block text-[#2053db] font-semibold hover:underline">
-                  💼 Bulk Orders
-                </a>
               </div>
             </div>
           </div>
